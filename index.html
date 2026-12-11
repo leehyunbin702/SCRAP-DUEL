@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>철컥! SCRAP DUEL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -425,6 +426,11 @@ html.narrow .acts { transform: scale(.84); transform-origin: 100% 100%; }
 .tver { position: absolute; left: 14px; bottom: 14px; font-size: 12px; color: rgba(255, 247, 230, .7); }
 .tlang { position: absolute; right: 14px; top: 14px; z-index: 3; padding: 8px 14px; border-radius: 12px; background: rgba(20, 16, 34, .55); color: #fff7e6; border: 2px solid rgba(255, 247, 230, .55); font: inherit; font-size: 15px; cursor: pointer; }
 .tlang:active { transform: scale(.96); }
+/* 다크 모드 안내 (타이틀) */
+.tdark { position: absolute; left: 14px; bottom: 40px; width: min(380px, 38%); z-index: 3; display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 14px;
+  background: rgba(20, 16, 34, .82); border: 2px solid var(--yel); color: #fff7e6; font-size: 13px; line-height: 1.35; text-align: left; }
+.tdark .tx { flex: 1; } .tdark b { display: block; color: var(--yel); font-size: 15px; margin-bottom: 2px; }
+.tdark .x { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255, 247, 230, .16); color: #fff7e6; font: inherit; font-size: 15px; cursor: pointer; }
 
 /* ── 셔터 전환 ── */
 .shutter { position: absolute; inset: 0; z-index: 70; transform: translateY(-102%); transition: transform .34s cubic-bezier(.55, 0, .9, .6); background: repeating-linear-gradient(180deg, #8d93a0 0 22px, #6f7582 22px 26px, #a3a9b5 26px 30px); border-bottom: 10px solid #2c2846; box-shadow: 0 6px 0 rgba(0, 0, 0, .35); display: grid; place-items: center; pointer-events: auto; }
@@ -584,6 +590,9 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
 
   // scrap-duel/js/core/i18n_en.js
   var EN = {
+    "🌙 화면이 검게 보이나요?": "🌙 Does the screen look black?",
+    "폰이나 브라우저의 다크 모드 때문이에요. 다크 모드를 끄고 새로고침해 주세요 (삼성 인터넷: 메뉴 ≡ → 다크 모드 끄기)": "Your phone's or browser's dark mode is changing the colors. Turn dark mode off and reload (Samsung Internet: menu ≡ → turn off Dark mode)",
+    "화면이 검게 보이거나 색이 이상하면 폰이나 브라우저의 다크 모드를 꺼 주세요. (삼성 인터넷: 메뉴 ≡ → 다크 모드 끄기)": "If the screen looks black or the colors look wrong, turn off dark mode on your phone or browser. (Samsung Internet: menu ≡ → turn off Dark mode)",
     "🎓 조작법 다시 배우기": "🎓 Replay controls tutorial",
     "연습 인형 앞에서 1분이면 끝나요. 언제든 건너뛸 수 있고, 나중에 설정 ⚙에서 다시 할 수 있어요.": "Takes about a minute with a practice dummy. You can skip anytime and replay it later from Settings ⚙.",
     " · 다음 티어까지 {0}": " · {0} to next tier",
@@ -16377,6 +16386,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
             UI.toast(Tx("다음 경기에서 안내를 다시 보여줄게요"), "");
           } }, Tx("안내 다시 보기"))
         ),
+        h("p", { class: "note", text: Tx("화면이 검게 보이거나 색이 이상하면 폰이나 브라우저의 다크 모드를 꺼 주세요. (삼성 인터넷: 메뉴 ≡ → 다크 모드 끄기)") }),
         store.ok ? null : h("p", { class: "note", text: Tx("이 환경에서는 기록을 저장할 수 없어서 새로 열면 초기화돼요.") })
       );
       pnl = UI.panel(Tx("설정"), body);
@@ -19606,6 +19616,62 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
+  // scrap-duel/js/ui/darkhint.js
+  var KEY3 = "scrapduel.darkhint";
+  function forcedDarkLikely() {
+    let dark = false, samsung = false, forced = false;
+    try {
+      dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    } catch (e) {
+    }
+    try {
+      samsung = /SamsungBrowser/i.test(navigator.userAgent || "");
+    } catch (e) {
+    }
+    try {
+      const d = document.createElement("div");
+      d.style.cssText = "display:none;background-color:canvas;color-scheme:light";
+      document.body.appendChild(d);
+      const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(getComputedStyle(d).backgroundColor || "");
+      d.remove();
+      if (m && (+m[1] < 200 || +m[2] < 200 || +m[3] < 200)) forced = true;
+    } catch (e) {
+    }
+    return forced || dark && samsung;
+  }
+  function darkHint() {
+    try {
+      if (localStorage.getItem(KEY3) === "1") return null;
+    } catch (e) {
+    }
+    if (!forcedDarkLikely()) return null;
+    const stop = (ev) => ev.stopPropagation();
+    const el = h(
+      "div",
+      { class: "tdark", role: "note", onpointerdown: stop, onpointerup: stop, onclick: stop },
+      h(
+        "div",
+        { class: "tx" },
+        h("b", { text: Tx("🌙 화면이 검게 보이나요?") }),
+        h("span", { text: Tx("폰이나 브라우저의 다크 모드 때문이에요. 다크 모드를 끄고 새로고침해 주세요 (삼성 인터넷: 메뉴 ≡ → 다크 모드 끄기)") })
+      ),
+      h("button", {
+        class: "x",
+        "aria-label": Tx("닫기"),
+        text: "✕",
+        onpointerup: (ev) => {
+          ev.stopPropagation();
+          el.remove();
+          try {
+            localStorage.setItem(KEY3, "1");
+          } catch (e) {
+          }
+        }
+      })
+    );
+    return el;
+  }
+
   // scrap-duel/js/scenes/title.js
   var TitleView = class {
     constructor(app2) {
@@ -19660,6 +19726,8 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         }
       });
       this.el = h("div", { class: "title", role: "button", "aria-label": Tx("게임 시작") }, logo, tap, chips, h("div", { class: "tver", text: Tx("v0.5 테스트 버전") }), langBtn);
+      const dh = darkHint();
+      if (dh) this.el.appendChild(dh);
       UI.root.append(this.el);
       const snd = this.app.snd, running = () => !!(snd.ctx && snd.ctx.state === "running");
       let stage2 = running() ? 1 : 0, done = false;
