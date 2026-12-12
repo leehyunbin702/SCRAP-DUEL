@@ -5,6 +5,14 @@
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>철컥! SCRAP DUEL</title>
+<!-- 홈 화면에 추가하면 앱처럼 열리게 (아이폰: 홈 화면 앱은 7일 뒤 기록 삭제 규칙을 안 받아요) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="철컥!">
+<meta name="theme-color" content="#1d1a2e">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
@@ -338,6 +346,10 @@ html[lang=en] .act .spn { display: block; font-size: 11px; line-height: 1; max-w
 /* ── 설정 · 표 ── */
 .set { display: grid; gap: 12px; }
 .set label { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center; font-size: 16px; }
+.set .lrow { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center; font-size: 16px; }
+.inp.savecode { max-width: none; width: 100%; box-sizing: border-box; min-height: 84px; font: 12px/1.35 ui-monospace, Menlo, Consolas, monospace; word-break: break-all; resize: none; }
+.inp.savecode.in { font-size: 16px; }
+.note.err { color: #ff8a7a; } .note.ok { color: var(--grn); }
 .seg { display: flex; gap: 6px; flex-wrap: wrap; }
 .seg button { border: 3px solid var(--line); background: var(--ink2); border-radius: 10px; padding: 6px 12px; min-height: 40px; }
 .seg button.on { background: var(--yel); color: var(--ink); }
@@ -591,6 +603,38 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
 
   // ../scrap-duel/js/core/i18n_en.js
   var EN = {
+    "v0.7 테스트 버전": "v0.7 test build",
+    "📱 홈 화면 앱은 사파리와 기록이 따로예요. 사파리에서 하던 기록은 거기서 저장 코드를 만들어 여기에 넣으면 옮겨져요.": "📱 The home-screen app keeps its own progress, separate from Safari. To bring your Safari progress here, make a save code in Safari and enter it here.",
+    "📱 아이폰은 사파리에서 공유 → 홈 화면에 추가로 깔아 두면 기록이 안 지워져요. 홈 화면 앱은 기록이 따로라서, 먼저 저장 코드를 복사해 두었다가 거기서 넣어 주세요.": "📱 On iPhone, add the game in Safari with Share → Add to Home Screen so your progress never gets wiped. The home-screen app keeps its own progress, so copy a save code first and enter it there.",
+    "(카톡에서 열었으면 먼저 사파리로 여세요)": "(If you opened this in KakaoTalk, open it in Safari first.)",
+    "기록 옮기기": "Move progress",
+    "📤 저장 코드 만들기": "📤 Make save code",
+    "📥 저장 코드 넣기": "📥 Enter save code",
+    "저장 코드를 만들지 못했어요": "Couldn't make a save code",
+    "저장 코드": "Save code",
+    "복사했어요! 다른 폰이나 브라우저에서 붙여 넣으세요.": "Copied! Now paste it on the other phone or browser.",
+    "자동 복사가 안 돼요. 위 칸을 길게 눌러 전체 선택 → 복사해 주세요.": "Couldn't copy automatically. Long-press the box above, Select All → Copy.",
+    "철컥! 저장 코드": "CLANK! save code",
+    "이 코드를 복사해서 다른 폰이나 브라우저의 설정 → 기록 옮기기 → 📥 저장 코드 넣기에 붙여 넣으면 지금 기록이 그대로 옮겨져요.": "Copy this code and paste it on another phone or browser in Settings → Move progress → 📥 Enter save code to bring all your progress over.",
+    "📋 복사하기": "📋 Copy",
+    "📨 보내기": "📨 Send",
+    "다른 사람에게는 주지 마세요. 내 친구 코드도 같이 옮겨져요.": "Don't give it to anyone else — your friend code moves with it.",
+    "이 브라우저는 이 코드를 읽을 수 없어요. 최신 크롬이나 사파리에서 해 주세요.": "This browser can't read the code. Try the latest Chrome or Safari.",
+    "먼저 칸에 저장 코드를 붙여 넣어 주세요.": "Paste a save code into the box first.",
+    "코드가 잘렸거나 틀렸어요. 처음부터 끝까지 다시 복사해 주세요.": "The code is cut off or wrong. Copy it again from start to end.",
+    "위 칸을 길게 눌러 붙여 넣어 주세요.": "Long-press the box above to paste.",
+    "다른 곳에서 만든 저장 코드를 아래 칸에 붙여 넣고 📥 불러오기를 누르세요.": "Paste a save code from another device below, then tap 📥 Load.",
+    "📋 붙여 넣기": "📋 Paste",
+    "📥 불러오기": "📥 Load",
+    "저장 코드 넣기": "Enter save code",
+    "{0} {1}점 · {2}승 {3}패 · 업적 {4}개": "{0} {1} pts · {2}W {3}L · {4} achievements",
+    "코드 속 기록": "In the code",
+    "지금 기록": "On this device",
+    "바꾸면 지금 이 기기의 기록은 사라지고 코드 속 기록으로 바뀌어요. 그래픽 · 소리 같은 설정은 그대로예요.": "Replacing wipes the progress on this device and uses the code's progress instead. Settings like graphics and sound stay the same.",
+    "이 브라우저에는 기록을 저장할 수 없어요": "This browser can't save progress",
+    "기록을 옮겼어요! 다시 여는 중…": "Progress moved! Reloading…",
+    "바꾸기": "Replace",
+    "기록 바꾸기": "Replace progress",
     "v0.6 테스트 버전": "v0.6 test build",
     "🌙 화면이 검게 보이나요?": "🌙 Does the screen look black?",
     "폰이나 브라우저의 다크 모드 때문이에요. 다크 모드를 끄고 새로고침해 주세요 (삼성 인터넷: 메뉴 ≡ → 다크 모드 끄기)": "Your phone's or browser's dark mode is changing the colors. Turn dark mode off and reload (Samsung Internet: menu ≡ → turn off Dark mode)",
@@ -7790,6 +7834,40 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     },
     comboCount() {
       return COMBOS.filter((c) => !c.hidden && this.d.combos[c.id]).length;
+    },
+    // ── 저장 코드로 다른 기기 · 브라우저에 옮기기 ──
+    // 옮기는 건 기록뿐: 그래픽 · 소리 · 화면 방향 같은 설정은 기기마다 다르니까 빼요
+    exportData() {
+      const o = JSON.parse(JSON.stringify(this.d));
+      delete o.settings;
+      return o;
+    },
+    validSave(j) {
+      const num = (v) => typeof v === "number" && Number.isFinite(v);
+      return !!j && typeof j === "object" && !Array.isArray(j) && num(j.rating) && num(j.wins) && num(j.losses) && (j.matches == null || Array.isArray(j.matches));
+    },
+    // 코드 속 기록으로 바꾸고 저장 (이 기기 설정은 그대로). 이 브라우저에 실제로 저장됐으면 true
+    importData(j) {
+      if (!this.validSave(j)) return false;
+      const obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+      const num = (v, def) => typeof v === "number" && Number.isFinite(v) ? v : def;
+      const d = Object.assign(DEF(), j);
+      d.settings = this.d.settings;
+      d.totals = Object.assign(DEF().totals, obj(j.totals));
+      d.combos = obj(j.combos);
+      d.ach = obj(j.ach);
+      d.social = Object.assign(DEF().social, obj(j.social));
+      d.matches = (Array.isArray(j.matches) ? j.matches : []).filter((m) => m && typeof m === "object").slice(0, 30);
+      for (const k2 of ["rating", "best", "wins", "losses", "streak", "played", "variant"]) d[k2] = Math.max(0, Math.round(num(d[k2], DEF()[k2])));
+      if (typeof d.char !== "string") d.char = DEF().char;
+      this.d = d;
+      this.save();
+      try {
+        const back = localStorage.getItem(KEY2);
+        return !!back && JSON.parse(back).rating === d.rating;
+      } catch (e) {
+        return false;
+      }
     }
   };
 
@@ -13893,7 +13971,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         } }, Tx("다른 코드 넣기"))
       );
       const t0 = Date.now();
-      const check = () => {
+      const check2 = () => {
         const peers = nr.peers(), mine = myPeer(nr);
         const hp = peers.find((p) => !p.isMe && p.presence && p.presence.v === PROTO && p.presence.ro === "h");
         if (!hp) {
@@ -13923,9 +14001,9 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           app2.startGuestMatch(gm);
         }
       };
-      unsub = nr.onPeers(check);
-      timer = setInterval(check, 200);
-      check();
+      unsub = nr.onPeers(check2);
+      timer = setInterval(check2, 200);
+      check2();
     };
     if (resume && resume.nr && ROOM && ROOM.nr === resume.nr) {
       if (ROOM.qm) quick();
@@ -16161,6 +16239,95 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return pnl;
   }
 
+  // ../scrap-duel/js/core/savecode.js
+  var canZip = () => typeof CompressionStream === "function" && typeof DecompressionStream === "function";
+  function toB64(bytes) {
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function fromB64(str2) {
+    let s = str2.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    const bin = atob(s), out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function check(bytes) {
+    let h2 = 2166136261;
+    for (let i = 0; i < bytes.length; i++) {
+      h2 ^= bytes[i];
+      h2 = Math.imul(h2, 16777619);
+    }
+    return (h2 >>> 0).toString(36);
+  }
+  async function pipe(bytes, Stream) {
+    const s = new Blob([bytes]).stream().pipeThrough(new Stream("deflate"));
+    return new Uint8Array(await new Response(s).arrayBuffer());
+  }
+  async function makeSaveCode() {
+    const raw = new TextEncoder().encode(JSON.stringify(store.exportData()));
+    let ver = "0", body = raw;
+    if (canZip()) {
+      try {
+        body = await pipe(raw, CompressionStream);
+        ver = "1";
+      } catch (e) {
+        body = raw;
+        ver = "0";
+      }
+    }
+    return `CLK${ver}:${check(body)}:${toB64(body)}`;
+  }
+  async function readSaveCode(text) {
+    const s = String(text || "").replace(/\s+/g, "");
+    const m = /CLK([01]):([0-9a-z]+):([A-Za-z0-9_-]+)/.exec(s);
+    if (!m) throw new Error("form");
+    let body;
+    try {
+      body = fromB64(m[3]);
+    } catch (e) {
+      throw new Error("sum");
+    }
+    if (check(body) !== m[2]) throw new Error("sum");
+    let raw = body;
+    if (m[1] === "1") {
+      if (!canZip()) throw new Error("zip");
+      try {
+        raw = await pipe(body, DecompressionStream);
+      } catch (e) {
+        throw new Error("sum");
+      }
+    }
+    let j;
+    try {
+      j = JSON.parse(new TextDecoder().decode(raw));
+    } catch (e) {
+      throw new Error("data");
+    }
+    if (!store.validSave(j)) throw new Error("data");
+    return j;
+  }
+  function saveSummary(d) {
+    return {
+      tier: store.tierOf(d.rating || 0).name,
+      rating: d.rating || 0,
+      wins: d.wins || 0,
+      losses: d.losses || 0,
+      ach: Object.keys(d.ach || {}).length
+    };
+  }
+  function homeScreenInfo() {
+    const ua = navigator.userAgent || "";
+    const ios = /iPhone|iPad|iPod/.test(ua) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    let standalone = false;
+    try {
+      standalone = navigator.standalone === true || window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+    } catch (e) {
+    }
+    return { ios, standalone, kakao: /KAKAOTALK/i.test(ua) };
+  }
+
   // ../scrap-duel/js/scenes/lobby.js
   var LobbyView = class {
     constructor(app2) {
@@ -16405,6 +16572,8 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         return e;
       };
       let pnl = null;
+      const hs = homeScreenInfo();
+      const hsNote = hs.ios && hs.standalone ? Tx("📱 홈 화면 앱은 사파리와 기록이 따로예요. 사파리에서 하던 기록은 거기서 저장 코드를 만들어 여기에 넣으면 옮겨져요.") : hs.ios ? Tx("📱 아이폰은 사파리에서 공유 → 홈 화면에 추가로 깔아 두면 기록이 안 지워져요. 홈 화면 앱은 기록이 따로라서, 먼저 저장 코드를 복사해 두었다가 거기서 넣어 주세요.") + (hs.kakao ? " " + Tx("(카톡에서 열었으면 먼저 사파리로 여세요)") : "") : null;
       const body = h(
         "div",
         { class: "set" },
@@ -16450,6 +16619,13 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           setScreenMode(v);
           this.app.onScreen && this.app.onScreen();
         })),
+        h("div", { class: "lrow" }, h("span", { text: Tx("기록 옮기기") }), h(
+          "div",
+          { class: "seg" },
+          h("button", { text: Tx("📤 저장 코드 만들기"), onclick: () => this.openSaveOut() }),
+          h("button", { text: Tx("📥 저장 코드 넣기"), onclick: () => this.openSaveIn() })
+        )),
+        hsNote ? h("p", { class: "note", text: hsNote }) : null,
         h("div", { class: "note", html: Tx("<b>진행</b> — VS 화면 다음 <b>60초 동안 무기 조합</b>: 둘 다 똑같은 부품 꾸러미로 만들어요. 다음 라운드 전에는 30초 동안 새 부품 2개로 개조할 수 있고, 진 쪽은 보너스 부품을 하나 더 받아요.<br><b>조작</b> — 왼쪽 화면을 누른 채 움직이면 이동, 오른쪽 버튼으로 공격·회피·방어·특수 기술. 공격을 길게 누르면 충전 공격, 화염방사기·기관총은 누르고 있으면 계속 쏴요. <b>대쉬하자마자 공격하면 기습</b> — 미끄러지며 더 세게 치고 멀리 날려요.<br><b>보급 상자</b> — 하늘에서 낙하산 상자가 떨어져요. 바닥의 그림자를 보고 먼저 가서 밟으면 획득: 회복 · 방패(10초) · 폭탄(💣 버튼으로 던지기) · 스피드 · 수리(부서진 무기 복구).<br><b>링 아웃</b> — 상대를 가장자리 밖으로 날려 보내면 바로 K.O.! 체력이 깎일수록 더 멀리 날아가요. 공격을 끝까지 모은 충전 공격이 날려 보내기. 가장자리에 매달리면 잠깐 버틸 수 있고, 매달린 상대를 치면 떨어져요.<br><b>맵 위험 요소</b> — 맵마다 하나씩: 자석 크레인 · 프레스 · 깨지는 얼음 · 신호기 팔 · 회전 통나무 · 용암 분출. 바닥에 빨간 표시가 뜨면 피하세요.<br><b>기술</b> — 방어만 하는 상대에게 가까이서 공격하면 <b>멱살 잡기</b>(잡히면 회피로 탈출). 공격이 닿기 직전에 구르면 <b>저스트 회피</b>(게이지 + 다음 한 방 1.5배). 체력이 25% 아래면 <b>위기</b>: 게이지가 빨리 차요.<br><b>가로 화면</b> — 폰을 세로로 들고 있으면 게임이 옆으로 누워요. 폰을 눕혀서 하세요. 방향이 반대면 위 설정에서 바꿀 수 있어요.<br><b>컴퓨터</b> — WASD(방향키) 이동 · 왼쪽 클릭 공격(꾹 누르면 충전) · 오른쪽 클릭 스킬 · Space 대쉬 · Shift 방어(누르고 있기) · E 폭탄 · 1~4 도발") }),
         h(
           "div",
@@ -16468,6 +16644,158 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         store.ok ? null : h("p", { class: "note", text: Tx("이 환경에서는 기록을 저장할 수 없어서 새로 열면 초기화돼요.") })
       );
       pnl = UI.panel(Tx("설정"), body);
+    }
+    // ── 저장 코드: 기록을 다른 폰 · 브라우저 · 아이폰 홈 화면 앱으로 옮기기 ──
+    async openSaveOut() {
+      let code = "";
+      try {
+        code = await makeSaveCode();
+      } catch (e) {
+        UI.toast(Tx("저장 코드를 만들지 못했어요"), "org");
+        return;
+      }
+      const ta = h("textarea", { class: "inp savecode", readonly: "readonly", rows: 4, spellcheck: "false", "aria-label": Tx("저장 코드") });
+      ta.value = code;
+      const msg = h("p", { class: "note" });
+      const say = (ok, text) => {
+        msg.textContent = text;
+        msg.classList.toggle("ok", ok);
+        msg.classList.toggle("err", !ok);
+      };
+      const copy = async () => {
+        let ok = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(code);
+            ok = true;
+          }
+        } catch (e) {
+          ok = false;
+        }
+        if (!ok) {
+          try {
+            ta.removeAttribute("readonly");
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, code.length);
+            ok = document.execCommand("copy");
+          } catch (e) {
+            ok = false;
+          }
+          ta.setAttribute("readonly", "readonly");
+          ta.blur();
+        }
+        if (ok) {
+          say(true, Tx("복사했어요! 다른 폰이나 브라우저에서 붙여 넣으세요."));
+          this.app.snd.play("click", { pitch: 1.2, vol: 0.5 });
+        } else say(false, Tx("자동 복사가 안 돼요. 위 칸을 길게 눌러 전체 선택 → 복사해 주세요."));
+      };
+      const send = async () => {
+        try {
+          await navigator.share({ title: Tx("철컥! 저장 코드"), text: code });
+        } catch (e) {
+          if (!e || e.name !== "AbortError") copy();
+        }
+      };
+      const body = h(
+        "div",
+        { class: "set" },
+        h("p", { class: "note", text: Tx("이 코드를 복사해서 다른 폰이나 브라우저의 설정 → 기록 옮기기 → 📥 저장 코드 넣기에 붙여 넣으면 지금 기록이 그대로 옮겨져요.") }),
+        ta,
+        h(
+          "div",
+          { class: "row" },
+          h("button", { class: "btn", onclick: copy }, Tx("📋 복사하기")),
+          typeof navigator.share === "function" ? h("button", { class: "btn dark", onclick: send }, Tx("📨 보내기")) : null
+        ),
+        msg,
+        h("p", { class: "note", text: Tx("다른 사람에게는 주지 마세요. 내 친구 코드도 같이 옮겨져요.") })
+      );
+      UI.panel(Tx("저장 코드"), body);
+    }
+    openSaveIn() {
+      const ta = h("textarea", { class: "inp savecode in", rows: 4, spellcheck: "false", autocomplete: "off", autocorrect: "off", autocapitalize: "off", placeholder: "CLK1:…", "aria-label": Tx("저장 코드") });
+      const msg = h("p", { class: "note" });
+      const fail = (text) => {
+        msg.textContent = text;
+        msg.classList.add("err");
+      };
+      const load = async () => {
+        let j;
+        try {
+          j = await readSaveCode(ta.value);
+        } catch (e) {
+          const k2 = e && e.message;
+          fail(k2 === "zip" ? Tx("이 브라우저는 이 코드를 읽을 수 없어요. 최신 크롬이나 사파리에서 해 주세요.") : !ta.value.trim() ? Tx("먼저 칸에 저장 코드를 붙여 넣어 주세요.") : Tx("코드가 잘렸거나 틀렸어요. 처음부터 끝까지 다시 복사해 주세요."));
+          return;
+        }
+        ta.blur();
+        msg.textContent = "";
+        this.confirmImport(j);
+      };
+      const paste = async () => {
+        try {
+          const t = await navigator.clipboard.readText();
+          if (t) {
+            ta.value = t;
+            msg.textContent = "";
+          }
+        } catch (e) {
+          fail(Tx("위 칸을 길게 눌러 붙여 넣어 주세요."));
+        }
+      };
+      const body = h(
+        "div",
+        { class: "set" },
+        h("p", { class: "note", text: Tx("다른 곳에서 만든 저장 코드를 아래 칸에 붙여 넣고 📥 불러오기를 누르세요.") }),
+        ta,
+        h(
+          "div",
+          { class: "row" },
+          navigator.clipboard && typeof navigator.clipboard.readText === "function" ? h("button", { class: "btn dark", onclick: paste }, Tx("📋 붙여 넣기")) : null,
+          h("button", { class: "btn grn", onclick: load }, Tx("📥 불러오기"))
+        ),
+        msg
+      );
+      UI.panel(Tx("저장 코드 넣기"), body);
+    }
+    confirmImport(j) {
+      const c = CHARACTERS[j.char];
+      if (!c) {
+        j.char = "bolt";
+        j.variant = 0;
+      } else if (!c.variants || !c.variants[j.variant]) j.variant = 0;
+      const line = (d) => {
+        const s = saveSummary(d);
+        return Tx`${s.tier} ${s.rating}점 · ${s.wins}승 ${s.losses}패 · 업적 ${s.ach}개`;
+      };
+      let pnl = null;
+      const body = h(
+        "div",
+        { class: "set" },
+        h("div", { class: "lrow" }, h("span", { text: Tx("코드 속 기록") }), h("b", { text: line(j) })),
+        h("div", { class: "lrow" }, h("span", { text: Tx("지금 기록") }), h("span", { text: line(store.d) })),
+        h("p", { class: "note", text: Tx("바꾸면 지금 이 기기의 기록은 사라지고 코드 속 기록으로 바뀌어요. 그래픽 · 소리 같은 설정은 그대로예요.") }),
+        h(
+          "div",
+          { class: "row" },
+          h("button", { class: "btn dark", onclick: () => pnl.close() }, Tx("취소")),
+          h("button", { class: "btn grn", onclick: () => {
+            if (!store.importData(j)) {
+              UI.toast(Tx("이 브라우저에는 기록을 저장할 수 없어요"), "org");
+              return;
+            }
+            UI.toast(Tx("기록을 옮겼어요! 다시 여는 중…"), "grn");
+            setTimeout(() => {
+              try {
+                location.reload();
+              } catch (e) {
+              }
+            }, 700);
+          } }, Tx("바꾸기"))
+        )
+      );
+      pnl = UI.panel(Tx("기록 바꾸기"), body);
     }
     // ── 입력 (가구 누르기) ──
     installInput() {
@@ -19807,7 +20135,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           setLang(LANG === "ko" ? "en" : "ko");
         }
       });
-      this.el = h("div", { class: "title", role: "button", "aria-label": Tx("게임 시작") }, logo, tap, chips, h("div", { class: "tver", text: Tx("v0.6 테스트 버전") }), langBtn);
+      this.el = h("div", { class: "title", role: "button", "aria-label": Tx("게임 시작") }, logo, tap, chips, h("div", { class: "tver", text: Tx("v0.7 테스트 버전") }), langBtn);
       const dh = darkHint();
       if (dh) this.el.appendChild(dh);
       UI.root.append(this.el);
