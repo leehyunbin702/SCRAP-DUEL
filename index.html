@@ -589,7 +589,7 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
     }
   });
 
-  // scrap-duel/js/core/i18n_en.js
+  // ../scrap-duel/js/core/i18n_en.js
   var EN = {
     "v0.6 테스트 버전": "v0.6 test build",
     "🌙 화면이 검게 보이나요?": "🌙 Does the screen look black?",
@@ -1249,7 +1249,7 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
     "WebGL2를 지원하지 않는 브라우저예요.": "This browser doesn't support WebGL2."
   };
 
-  // scrap-duel/js/core/i18n.js
+  // ../scrap-duel/js/core/i18n.js
   var KEY = "scrapduel.lang";
   var LANGS = [["ko", "한국어"], ["en", "English"]];
   function pick() {
@@ -1327,7 +1327,7 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
   } catch (e) {
   }
 
-  // scrap-duel/js/engine/math.js
+  // ../scrap-duel/js/engine/math.js
   var DEG = Math.PI / 180;
   var TAU = Math.PI * 2;
   var clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -1786,7 +1786,7 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
     return dx * dx + dy * dy + dz * dz;
   }
 
-  // scrap-duel/js/engine/geom.js
+  // ../scrap-duel/js/engine/geom.js
   var MAT = { PAINT: 0, METAL: 1, RUBBER: 2, ENERGY: 3, GLASS: 4, SKIN: 5, CLOTH: 6, LIGHT: 7, FACE: 8 };
   var STRIDE = 15;
   function hex(h2) {
@@ -2264,7 +2264,7 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
     return out;
   }
 
-  // scrap-duel/js/engine/renderer.js
+  // ../scrap-duel/js/engine/renderer.js
   var Node = class {
     constructor(name = "") {
       this.name = name;
@@ -3061,7 +3061,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/engine/music.js
+  // ../scrap-duel/js/engine/music.js
   var mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
   var NI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   function midi(tok) {
@@ -3656,7 +3656,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/engine/audio.js
+  // ../scrap-duel/js/engine/audio.js
   var Sound = class {
     constructor() {
       this.ctx = null;
@@ -4416,7 +4416,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/data/parts.js
+  // ../scrap-duel/js/data/parts.js
   var CAT_NAME = { handle: Tx("손잡이"), link: Tx("연결 부품"), head: Tx("공격 부품"), core: Tx("동력 코어"), aux: Tx("보조 장치"), armor: Tx("방어 부품") };
   var CAT_COLOR = { handle: "#c9a26b", link: "#9aa7b5", head: "#ff6b4a", core: "#4fd2ff", aux: "#8fe36b", armor: "#d7b85a" };
   var ELEMENTS = {
@@ -4771,7 +4771,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     dash: { name: Tx("추진 돌진"), cost: 25, cd: 3 }
   };
 
-  // scrap-duel/js/view/partModels.js
+  // ../scrap-duel/js/view/partModels.js
   var K = {
     steel: hex(13618372),
     dsteel: hex(7828602),
@@ -5341,7 +5341,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     if (inst.piston) inst.piston.pos.y = 0.12 + (st.extend || 0) * 0.08;
   }
 
-  // scrap-duel/js/view/characters.js
+  // ../scrap-duel/js/view/characters.js
   var SK = {
     hipY: 0.3,
     hipX: 0.085,
@@ -6001,7 +6001,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/world/scenery.js
+  // ../scrap-duel/js/world/scenery.js
   var dir = (x, y, z) => {
     const l = Math.hypot(x, y, z);
     return [x / l, y / l, z / l];
@@ -6152,14 +6152,59 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     g.cyl(0.55, 0.6, 0.12, 32, { m: T(0, 0.06, 0), c: hex(4867664), mat: MAT.METAL });
     for (let k2 = 0; k2 < 24; k2++) g.cyl(0.5, 0.5, 0.125, 2, { m: T(0, 0.065, 0), a0: k2 / 24 * Math.PI * 2, arc: Math.PI / 12, caps: false, c: k2 % 2 ? hex(1907488) : hex(16762930), mat: MAT.PAINT });
     g.torus(0.4, 0.015, 32, 5, { m: T(0, 0.125, 0), c: hex(7336191), mat: MAT.LIGHT });
-    g.rbox(5, 2.6, 0.08, 0.02, 1, { m: T(0, 1.2, -2), c: hex(3814720), mat: MAT.PAINT });
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 16; c++) g.sphere(0.02, 4, 3, { m: T(-2.2 + c * 0.29, 0.2 + r * 0.3, -1.95), c: hex(2367786), mat: MAT.PAINT });
-    for (const [x, y, rz, c] of [[-1.8, 1.6, 20, 14174266], [-1.2, 1.9, -10, 4094934], [1.4, 1.7, 35, 16762930], [1.9, 1.2, -25, 6271834]]) g.rbox(0.08, 0.55, 0.04, 0.02, 1, { m: T(x, y, -1.93, 0, 0, rz), c: hex(c), mat: MAT.PAINT });
     root.add(meshNode2(R3, g, "benchTable", { noOutline: false }));
+    root.add(buildBenchRoom(R3));
     return root;
   }
+  function buildBenchRoom(R3) {
+    const rng = makeRng(31), W = 8, H = 7.5;
+    const concrete = hex(4933203), concrete2 = hex(4341066), block = hex(7102322), metal = hex(8226192), dark = hex(2762544), wood2 = hex(6176809);
+    const g = new Geo();
+    g.rbox(W * 2 + 0.4, 0.1, W * 2 + 0.4, 0.02, 1, { m: T(0, -0.26, 0), c: concrete2, mat: MAT.PAINT });
+    for (let i = -W + 1; i < W; i += 2) for (let j = -W + 1; j < W; j += 2) if (Math.abs(i) > 1 || Math.abs(j) > 1) g.rbox(1.92, 0.02, 1.92, 0.01, 1, { m: T(i, -0.2, j), c: shade3(concrete, 0.9 + rng() * 0.18), mat: MAT.PAINT });
+    for (const z of [-2.35, 2.35]) g.rbox(6.6, 0.025, 0.14, 0.01, 1, { m: T(0, -0.19, z), c: hex(16762930), mat: MAT.PAINT });
+    for (const x of [-3.35, 3.35]) g.rbox(0.14, 0.025, 4.8, 0.01, 1, { m: T(x, -0.19, 0), c: hex(16762930), mat: MAT.PAINT });
+    for (let r = 0; r * 0.5 < H; r++) for (let c = 0; c <= W * 2; c++) g.rbox(0.96, 0.48, 0.14, 0.02, 1, { m: T(-W + c + r % 2 * 0.5 - 0.25, 0.05 + r * 0.5, -W), c: shade3(block, 0.82 + rng() * 0.26), mat: MAT.PAINT });
+    g.rbox(W * 2, H, 0.1, 0.02, 1, { m: T(0, H / 2 - 0.2, -W - 0.1), c: shade3(block, 0.7), mat: MAT.PAINT });
+    g.rbox(5, 2.6, 0.08, 0.02, 1, { m: T(0, 1.9, -W + 0.12), c: hex(3814720), mat: MAT.PAINT });
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 16; c++) g.sphere(0.02, 4, 3, { m: T(-2.2 + c * 0.29, 0.9 + r * 0.3, -W + 0.17), c: hex(2367786), mat: MAT.PAINT });
+    for (const [x, y, rz, c] of [[-1.8, 2.3, 20, 14174266], [-1.2, 2.6, -10, 4094934], [1.4, 2.4, 35, 16762930], [1.9, 1.9, -25, 6271834]]) g.rbox(0.08, 0.55, 0.04, 0.02, 1, { m: T(x, y, -W + 0.19, 0, 0, rz), c: hex(c), mat: MAT.PAINT });
+    g.torus(0.5, 0.05, 24, 6, { m: T(0, 4.6, -W + 0.15, 90, 0, 0), c: hex(7336191), mat: MAT.LIGHT });
+    for (let k2 = 0; k2 < 8; k2++) {
+      const a = k2 / 8 * Math.PI * 2;
+      g.rbox(0.09, 0.22, 0.06, 0.02, 1, { m: T(Math.cos(a) * 0.62, 4.6 + Math.sin(a) * 0.62, -W + 0.15, 0, 0, a / DEG + 90), c: hex(7336191), mat: MAT.LIGHT });
+    }
+    for (const sx of [-1, 1]) {
+      for (let k2 = 0; k2 * 0.6 < W * 2 + 0.6; k2++) g.rbox(0.1, H, 0.6, 0.02, 1, { m: T(sx * W, H / 2 - 0.2, -W + 0.3 + k2 * 0.6), c: shade3(metal, 0.82 + k2 % 2 * 0.12), mat: MAT.METAL });
+      for (const y of [1, 2.2]) {
+        g.rbox(0.5, 0.06, 4.2, 0.02, 1, { m: T(sx * (W - 0.3), y, -0.6 * sx), c: wood2, mat: MAT.PAINT });
+        for (let i = 0; i < 5; i++) {
+          const sz = 0.3 + rng() * 0.25;
+          g.rbox(sz, sz, sz, 0.03, 1, { m: T(sx * (W - 0.32), y + 0.03 + sz / 2, -0.6 * sx - 1.7 + i * 0.85, 0, rng() * 20 - 10, 0), c: [hex(14174266), hex(4094934), hex(16762930), hex(6271834), hex(11563072)][(i + (y > 2 ? 2 : 0)) % 5], mat: MAT.PAINT });
+        }
+      }
+    }
+    g.rbox(0.1, 1.6, 3, 0.04, 2, { m: T(-W + 0.08, 3.9, 2.4), c: hex(16756848), mat: MAT.LIGHT });
+    for (const z of [0.9, 2.4, 3.9]) g.rbox(0.16, 1.8, 0.12, 0.02, 1, { m: T(-W + 0.12, 3.9, z), c: wood2, mat: MAT.PAINT });
+    g.rbox(0.16, 0.12, 3.2, 0.02, 1, { m: T(-W + 0.12, 3.9, 2.4), c: wood2, mat: MAT.PAINT });
+    for (let r = 0; r < 18; r++) g.rbox(7.6, 0.24, 0.12, 0.04, 1, { m: T(0, -0.05 + r * 0.26, W), c: shade3(hex(9081760), r % 2 ? 0.92 : 1.04), mat: MAT.METAL });
+    for (const x of [-4.2, 4.2]) g.rbox(0.4, 5, 0.3, 0.04, 1, { m: T(x, 2.3, W), c: hex(16762930), mat: MAT.PAINT });
+    g.rbox(8.8, 0.5, 0.35, 0.04, 1, { m: T(0, 4.8, W), c: dark, mat: MAT.PAINT });
+    const pw = W - 4.4 + 0.1;
+    for (const x of [-1, 1]) g.rbox(pw, H, 0.2, 0.02, 1, { m: T(x * (W - pw / 2 + 0.05), H / 2 - 0.2, W), c: shade3(block, 0.9), mat: MAT.PAINT });
+    g.rbox(W * 2, H - 4.9, 0.2, 0.02, 1, { m: T(0, (H + 4.9) / 2 - 0.1, W), c: shade3(block, 0.85), mat: MAT.PAINT });
+    g.rbox(0.9, 0.36, 0.06, 0.03, 1, { m: T(6, 3.4, W - 0.12), c: hex(6283387), mat: MAT.LIGHT });
+    g.rbox(W * 2 + 0.4, 0.2, W * 2 + 0.4, 0.02, 1, { m: T(0, H, 0), c: dark, mat: MAT.PAINT });
+    for (const z of [-6, -3, 0, 3, 6]) g.rbox(W * 2, 0.35, 0.3, 0.03, 1, { m: T(0, H - 0.28, z), c: hex(3814720), mat: MAT.METAL });
+    for (const x of [-2.6, 2.6]) {
+      g.cyl(0.02, 0.02, 0.7, 6, { m: T(x, H - 0.45, -1.5), c: dark, mat: MAT.METAL });
+      g.cyl(0.42, 0.12, 0.3, 16, { m: T(x, H - 0.95, -1.5), c: hex(4094934), mat: MAT.PAINT });
+      g.cyl(0.36, 0.36, 0.03, 16, { m: T(x, H - 1.11, -1.5), c: hex(16773832), mat: MAT.LIGHT });
+    }
+    return meshNode2(R3, g, "benchRoom", { noShadow: true });
+  }
 
-  // scrap-duel/js/engine/particles.js
+  // ../scrap-duel/js/engine/particles.js
   var PK = { GLOW: 0, SPARK: 1, RING: 2, SMOKE: 3, DEBRIS: 4, HEX: 5, BLOB: 6, MARK: 7, STAR: 8, BOLT: 9, SHARD: 10, FLAME: 11, DROP: 12 };
   var Particles = class {
     constructor(max = 800, additive = true) {
@@ -6300,7 +6345,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/world/mapviews.js
+  // ../scrap-duel/js/world/mapviews.js
   var SQ3 = Math.sqrt(3);
   var solid = (R3, g, name) => meshNode2(R3, g, name);
   var flat = (R3, g, name) => meshNode2(R3, g, name, { noShadow: true, noOutline: true });
@@ -6841,7 +6886,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   }
   var MAP_BUILDERS = { scrapyard: buildScrapyard, factory: buildFactory, ice: buildIce, train: buildTrain, forest: buildForest, lava: buildLava };
 
-  // scrap-duel/js/world/stages.js
+  // ../scrap-duel/js/world/stages.js
   var dir2 = (x, y, z) => {
     const l = Math.hypot(x, y, z);
     return [x / l, y / l, z / l];
@@ -6937,7 +6982,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   }
   var TITLE_ENV = { sunDir: dir2(0.4, 0.75, 0.55), sunCol: [1, 0.84, 0.66], sky: [0.5, 0.5, 0.78], ground: [0.58, 0.44, 0.32], fogCol: [1, 0.74, 0.56], fog: [20, 70], outline: [0.13, 0.07, 0.09], shadowRadius: 9, bloom: 0.9, vignette: 0.6, sat: 1.12 };
 
-  // scrap-duel/js/world/arena.js
+  // ../scrap-duel/js/world/arena.js
   var SQ32 = Math.sqrt(3);
   var mirror = (o) => [o, Object.assign({}, o, { x: -o.x, z: -o.z })];
   var spawnsAt = (x, z = 0) => [{ x: -x, z: -z, yaw: Math.PI / 2 }, { x, z, yaw: -Math.PI / 2 }];
@@ -7091,7 +7136,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   var arenaCopy = (id) => JSON.parse(JSON.stringify(MAPS[id] || MAPS.scrapyard));
   var FALL_NAME = { pit: Tx("고철 구덩이로 추락!"), machine: Tx("기계 속으로 추락!"), shredder: Tx("분쇄기로 빨려 들어감!"), water: Tx("얼음물에 풍덩!"), track: Tx("선로로 추락!"), forest: Tx("나무 아래로 추락!"), lava: Tx("용암에 풍덩!") };
 
-  // scrap-duel/js/ui/dom.js
+  // ../scrap-duel/js/ui/dom.js
   var $ = (s, r = document) => r.querySelector(s);
   function h(tag, a = {}, ...kids) {
     const e = document.createElement(tag);
@@ -7224,7 +7269,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/ui/screen.js
+  // ../scrap-duel/js/ui/screen.js
   var SCR = { rot: 0, W: 0, H: 0, vw: 0, vh: 0, mode: "auto" };
   var stage = null;
   var isTouch = () => (navigator.maxTouchPoints || 0) > 0 || window.matchMedia && matchMedia("(pointer: coarse)").matches;
@@ -7302,7 +7347,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return toGame(r.left + r.width / 2, r.top + r.height / 2);
   }
 
-  // scrap-duel/js/ui/controls.js
+  // ../scrap-duel/js/ui/controls.js
   var KEYMAP = {
     KeyW: "up",
     KeyA: "left",
@@ -7646,7 +7691,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/core/store.js
+  // ../scrap-duel/js/core/store.js
   var KEY2 = "scrapduel.save.v1";
   var TIERS = [
     { name: Tx("브론즈"), min: 0 },
@@ -7748,7 +7793,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/weapons/weapon.js
+  // ../scrap-duel/js/weapons/weapon.js
   var UID = 1;
   function newPart(type, durFrac = 1) {
     const d = PARTS[type];
@@ -8273,7 +8318,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return w;
   }
 
-  // scrap-duel/js/world/stage.js
+  // ../scrap-duel/js/world/stage.js
   var SQ33 = Math.sqrt(3);
   function inPad(p, x, z, m = 0) {
     let dx = x - p.x, dz = z - p.z;
@@ -8834,7 +8879,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/combat/moves.js
+  // ../scrap-duel/js/combat/moves.js
   var k = (t, x, y, z, p, yw, r = 0) => [t, x, y, z, p, yw, r];
   var POSES = {
     idle: {
@@ -8995,7 +9040,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return out;
   }
 
-  // scrap-duel/js/combat/sim.js
+  // ../scrap-duel/js/combat/sim.js
   var DT = 1 / 60;
   var BODY = { r: 0.36, y0: 0.22, y1: 1.32 };
   var SPEED = 6.6;
@@ -11271,7 +11316,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/combat/ai.js
+  // ../scrap-duel/js/combat/ai.js
   var LV = {
     react: [0.45, 0.3, 0.2, 0.12],
     dodge: [0.12, 0.32, 0.55, 0.75],
@@ -11772,7 +11817,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/ui/reveal.js
+  // ../scrap-duel/js/ui/reveal.js
   var HEAD_NAME = { head_spare: Tx("작은 칼"), head_blade: Tx("강철 칼"), head_hammer: Tx("망치"), head_drill: Tx("드릴"), head_cannon: Tx("플라스마포"), head_glove: Tx("펀치 글러브"), head_flamer: Tx("화염방사기"), head_gatling: Tx("기관총"), head_bomb: Tx("폭탄 발사기") };
   function weaponName(w) {
     if (!w || !w.root) return Tx("맨손");
@@ -11801,7 +11846,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return h("div", { class: "reveal" }, side(left, false), h("div", { class: "rv-mid" }, h("div", { class: "rv-vs disp", text: "VS" }), h("div", { class: "rv-map disp", text: mp.name, style: `color:${mp.color}` }), h("div", { class: "rv-sub", text: mp.sub })), side(1 - left, true));
   }
 
-  // scrap-duel/js/net/webroom.js
+  // ../scrap-duel/js/net/webroom.js
   var BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt", "wss://test.mosquitto.org:8081/mqtt"];
   var ICE = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }, { urls: "stun:stun.cloudflare.com:3478" }];
   var NS = "scrapduel/7kq2/v2/";
@@ -12490,7 +12535,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return sys.api;
   }
 
-  // scrap-duel/js/core/replay.js
+  // ../scrap-duel/js/core/replay.js
   var PRE = 1;
   var POST = 1.45;
   var rateAt = (off) => off < -0.1 ? 0.7 : off < 0.25 ? 0.24 : 0.9;
@@ -12551,7 +12596,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/net/net.js
+  // ../scrap-duel/js/net/net.js
   var PROTO = 2;
   var ENC = new TextEncoder();
   var TARGET_WINS = 3;
@@ -13899,7 +13944,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return ROOM;
   }
 
-  // scrap-duel/js/ui/tutorial.js
+  // ../scrap-duel/js/ui/tutorial.js
   var TUT_PARTS = ["grip_long", "head_blade", "core_fire"];
   var steps = (pc) => [
     { id: "move", title: Tx("이동"), text: pc ? Tx("키보드 W A S D (또는 방향키)로 움직여 보세요") : Tx("화면 왼쪽 아무 데나 누른 채 끌면 움직여요"), keys: pc ? ["W", "A", "S", "D"] : null },
@@ -14077,7 +14122,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     const pnl = UI.panel(Tx("처음이신가요?"), body);
   }
 
-  // scrap-duel/js/core/match.js
+  // ../scrap-duel/js/core/match.js
   var Match = class {
     // mode: ranked · free · lab(연습장) · friend(방장)
     constructor(app2, mode, opts = {}) {
@@ -14701,7 +14746,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/view/weaponView.js
+  // ../scrap-duel/js/view/weaponView.js
   var _inv = M4.create();
   var _v5 = new V3();
   var _ra = new V3();
@@ -14891,7 +14936,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/view/fx.js
+  // ../scrap-duel/js/view/fx.js
   var R = Math.random;
   var rr = (a, b) => a + R() * (b - a);
   var COL = {
@@ -15463,7 +15508,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/net/social.js
+  // ../scrap-duel/js/net/social.js
   var FC_CH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   var newFC = () => Array.from({ length: 6 }, () => FC_CH[Math.floor(Math.random() * FC_CH.length)]).join("");
   var normFC = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
@@ -15944,7 +15989,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/ui/friends.js
+  // ../scrap-duel/js/ui/friends.js
   var ST = { lobby: [Tx("🟢 접속 중"), "on"], room: [Tx("🚪 대전방"), "room"], play: [Tx("⚔ 대전 중"), "play"] };
   function openFriends(app2, startTab) {
     const S2 = social.d;
@@ -16116,7 +16161,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return pnl;
   }
 
-  // scrap-duel/js/scenes/lobby.js
+  // ../scrap-duel/js/scenes/lobby.js
   var LobbyView = class {
     constructor(app2) {
       this.app = app2;
@@ -16531,7 +16576,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/view/meshfx.js
+  // ../scrap-duel/js/view/meshfx.js
   var R2 = Math.random;
   var rr2 = (a, b) => a + R2() * (b - a);
   var _qy2 = new Quat();
@@ -16711,7 +16756,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/scenes/battle.js
+  // ../scrap-duel/js/scenes/battle.js
   var _q5 = new Quat();
   var _q24 = new Quat();
   var _qy3 = new Quat();
@@ -18549,7 +18594,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/scenes/assembly.js
+  // ../scrap-duel/js/scenes/assembly.js
   var CLS_NAME = { slash: Tx("베기"), smash: Tx("내려찍기"), drill: Tx("드릴 연타"), shoot: Tx("에너지 사격"), whip: Tx("채찍 휘두르기"), spin: Tx("양날 회전"), bash: Tx("맨손 치기"), bomb: Tx("폭탄 던지기"), flame: Tx("불꽃 뿜기"), gun: Tx("연사"), punch: Tx("주먹 날리기"), axial: Tx("찌르기") };
   var SOCK_NAME = { front: Tx("앞 끝"), back: Tx("뒤 끝"), side: Tx("옆면"), pommel: Tx("손잡이 끝"), left: Tx("왼쪽"), right: Tx("오른쪽"), top: Tx("윗면") };
   var STATS = [["atk", Tx("공격력")], ["spd", Tx("공격속도")], ["rng", Tx("사거리")], ["mob", Tx("기동성")], ["dur", Tx("내구도")]];
@@ -19541,6 +19586,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       o.target.lerp(tgt, 1 - Math.exp(-6 * dt));
       const d = this.test ? 3.4 : o.dist;
       this.cam.pos.set(o.target.x + Math.sin(o.yaw) * Math.cos(o.pitch) * d, o.target.y + Math.sin(o.pitch) * d, o.target.z + Math.cos(o.yaw) * Math.cos(o.pitch) * d);
+      if (this.cam.pos.y < 0.2) this.cam.pos.y = 0.2;
       if (this.camKick) {
         this.cam.pos.y += this.camKick * (Math.random() - 0.5);
         this.camKick *= 0.85;
@@ -19649,7 +19695,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/ui/darkhint.js
+  // ../scrap-duel/js/ui/darkhint.js
   var KEY3 = "scrapduel.darkhint";
   function forcedDarkLikely() {
     let dark = false, samsung = false, inapp = false, touch = false, forced = false;
@@ -19708,7 +19754,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return el;
   }
 
-  // scrap-duel/js/scenes/title.js
+  // ../scrap-duel/js/scenes/title.js
   var TitleView = class {
     constructor(app2) {
       this.app = app2;
@@ -19846,7 +19892,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
 
-  // scrap-duel/js/main.js
+  // ../scrap-duel/js/main.js
   var app = { view: "loading", match: null, thumbs: {}, _charThumbs: {}, _mapThumbs: {} };
   window.__app = app;
   var nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
