@@ -20,6 +20,7 @@
   --sat: 0px; --sar: 0px; --sab: 0px; --sal: 0px; --vw: calc(1 * var(--vw)); --vh: calc(1 * var(--vh)); color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #000; touch-action: none; overscroll-behavior: none; }
+body { position: fixed; inset: 0; } /* 아이폰에서 페이지가 위로 밀리지 않게 */
 body { font-family: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: var(--paper); user-select: none; -webkit-user-select: none; }
 #stage { position: fixed; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; overflow: hidden; }
 @media (orientation: portrait) and (pointer: coarse) { #stage { width: 100vh; height: 100vw; transform: translate(100vw, 0) rotate(90deg); } }
@@ -7230,14 +7231,45 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   function initScreen(mode) {
     stage = document.getElementById("stage");
     SCR.mode = mode || "auto";
+    for (const ev of ["gesturestart", "gesturechange", "gestureend"]) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("focusout", () => setTimeout(() => keepStill(performance.now(), true), 80));
     updateScreen(true);
+  }
+  var editing = () => {
+    const a = document.activeElement;
+    return !!a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.isContentEditable);
+  };
+  var zoomFixAt = 0;
+  function keepStill(now, force) {
+    if (editing()) return;
+    const de = document.documentElement, b = document.body;
+    if (window.scrollX || window.scrollY || de.scrollTop || de.scrollLeft || b && (b.scrollTop || b.scrollLeft)) {
+      try {
+        window.scrollTo(0, 0);
+      } catch (e) {
+      }
+      de.scrollTop = de.scrollLeft = 0;
+      if (b) b.scrollTop = b.scrollLeft = 0;
+    }
+    const v = window.visualViewport;
+    if (v && v.scale > 1.02 && (force || now - zoomFixAt > 1500)) {
+      zoomFixAt = now;
+      const m = document.querySelector("meta[name=viewport]");
+      if (m) {
+        const c = m.getAttribute("content") || "";
+        m.setAttribute("content", c + ",minimum-scale=1");
+        setTimeout(() => m.setAttribute("content", c), 60);
+      }
+    }
   }
   function setScreenMode(mode) {
     SCR.mode = mode;
     updateScreen(true);
   }
   function updateScreen(force) {
-    const vw = window.innerWidth, vh = window.innerHeight;
+    keepStill(performance.now(), false);
+    const de = document.documentElement;
+    const vw = de.clientWidth || window.innerWidth, vh = de.clientHeight || window.innerHeight;
     if (!force && vw === SCR.vw && vh === SCR.vh) return false;
     SCR.vw = vw;
     SCR.vh = vh;
