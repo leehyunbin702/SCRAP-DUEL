@@ -168,6 +168,35 @@ html[lang=en] .pcard .n, html[lang=en] .dragcard .n { font-size: 12px; overflow-
 .en { width: min(220px, calc(26 * var(--vw))); height: 9px; background: #3a3560; border: 2px solid var(--line); border-radius: 6px; overflow: hidden; position: relative; }
 .en i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--sky); }
 .pl.r .en i { left: auto; right: 0; }
+/* 기력 (노란 막대): 낮으면 주황, 지치면 빨갛게 깜빡 */
+.st { width: min(220px, calc(26 * var(--vw))); height: 11px; background: #3a3560; border: 2px solid var(--line); border-radius: 6px; overflow: hidden; position: relative; margin-bottom: 1px; }
+.st i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#ffe066, #ffc832); transition: width .06s; }
+.pl.r .st i { left: auto; right: 0; }
+.st.low i { background: linear-gradient(#ffb066, #ff8a3d); }
+.st.tired { animation: stTired .32s steps(2) infinite; }
+.st.tired i { background: #ff4d5e; }
+@keyframes stTired { 0% { border-color: #ff4d5e; background: #5a2030; } 100% { border-color: var(--line); background: #3a3560; } }
+.act.a-atk.tired { filter: grayscale(.8) brightness(.7); }
+/* 코치 한마디: 아래 가운데 (조이스틱과 버튼 사이) */
+.coach, .tut-text, .vs .strip .tip { word-break: keep-all; overflow-wrap: anywhere; }
+.coach { position: absolute; left: 50%; bottom: calc(10px + var(--sab, 0px)); transform: translateX(-50%); z-index: 16; width: max-content; max-width: min(430px, 44%); background: rgba(29, 26, 46, .94); color: var(--paper); border: 3px solid var(--yel); border-radius: 14px; padding: 7px 12px; font-size: 15px; line-height: 1.35; text-align: center; pointer-events: none; box-shadow: 0 4px 0 var(--line); animation: coachIn .25s ease-out; }
+.coach.hide { display: none; }
+@keyframes coachIn { from { opacity: 0; transform: translateX(-50%) translateY(14px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+html.narrow .coach { max-width: 52%; font-size: 13px; }
+/* 상대 머리 위 신호: ‼ 힘 모으는 중 · ⚡ 지금 방어하면 완벽 방어 */
+/* 내 머리 위 기력 막대 */
+.stam { position: absolute; z-index: 13; pointer-events: none; transform: translate(-50%, -50%); width: 58px; height: 9px; background: rgba(29, 26, 46, .85); border: 2px solid var(--line); border-radius: 6px; overflow: hidden; }
+.stam.hide { display: none; }
+.stam i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#ffe066, #ffc832); }
+.stam.low i { background: linear-gradient(#ffb066, #ff8a3d); }
+.stam.tired { animation: stTired .32s steps(2) infinite; } .stam.tired i { background: #ff4d5e; }
+.cue { position: absolute; z-index: 27; pointer-events: none; transform: translate(-50%, -50%); font-size: 34px; line-height: 1; filter: drop-shadow(0 0 6px rgba(255, 230, 80, .9)) drop-shadow(0 2px 0 var(--line)); }
+.cue.hide { display: none; }
+.cue.warn { color: #ff4d5e; font-family: 'Black Han Sans', sans-serif; font-size: 30px; text-shadow: 2px 0 0 var(--line), -2px 0 0 var(--line), 0 2px 0 var(--line), 0 -2px 0 var(--line); filter: none; animation: cueWarn .3s ease-in-out infinite alternate; }
+.cue.bolt { animation: cueBolt .12s ease-out infinite alternate; }
+.cue.bolt.big { font-size: 46px; filter: drop-shadow(0 0 10px rgba(255, 80, 80, .95)) drop-shadow(0 2px 0 var(--line)); }
+@keyframes cueWarn { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -60%) scale(1.15); } }
+@keyframes cueBolt { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(1.25); } }
 .ht { width: min(220px, calc(26 * var(--vw))); height: 6px; background: transparent; border-radius: 4px; overflow: hidden; position: relative; }
 .ht i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ffb347, #ff4d5e); }
 .pl.r .ht i { left: auto; right: 0; }
@@ -265,6 +294,7 @@ html[lang=en] .act .spn { display: block; font-size: 11px; line-height: 1; max-w
 .vs .half.r img { transform: scaleX(-1); }
 .vs .nm2 { font-size: clamp(22px, calc(4.6 * var(--vw)), 42px); color: #fff; text-shadow: 2px 0 0 var(--line), -2px 0 0 var(--line), 0 2px 0 var(--line), 0 -2px 0 var(--line), 0 5px 0 var(--line); }
 .vs .w { font-size: clamp(12px, calc(2.4 * var(--vw)), 18px); color: #fff; background: rgba(0, 0, 0, .28); padding: 2px 10px; border-radius: 10px; }
+.vs .strip .tip { display: block; margin-top: 4px; padding-top: 4px; border-top: 2px dashed rgba(0, 0, 0, .25); font-size: clamp(11px, calc(2 * var(--vw)), 15px); color: #7a2a12; font-weight: 700; }
 .vs .x { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); font-size: clamp(64px, calc(13 * var(--vw)), 130px); color: var(--yel); z-index: 2; text-shadow: 4px 0 0 var(--line), -4px 0 0 var(--line), 0 4px 0 var(--line), 0 -4px 0 var(--line), 3px 3px 0 var(--line), -3px 3px 0 var(--line), 3px -3px 0 var(--line), -3px -3px 0 var(--line), 0 9px 0 var(--line); animation: vsx .5s .3s cubic-bezier(.2, 1.8, .4, 1) both; }
 .vs .strip { position: absolute; left: 0; right: 0; bottom: max(12px, var(--sab)); display: flex; justify-content: center; z-index: 3; animation: fadein .3s .55s both; }
 .vs .strip > div { background: var(--paper); color: var(--ink); border: 3px solid var(--line); border-radius: 16px; box-shadow: 0 4px 0 var(--line); padding: 6px 16px; text-align: center; max-width: 80%; }
@@ -578,6 +608,10 @@ html.short .frs-code .fc { font-size: 24px; } html.short .frs-row { min-height: 
 
 /* 조작 연습 */
 .tut { position: absolute; left: 50%; top: 110px; transform: translateX(-50%); z-index: 25; width: min(430px, calc(100% - 24px)); background: rgba(29, 26, 46, .94); border: 3px solid var(--line); border-radius: 16px; box-shadow: 0 5px 0 var(--line); padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
+html.short .tut:not(.end) { left: max(8px, var(--sal, 0px)); top: 84px; transform: none; width: min(318px, 39%); padding: 7px 9px; gap: 5px; }
+html.short .tut:not(.end) .tut-text { font-size: 13px; line-height: 1.3; }
+html.short .tut:not(.end) .tut-title { font-size: 18px; }
+html.short .tut:not(.end) .tut-top { flex-wrap: wrap; gap: 4px 6px; }
 .tut-top { display: flex; align-items: center; gap: 8px; }
 .tut-top b { color: var(--yel); font-size: 14px; white-space: nowrap; }
 .tut-top .tut-title { margin-right: auto; }
@@ -642,6 +676,46 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
 
   // ../scrap-duel/js/core/i18n_en.js
   var EN = {
+    "이제 마구 누르기만 해서는 못 이겨요!": "Mashing alone won't win anymore!",
+    "① <b>기력</b>: 마구 누르면 지쳐서 무방비<br>② <b>막고 반격</b>: 막으면 상대가 튕겨요<br>③ <b>완벽 방어</b>: 큰 공격은 ⚡ 번쩍할 때 방어를 톡": "① <b>Stamina</b>: mash and you get exhausted, wide open<br>② <b>Block & riposte</b>: a blocked foe bounces off<br>③ <b>Perfect block</b>: tap block when a big attack flashes ⚡",
+    "인형이 직접 때려 주는 연습 3개, 1분이면 끝나요.": "Three short drills where the dummy actually hits you — done in a minute.",
+    "🎓 새 조작 배우기": "🎓 Learn the new moves",
+    "나중에": "Later",
+    "v0.9 싸움이 바뀌었어요!": "v0.9: fighting has changed!",
+    "돌격형": "Brawler",
+    "반격형": "Counter",
+    "한방형": "Heavy hitter",
+    "잔꾀형": "Trickster",
+    "쉴 새 없이 몰아쳐요. 막고 버티면 스스로 지쳐요(헉헉) → 그때 반격!": "Attacks nonstop. Block and hold out — it tires itself out (panting) → then strike back!",
+    "막고 기다려요. 마구 치면 튕겨요 → 붙어서 공격을 한 번만 눌러 멱살!": "Blocks and waits. Mashing just bounces off → get close and press attack once to grab!",
+    "힘을 모아 크게 쳐요(‼). ⚡ 번쩍하는 순간 방어를 톡 → 완벽 방어!": "Charges up big hits (‼). Tap block the moment it flashes ⚡ → perfect block!",
+    "멱살 · 기습 · 폭탄을 섞어요. 막고만 있으면 잡혀요 — 계속 움직이세요!": "Mixes grabs, dash strikes and bombs. Turtle and you get grabbed — keep moving!",
+    "상대는 {0} {1} — {2}": "Opponent: {0} {1} — {2}",
+    "기력": "Stamina",
+    "버팀!": "Armor!",
+    "힘 모으는 상대(‼)는 약한 공격에 안 끊겨요! 물러났다가 ⚡ 번쩍할 때 {0} 톡 (완벽 방어)": "A charging foe (‼) can't be interrupted by light hits! Back off, then tap {0} when it flashes ⚡ (perfect block)",
+    "큰 공격은 ⚡ 번쩍하는 순간 {0} 톡 → 완벽 방어! ({1} 대쉬로 피해도 돼요)": "For big attacks, tap {0} the moment it flashes ⚡ → perfect block! (or dash away with {1})",
+    "완벽 방어! 상대가 휘청이는 지금 {0} → 카운터 (피해 1.4배)": "Perfect block! The foe is staggered — {0} now → counter (1.4× damage)",
+    "막았어요! 상대가 튕긴 지금 바로 {0} → 반격": "Blocked! The foe bounced off — {0} now → riposte",
+    "헉헉!": "Pant, pant!",
+    "기력(노란 막대)이 바닥났어요! 마구 누르면 지쳐서 무방비 — 2~3대 치고 쉬어 가세요": "Out of stamina (yellow bar)! Mashing leaves you exhausted and open — hit 2–3 times, then take a breath",
+    "상대가 지쳤어요(헉헉)! 지금 때리면 카운터 — 피해 1.4배": "The foe is exhausted (panting)! Hit now for a counter — 1.4× damage",
+    "기력 부족!": "No stamina!",
+    "방어 붕괴!": "Guard break!",
+    "방어가 깨졌어요! 큰 공격(⚡)은 계속 막지 말고 번쩍할 때 {0} 톡 치거나 피하세요": "Your guard broke! Don't keep blocking big attacks (⚡) — tap {0} at the flash, or dodge",
+    "튕겼어요! 막는 상대는 ① 붙어서 왼쪽 클릭 한 번만 → 멱살 잡기 ② 꾹 눌러 충전 공격으로 방어 깨기": "Bounced off! Against a blocker: ① get close and left-click once → grab ② hold to charge and break the guard",
+    "튕겼어요! 막는 상대는 ① 붙어서 ⚔ 한 번만 → 멱살 잡기 ② ⚔ 꾹 눌러 충전 공격으로 방어 깨기": "Bounced off! Against a blocker: ① get close and tap ⚔ once → grab ② hold ⚔ to charge and break the guard",
+    "왼쪽 클릭을 마구 연타해 보세요 — 노란 기력 막대가 바닥나면 「헉헉」 잠깐 무방비! 그래서 끊어 쳐야 해요": "Mash left click — when the yellow stamina bar runs out you pant and are wide open for a moment! That's why you attack in short bursts",
+    "⚔를 마구 연타해 보세요 — 노란 기력 막대가 바닥나면 「헉헉」 잠깐 무방비! 그래서 끊어 쳐야 해요": "Mash ⚔ — when the yellow stamina bar runs out you pant and are wide open for a moment! That's why you attack in short bursts",
+    "왼쪽 클릭 연타": "Mash left click",
+    "막고 반격": "Block & riposte",
+    "이제 인형이 때려요! Shift 로 막으면 인형이 튕겨요 → 바로 왼쪽 클릭으로 반격 (막기 2번 + 반격 1번)": "Now the dummy attacks! Block with Shift and it bounces off → left click right away to riposte (2 blocks + 1 riposte)",
+    "이제 인형이 때려요! 🛡 방어로 막으면 인형이 튕겨요 → 바로 ⚔로 반격 (막기 2번 + 반격 1번)": "Now the dummy attacks! Block with 🛡 and it bounces off → tap ⚔ right away to riposte (2 blocks + 1 riposte)",
+    "인형이 힘을 모으면 머리 위에 ‼ — 치지 마세요(안 끊겨요). ⚡가 번쩍이는 순간 Shift 를 톡! 완벽 방어 2번": "When the dummy charges you'll see ‼ — don't hit it (it won't flinch). Tap Shift the moment ⚡ flashes! Perfect block twice",
+    "인형이 힘을 모으면 머리 위에 ‼ — 치지 마세요(안 끊겨요). ⚡가 번쩍이는 순간 🛡를 톡! 완벽 방어 2번": "When the dummy charges you'll see ‼ — don't hit it (it won't flinch). Tap 🛡 the moment ⚡ flashes! Perfect block twice",
+    "기억할 건 셋: 마구 누르면 지쳐요 · 막고 반격 · ‼엔 치지 말고 ⚡에 완벽 방어. 상대를 가장자리 밖으로 날리면 바로 K.O. · 하늘 상자는 회복 · 방패 · 폭탄!": "Three things to remember: mashing tires you out · block then riposte · don't hit a ‼, perfect-block the ⚡. Knock a foe off the edge for an instant K.O. · sky crates give heals, shields and bombs!",
+    "<b>컨트롤이 이겨요</b> ① <b>기력</b>(노란 막대): 공격하면 닳고 쉬면 차요. 바닥나면 「헉헉」 무방비 → 2~3대 치고 쉬어 가세요. ② <b>막기</b>: 약한 공격은 막으면 튕겨요 → 바로 공격하면 <b>반격</b>. ③ <b>큰 공격</b>(‼ 모으기 → ⚡ 번쩍): 약한 공격으로는 못 끊어요. ⚡ 번쩍할 때 방어를 톡 누르면 <b>완벽 방어</b>, 계속 막기만 하면 방어가 깨져요. ④ 막고 있는 상대는 붙어서 공격을 <b>한 번만</b> → 멱살 잡기. ⑤ 헛치거나 지친 상대를 때리면 <b>카운터</b>(피해 1.4배) · 연달아 맞을 땐 대쉬로 탈출.": "<b>Control wins</b> ① <b>Stamina</b> (yellow bar): attacking drains it, resting refills it. Run out and you pant, wide open → hit 2–3 times, then breathe. ② <b>Blocking</b>: light attacks bounce off a block → attack right away to <b>riposte</b>. ③ <b>Big attacks</b> (‼ charging → ⚡ flash): light hits can't interrupt them. Tap block at the ⚡ flash for a <b>perfect block</b>; just holding block gets your guard broken. ④ Against a blocker, get close and press attack <b>once</b> → grab. ⑤ Hit a foe who whiffed or is exhausted for a <b>counter</b> (1.4× damage) · dash to escape when you're being comboed.",
+    "v0.9 테스트 버전": "v0.9 test build",
     "새 모자": "New hat",
     "새 색": "New color",
     "새 이모트": "New emote",
@@ -3870,7 +3944,37 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     buzz(p) {
       if (!this.vibrate) return;
       try {
-        navigator.vibrate && navigator.vibrate(p);
+        const total = Array.isArray(p) ? p.reduce((a, b) => a + b, 0) : p, now = performance.now();
+        if (now < (this._buzzEnd || 0) && total < (this._buzzTotal || 0)) return;
+        this._buzzEnd = now + total;
+        this._buzzTotal = total;
+        if (navigator.vibrate) {
+          navigator.vibrate(p);
+          return;
+        }
+        if (this._ios == null) this._ios = /iPhone|iPad|iPod/.test(navigator.userAgent || "") || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+        if (!this._ios) return;
+        const on = Array.isArray(p) ? p.reduce((a, b, i) => a + (i % 2 ? 0 : b), 0) : p, n = on >= 120 ? 3 : on >= 40 ? 2 : 1;
+        for (let k2 = 0; k2 < n; k2++) setTimeout(() => this._tick(), k2 * 55);
+      } catch (e) {
+      }
+    }
+    _tick() {
+      try {
+        if (!this._hapL) {
+          const lab = document.createElement("label"), inp = document.createElement("input");
+          inp.type = "checkbox";
+          inp.setAttribute("switch", "");
+          lab.setAttribute("aria-hidden", "true");
+          lab.style.cssText = "position:fixed;left:-99px;top:-99px;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden";
+          inp.tabIndex = -1;
+          lab.append(inp);
+          document.body.append(lab);
+          this._hapL = lab;
+          this._hapI = inp;
+        }
+        this._hapL.click();
+        if (document.activeElement === this._hapI) this._hapI.blur();
       } catch (e) {
       }
     }
@@ -3963,6 +4067,19 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           this.osc("sawtooth", 170, t, 0.16, 0.12 * v, null, { lp: 900 });
           this.osc("sawtooth", 160, t + 0.08, 0.16, 0.1 * v, null, { lp: 900 });
           break;
+        case "glint":
+          this.metal(t, 2900 * p, 0.3, 0.22 * v);
+          this.osc("sine", 1800 * p, t, 0.22, 0.16 * v, null, { f2: 3400 * p, a: 0.01 });
+          this.noise(t, 0.05, "highpass", 6e3, 0.25 * v);
+          break;
+        case "tired": {
+          for (let k2 = 0; k2 < 2; k2++) {
+            const tt = t + k2 * 0.24;
+            this.noise(tt, 0.16, "bandpass", 1100 * p, 0.35 * v, null, { f2: 700 * p, q: 2.2, a: 0.05 });
+            this.osc("triangle", 210 * p, tt, 0.12, 0.06 * v, null, { f2: 150 * p, a: 0.03 });
+          }
+          break;
+        }
         case "whoosh": {
           const heavy = o.heavy || 0, d = 0.12 + heavy * 0.18;
           this.noise(t, d, "bandpass", (600 - heavy * 300) * p, 0.4 * v, null, { f2: (2600 - heavy * 1500) * p, q: 1.6, a: d * 0.5 });
@@ -7615,7 +7732,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   }
   var editing = () => {
     const a = document.activeElement;
-    return !!a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.isContentEditable);
+    return !!a && (a.tagName === "INPUT" && a.type !== "checkbox" && a.type !== "range" || a.tagName === "TEXTAREA" || a.isContentEditable);
   };
   var zoomFixAt = 0;
   function keepStill(now, force) {
@@ -8075,7 +8192,9 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     social: { fc: null, friends: [], recent: [] },
     // 레벨 경험치 · 꾸미기 (모자 · 칭호 · 이모트 4칸)
     xp: 0,
-    cos: { hat: null, title: null, emotes: [1, 2, 3, 4] }
+    cos: { hat: null, title: null, emotes: [1, 2, 3, 4] },
+    hints: {}
+    // 대전 중 코치 한마디를 몇 번 봤는지
   });
   var store = {
     d: DEF(),
@@ -9424,12 +9543,16 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     const sw = a.swing || 1;
     return a.cls === "shoot" ? Math.pow(sw, 0.35) : sw >= 1 ? Math.pow(sw, 0.85) : Math.max(0.78, Math.pow(sw, 0.5));
   }
-  var PARRY_WIN = 0.18;
+  var PARRY_WIN = 0.28;
   var TAP_T = 0.2;
   var HOLD_T = 0.17;
   var KB_MUL = 0.95;
   var HP_MAX = 450;
   var ROUND_T = 100;
+  var STA_MAX = 100;
+  var TIRED_T = 1.25;
+  var GLINT_T = 0.45;
+  var STA_COST = { light: 13, chain: 11, charged: 20, grab: 8 };
   var ATK_RATE = 1.3;
   var GRAV = 18;
   function makeInput() {
@@ -9493,6 +9616,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.lastHitT = -9;
       this.recoil = false;
       this.lastAtkT = -9;
+      this.sta = STA_MAX;
+      this.staT = 0;
+      this.tired = 0;
+      this.noStaT = -9;
       this.grab = null;
       this.grabbedBy = -1;
       this.justT = 0;
@@ -9753,6 +9880,15 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       f.wet = false;
       f.riposteT -= dt;
       f.counter -= dt;
+      if (f.tired > 0) {
+        f.tired -= dt;
+        if (f.tired <= 0) {
+          f.tired = 0;
+          f.sta = Math.max(f.sta, 40);
+        }
+      }
+      if (f.staT > 0) f.staT -= dt;
+      else if (f.sta < STA_MAX) f.sta = Math.min(STA_MAX, f.sta + dt * (f.tired > 0 ? 40 : f.state === "guard" ? 12 : f.state === "idle" || f.state === "move" ? 45 : 20));
       f.spCd -= dt;
       f.comboWin -= dt;
       f.magnetT -= dt;
@@ -9977,6 +10113,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         }
         case "guard": {
           f.guardT += dt;
+          if (f.tired > 0) {
+            this.setState(f, "idle");
+            break;
+          }
           const [tx, tz] = want(0.35);
           steer(tx, tz, 10);
           faceTo(enDist < 10 ? toEnemyYaw : f.yaw, 12);
@@ -9990,12 +10130,26 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
             break;
           }
           if (!inp.guard) {
-            this.setState(f, "idle");
-            if (f.guardT < PARRY_WIN + 0.05) f.parryLock = 0.3;
+            const en2 = this.other(f), em = en2.move;
+            const bigIncoming = en2.state === "attack" && em && em.pre0 > 0 && (em.pre > 0 || em.t / em.dur < em.def.act[1]) && f.pos.dist2D(en2.pos) < en2.a.reach + 3.2;
+            if (f.guardT >= 0.2 && !bigIncoming) {
+              this.setState(f, "idle");
+              if (f.guardT < PARRY_WIN + 0.05) f.parryLock = 0.3;
+            }
           }
           break;
         }
         default: {
+          if (f.tired > 0) {
+            if (press("atk") || press("dodge") || press("special") || press("item")) this.noSta(f);
+            f.atkHeld = false;
+            f.buffer = null;
+            const [tx2, tz2] = want(0.5);
+            steer(tx2, tz2, 10);
+            if (ml > 0.15) faceTo(Math.atan2(mx, mz), 10);
+            f.state = ml > 0.15 ? "move" : "idle";
+            break;
+          }
           if (inp.emote && f.tauntCd <= 0) {
             this.setState(f, "taunt");
             f.tauntK = inp.emote;
@@ -10120,6 +10274,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       const a = f.a;
       let def;
       const foe = this.other(f);
+      if (f.tired > 0) {
+        this.noSta(f);
+        f.buffer = null;
+        return;
+      }
       if (!charged && this.canGrab(f, foe) && this.time - f.lastAtkT > 0.6) {
         this.startGrab(f, foe);
         return;
@@ -10163,15 +10322,38 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         f.move.power *= 1.3;
         f.riposteT = 0;
       }
-      const en = this.other(f), ed = f.pos.dist2D(en.pos);
-      const melee = !def.fire && !def.channel && !def.cone && def.dmg > 0 && en.state !== "ko";
-      if (melee && ed < a.reach + 1.6 && Math.abs(angDiff(f.yaw, Math.atan2(en.pos.x - f.pos.x, en.pos.z - f.pos.z))) < 80 * DEG) f.move.mag = Math.min(1.2, Math.max(0, ed - (a.reach * 0.75 + BODY.r)));
+      f.move.staCost = f.move.riposte || def.fire != null || def.channel || def.cone ? 0 : charged ? STA_COST.charged : f.chain > 1 ? STA_COST.chain : STA_COST.light;
+      this.spend(f, f.move.staCost);
+      this.setLunge(f, f.move);
+      if (charged && def.dmg > 0 && def.fire == null && !def.channel && !def.cone) {
+        f.move.pre = Math.max(0, GLINT_T - def.act[0] * f.move.dur);
+        f.move.pre0 = f.move.pre;
+        this.emit({ t: "glint", who: f.id, big: f.move.full ? 1 : void 0 });
+      }
       f.state = def === SPECIAL_MOVES.rocket || def === SPECIAL_MOVES.overcharge ? "special" : "attack";
       f.st = 0;
       f.atkHeld = false;
     }
+    // 범위 근처면 상대 쪽으로 빨려 들어가듯 붙기 (근접 무기) — 끌려 들어가기는 짧게: 멀리서 마구 누르면 헛쳐요
+    setLunge(f, mv) {
+      const def = mv.def, a = f.a, en = this.other(f), ed = f.pos.dist2D(en.pos);
+      const melee = !def.fire && !def.channel && !def.cone && def.dmg > 0 && en.state !== "ko";
+      const max = mv.charged ? 1.9 : 1.2;
+      if (melee && ed < a.reach + 0.4 + max && Math.abs(angDiff(f.yaw, Math.atan2(en.pos.x - f.pos.x, en.pos.z - f.pos.z))) < 80 * DEG) mv.mag = Math.min(max, Math.max(0, ed - (a.reach * 0.75 + BODY.r)));
+    }
+    // 조작 연습 인형용: 바로 힘 모으기 시작
+    forceCharge(f) {
+      if (f.busy() || f.tired > 0) return false;
+      this.setState(f, "charge");
+      f.charge = 0;
+      f._fullSent = false;
+      f.atkHeld = false;
+      this.emit({ t: "charge", who: f.id });
+      return true;
+    }
     // ───────── 멱살 잡기 (가드만 하고 버티는 상대를 잡아 던지고 부품을 뜯어 감) ─────────
     canGrab(f, D) {
+      if (f.noGrab) return false;
       if (D.state !== "guard" || D.guardT < PARRY_WIN + 0.06 || D.lift > 0.3 || f.lift > 0.3) return false;
       const d = f.pos.dist2D(D.pos);
       if (d > 1.5) return false;
@@ -10179,6 +10361,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       return Math.abs(angDiff(f.yaw, Math.atan2(D.pos.x - f.pos.x, D.pos.z - f.pos.z))) < 75 * DEG;
     }
     startGrab(f, D) {
+      this.spend(f, STA_COST.grab);
       this.setState(f, "grab");
       f.grab = { t: 0, d: D.id };
       f.atkHeld = false;
@@ -10270,6 +10453,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       D.justT = 1.4;
       D.dodgeCh = Math.min(3, D.dodgeCh + 1);
       D.stats.justs++;
+      D.sta = Math.min(STA_MAX, D.sta + 18);
       this.emit({ t: "justDodge", who: D.id, a: A.id, pos: [D.pos.x, D.pos.y + 1, D.pos.z] });
     }
     trySpecial(f) {
@@ -10309,6 +10493,18 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
     updateMove(f, dt, chill, steer, faceTo, press) {
       const mv = f.move, def = mv.def, inp = f.in;
+      mv.age = (mv.age || 0) + dt;
+      if (mv.pre > 0) {
+        mv.pre -= dt * chill;
+        const en = this.other(f);
+        steer(0, 0, 14);
+        faceTo(Math.atan2(en.pos.x - f.pos.x, en.pos.z - f.pos.z), 7);
+        if (mv.pre <= 0) {
+          mv.pre = 0;
+          this.setLunge(f, mv);
+        }
+        return;
+      }
       mv.t += dt * (def === SPECIAL_MOVES.tornado ? 1 : chill);
       const t = mv.t / mv.dur;
       if (f.atkHeld && f.state === "attack") {
@@ -10319,6 +10515,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
             f.atkHeld = false;
             f.comboIdx = 0;
             f.buffer = null;
+            if (mv.staCost && f.tired <= 0) f.sta = Math.min(STA_MAX, f.sta + mv.staCost);
             this.setState(f, "charge");
             f.charge = 0;
             f._fullSent = false;
@@ -10417,6 +10614,23 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         const wasAttack = f.state === "attack";
         this.setState(f, "idle");
         f.comboWin = wasAttack && !mv.finisher ? 0.42 : 0;
+      }
+    }
+    // 기력 쓰기: 바닥나면 지침(헉헉) — 연습 인형은 안 지침
+    spend(f, n) {
+      if (!n || this.training && f.id === 1) return;
+      f.sta -= n;
+      f.staT = 0.6;
+      if (f.sta <= 0) {
+        f.sta = 0;
+        f.tired = TIRED_T;
+        this.emit({ t: "tired", who: f.id, pos: [f.pos.x, f.pos.y + 2, f.pos.z] });
+      }
+    }
+    noSta(f) {
+      if (this.time - f.noStaT > 0.7) {
+        f.noStaT = this.time;
+        this.emit({ t: "noSta", who: f.id });
       }
     }
     // 헛친 근접 공격은 조금 더 오래 무방비 (상대가 받아칠 틈)
@@ -10701,7 +10915,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       if (a.combo.frost_hammer && a.cls === "smash" && D.status.chill > 0) partMul *= 2.5;
       if (D.state === "guard" && this.inFront(D, A, D.a.hasShield ? 105 : 85)) {
         const sh = D.a.hasShield && [...D.a.powered].some((u) => D.weapon.find(u)?.node.part.type === "aux_shield");
-        const win = PARRY_WIN + (sh ? 0.05 : 0);
+        const win = Math.max(PARRY_WIN + (sh ? 0.05 : 0), mv.pre0 > 0 ? (mv.age || 0) - 0.03 : 0);
         if (D.guardT <= win && D.parryLock <= 0) {
           this.setState(A, "stagger");
           A.stun = 0.9;
@@ -10711,6 +10925,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           D.guardT = 1;
           D.riposteT = 1;
           mv.blocked = true;
+          D.sta = Math.min(STA_MAX, D.sta + 22);
           if (D.a.combo.reverse_guardian) {
             D.counter = 2.5;
             this.emit({ t: "counterReady", who: D.id });
@@ -10725,6 +10940,21 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         D.guardHit = 0.25;
         mv.blocked = true;
         if (!def.tick) D.stats.blocks++;
+        if (!(this.training && D.id === 1)) {
+          D.sta -= def.tick ? 1 : mv.charged ? 12 + dmg * 0.6 : 2 + dmg * 0.12;
+          D.staT = 0.5;
+          if (D.sta <= 0) {
+            D.sta = 0;
+            this.setState(D, "stagger");
+            D.stun = 1;
+            D.vel.addScaled(dir3, 2.5);
+            mv.blocked = false;
+            mv.landed = true;
+            A.stats.counters++;
+            this.emit({ t: "gbreak", who: D.id, a: A.id, pos: [D.pos.x, D.pos.y + 1.2, D.pos.z] });
+            return;
+          }
+        }
         D.vel.addScaled(dir3, (1.1 + def.kb * 0.16) * (mv.charged ? 1.7 : 1) * (shieldPart ? 0.7 : 1));
         A.vel.addScaled(dir3, -1.8);
         if (A.state === "attack" && !def.multi && !def.tick && !mv.charged) {
@@ -10734,6 +10964,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           A.atkHeld = false;
           A.buffer = null;
           this.emit({ t: "recoil", who: A.id });
+          if (A.tired <= 0) this.spend(A, 8);
         } else if (A.state === "attack" && !def.multi && !def.tick) {
           this.setState(A, "hit");
           A.stun = 0.12;
@@ -10761,7 +10992,18 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       if (res.body) {
         mv.landed = true;
         const dm = D.move, du = dm ? dm.t / dm.dur : 0;
-        const ctr = !def.tick && !def.multi && (D.state === "attack" && dm && dm.def.dmg > 0 && (du < dm.def.act[0] || du > dm.def.act[1]) || D.state === "charge" || D.state === "taunt" || D.state === "hit" && D.recoil);
+        const armored = !mv.charged && !mv.dash && !def.launch && !def.tick && (D.state === "charge" && D.charge > 0.12 || D.state === "attack" && dm && dm.charged && du < dm.def.act[1]);
+        if (armored) {
+          const ad = dmg * 0.6;
+          this.hurt(D, ad, A);
+          D.flash = 1;
+          A.vel.addScaled(dir3, -1.4);
+          this.freeze = Math.max(this.freeze, 0.045);
+          this.emit({ t: "hit", kind: "armor", a: A.id, d: D.id, pos: [res.body.x, res.body.y, res.body.z], dmg: ad, power: 0.25, dir: [dir3.x, dir3.z] });
+          A.stats.hits++;
+          return;
+        }
+        const ctr = !def.tick && !def.multi && (D.state === "attack" && dm && dm.def.dmg > 0 && (du < dm.def.act[0] || du > dm.def.act[1]) || D.state === "charge" || D.state === "taunt" || D.state === "hit" && D.recoil || D.tired > 0 || D.state === "stagger");
         if (ctr) dmg *= 1.4;
         if (D.status.frozen > 0 && !def.tick) {
           D.status.frozen = 0;
@@ -10816,12 +11058,13 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         this.launch(D, dir3.x, dir3.z, kb * resist);
         return;
       }
-      D.vel.addScaled(dir3, (Math.min(kb * resist, 6.5) * 0.8 + 1.4) * this.kbScale(D));
+      const heavy = mv.charged || mv.finisher || mv.dash || !!mv.sp || def.launch;
+      D.vel.addScaled(dir3, (Math.min(kb * resist, 6.5) * 0.8 + 1.4) * (heavy ? this.kbScale(D) : Math.min(this.kbScale(D), 0.42)));
       D.comboTaken = this.time - D.lastHitT < 0.9 ? D.comboTaken + 1 : 1;
       D.lastHitT = this.time;
-      const decay = Math.max(0.5, 1 - 0.14 * (D.comboTaken - 1));
+      const decay = Math.max(0.3, 1 - 0.2 * (D.comboTaken - 1));
       this.setState(D, "hit");
-      D.stun = Math.max(0.16, (def.stun || 0.2) * (mv.charged ? 1.35 : 1.15) * decay);
+      D.stun = Math.max(D.comboTaken >= 4 ? 0.1 : 0.16, (def.stun || 0.2) * (mv.charged ? 1.35 : 1.15) * decay);
       D.atkHeld = false;
       if (mv.finisher && !mv.charged && !def.multi) {
         D.stun = Math.min(D.stun, 0.24);
@@ -11776,6 +12019,19 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     special: [0.25, 0.55, 0.8, 1],
     noise: [40, 22, 10, 3]
   };
+  var AI_STYLES = ["brawler", "counter", "heavy", "trick"];
+  var STYLE_INFO = {
+    brawler: { icon: "🥊", name: Tx("돌격형"), tip: Tx("쉴 새 없이 몰아쳐요. 막고 버티면 스스로 지쳐요(헉헉) → 그때 반격!") },
+    counter: { icon: "🛡", name: Tx("반격형"), tip: Tx("막고 기다려요. 마구 치면 튕겨요 → 붙어서 공격을 한 번만 눌러 멱살!") },
+    heavy: { icon: "🔨", name: Tx("한방형"), tip: Tx("힘을 모아 크게 쳐요(‼). ⚡ 번쩍하는 순간 방어를 톡 → 완벽 방어!") },
+    trick: { icon: "🃏", name: Tx("잔꾀형"), tip: Tx("멱살 · 기습 · 폭탄을 섞어요. 막고만 있으면 잡혀요 — 계속 움직이세요!") }
+  };
+  var STY = {
+    brawler: { aggro: 0.18, charge: -0.06, parry: -0.05, floor: 8, grab: 0.15, bait: 0, dash: 2.2, flurry: 0.45 },
+    counter: { aggro: -0.18, charge: 0.04, parry: 0.22, floor: 45, grab: 0.25, bait: 0.4, dash: 0.6 },
+    heavy: { aggro: -0.05, charge: 0.45, parry: 0, floor: 32, grab: 0.2, bait: 0.1, dash: 0.8 },
+    trick: { aggro: 0, charge: 0.05, parry: 0.05, floor: 26, grab: 0.65, bait: 0.15, dash: 1.4 }
+  };
   var AI_NAMES = [Tx("AI 고철왕"), Tx("AI 납땜이"), Tx("AI 볼트랑너트"), Tx("AI 렌치맨"), Tx("AI 깡통대장"), Tx("AI 스패너"), Tx("AI 철컥이"), Tx("AI 녹슨왕자")];
   function nzSafe(en, me) {
     const dx = en.pos.x - me.pos.x, dz = en.pos.z - me.pos.z, d = Math.hypot(dx, dz) || 1;
@@ -11887,13 +12143,16 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
   };
   var AIBrain = class {
-    constructor(sim, fid, level = 1, seed = 7) {
+    constructor(sim, fid, level = 1, seed = 7, style = null) {
       this.sim = sim;
       this.fid = fid;
       this.lv = clamp(level, 0, 3);
       this.rng = makeRng(seed);
       this.nav = new Nav(sim);
       this.stuckEsc = 0;
+      this.style = STY[style] ? style : AI_STYLES[(seed >>> 0) % AI_STYLES.length];
+      this.S = STY[this.style];
+      this.resting = false;
       this.plan = "approach";
       this.planT = 0;
       this.decT = 0;
@@ -11963,7 +12222,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       if (me.state === "hit" && !me.recoil && me.comboTaken >= 2 && me.st > 0.1 && me.dodgeCh > 0 && me.energy >= 10) {
         if (!this.burstSeen) {
           this.burstSeen = true;
-          if (r() < [0, 0.25, 0.5, 0.75][L]) {
+          if (r() < [0.35, 0.45, 0.6, 0.8][L]) {
             const [ax, az] = nzSafe(en, me);
             inp.mx = -ax;
             inp.mz = -az;
@@ -12005,6 +12264,19 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         inp.atk = false;
         this.atkDown = false;
       }
+      if (this.parryAt && this.sim.time >= this.parryAt) {
+        this.parryAt = 0;
+        if (!me.busy() && me.state !== "guard") this.guardHold = 0.3;
+      }
+      if (this.dodgeAt && this.sim.time >= this.dodgeAt) {
+        this.dodgeAt = 0;
+        if (!me.busy() && me.dodgeCh > 0 && (en.state === "attack" || en.state === "special")) {
+          inp.mx = -nz * this.dodgeSide + -nx * 0.3;
+          inp.mz = nx * this.dodgeSide + -nz * 0.3;
+          this.tap("dodge");
+          return;
+        }
+      }
       if (this.guardHold > 0) {
         this.guardHold -= dt;
         inp.guard = true;
@@ -12027,17 +12299,25 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         if (this.react <= 0 && this.threatMove === en.move && (en.state === "attack" || en.state === "special")) {
           const t = en.move.t / en.move.dur, act0 = en.move.def.act[0];
           if (t < act0 + 0.05 && !me.busy()) {
-            const roll = r();
-            if (roll < LV.parry[L] || a.hasShield && roll < LV.parry[L] * 2) {
-              const until = (act0 - t) * en.move.dur;
-              this.guardHold = clamp(until + 0.12, 0.08, 0.6);
-            } else if (roll < LV.parry[L] + LV.dodge[L] && me.dodgeCh > 0) {
+            const roll = r(), pr = LV.parry[L] + this.S.parry;
+            const until = (act0 - t) * en.move.dur + (en.move.pre || 0);
+            if (roll < pr || a.hasShield && roll < pr * 2) {
+              if (until > 0.22) {
+                this.parryAt = this.sim.time + until - 0.15;
+              } else this.guardHold = clamp(until + 0.12, 0.08, 0.6);
+            } else if (roll < pr + LV.dodge[L] && me.dodgeCh > 0) {
               const side = r() < 0.5 ? 1 : -1;
-              inp.mx = -nz * side + -nx * 0.3;
-              inp.mz = nx * side + -nz * 0.3;
-              this.tap("dodge");
-              this.threatMove = null;
-              return;
+              if (until > 0.24) {
+                this.dodgeAt = this.sim.time + until - 0.13;
+                this.dodgeSide = side;
+                this.threatMove = null;
+              } else {
+                inp.mx = -nz * side + -nx * 0.3;
+                inp.mz = nx * side + -nz * 0.3;
+                this.tap("dodge");
+                this.threatMove = null;
+                return;
+              }
             }
           }
           this.threatMove = null;
@@ -12054,23 +12334,42 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           return;
         }
       }
+      const SY = this.S;
       if (en.move && en.move !== this.lastEnMove && (en.state === "attack" || en.state === "special")) {
         this.lastEnMove = en.move;
         this.enAtk.push(this.sim.time);
-        this.aggr = (this.aggr || 0) + 1;
       }
-      this.aggr = (this.aggr || 0) * Math.exp(-dt / 6);
       while (this.enAtk.length && this.sim.time - this.enAtk[0] > 2.5) this.enAtk.shift();
       this.guardDec -= dt;
-      if (this.guardDec <= 0) {
-        this.guardDec = 0.3 + r() * 0.2;
-        const mashing = this.enAtk.length >= 3 || this.aggr > 3.2;
-        this.turtle = mashing && r() < [0.3, 0.55, 0.8, 0.92][L];
-        if (this.enAtk.length >= 2 && dist < enRange + 1 && !me.busy() && this.guardHold <= 0 && en.state !== "grab" && r() < [0.15, 0.45, 0.75, 0.9][L]) this.guardHold = 0.4 + r() * 0.5;
+      if (me.state === "hit" && !me.recoil && me.comboTaken >= 2) this.guardDec = 0;
+      if (this.guardDec <= 0 && this.enAtk.length >= 2 && dist < enRange + 1.2 && !me.busy() && this.guardHold <= 0 && this.holdAtk <= 0 && en.state !== "grab" && en.tired <= 0 && !(en.state === "hit" && en.recoil) && en.state !== "stagger" && !(me.riposteT > 0)) {
+        this.guardDec = 0.45 + r() * 0.3;
+        if (r() < [0.85, 0.88, 0.92, 0.96][L]) {
+          const q = r();
+          if (q < 0.6 - SY.charge * 0.5 + SY.bait * 0.3 || me.sta < 35 || ranged || channel) {
+            if (me.sta > 8) this.guardHold = 0.55 + r() * 0.45;
+          } else if (q < 0.88) {
+            this.holdAtk = 0.5 + r() * 0.25;
+            this.atkDown = true;
+            inp.atk = true;
+            inp.mx = nx;
+            inp.mz = nz;
+            return;
+          } else if (me.dodgeCh > 0) {
+            inp.mx = -nx;
+            inp.mz = -nz;
+            this.tap("dodge");
+            this.plan = "strafe";
+            return;
+          }
+        }
       }
+      const floor2 = SY.floor * [0.25, 0.6, 0.9, 1][L];
+      if (me.sta < floor2) this.resting = true;
+      else if (me.sta > floor2 + 38) this.resting = false;
       if (me.riposteT > 0 && !this.ripSeen) {
         this.ripSeen = true;
-        if (!ranged && r() < [0.5, 0.7, 0.88, 0.97][L]) this.ripAt = this.sim.time + LV.react[L] * 0.55;
+        if (!ranged && r() < [0.75, 0.82, 0.9, 0.97][L]) this.ripAt = this.sim.time + LV.react[L] * 0.55;
       }
       if (me.riposteT <= 0) this.ripSeen = false;
       if (this.ripAt && this.sim.time >= this.ripAt) {
@@ -12086,24 +12385,25 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         }
       }
       const em = en.move;
-      const enOpen = en.state === "attack" && em && em.missed && em.def.dmg > 0 && em.t / em.dur > em.def.act[1] || en.state === "hit" && en.recoil || en.state === "taunt";
+      const enOpen = en.state === "attack" && em && em.missed && em.def.dmg > 0 && em.t / em.dur > em.def.act[1] || en.state === "hit" && en.recoil || en.state === "taunt" || en.tired > 0 || en.state === "stagger";
       if (!enOpen) this.punishSeen = false;
       else if (!this.punishSeen && !me.busy() && !ranged && dist < myRange + 1) {
         this.punishSeen = true;
-        if (r() < [0.35, 0.55, 0.78, 0.92][L]) {
+        const big = en.tired > 0 || en.state === "stagger" || en.state === "hit" && en.recoil;
+        if (r() < (big ? [0.9, 0.92, 0.95, 0.98] : [0.3, 0.5, 0.75, 0.9])[L]) {
           inp.atk = true;
           this.atkDown = true;
           inp.mx = nx;
           inp.mz = nz;
+          if (big && me.sta > 35 && L >= 1 && r() < 0.5) this.holdAtk = 0.45 + r() * 0.3;
           return;
         }
       }
-      if (this.turtle && dist < enRange + 1.4 && !me.busy() && en.state !== "grab" && !(en.state === "hit" && en.recoil) && en.state !== "stagger" && !(me.riposteT > 0)) {
-        inp.guard = true;
-        inp.atk = false;
-        this.holdAtk = 0;
-        inp.mx = nx * 0.12;
-        inp.mz = nz * 0.12;
+      if ((en.tired > 0 || en.state === "stagger") && !me.busy() && !ranged && dist < myRange + 0.6 && !this.atkDown && this.holdAtk <= 0 && r() < [0.25, 0.4, 0.6, 0.8][L] * dt * 20) {
+        inp.atk = true;
+        this.atkDown = true;
+        inp.mx = nx;
+        inp.mz = nz;
         return;
       }
       if (me.busy() && me.state !== "charge") {
@@ -12141,10 +12441,21 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           this.target = best;
         } else if (myEdge < 1.8 && dist < 5 && r() < 0.45 + L * 0.17) this.plan = "inward";
         else if (ranged) this.plan = dist < 3.2 ? "kite" : dist > myRange + 0.8 ? "approach" : r() < 0.25 ? "strafe" : "shoot";
-        else if (dist > myRange + 0.3) this.plan = r() < LV.aggro[L] ? "approach" : "strafe";
-        else this.plan = r() < LV.aggro[L] ? "attack" : r() < 0.5 ? "strafe" : "back";
+        else if (dist > myRange + 0.3) this.plan = r() < LV.aggro[L] + SY.aggro * 0.5 ? "approach" : "strafe";
+        else this.plan = r() < LV.aggro[L] + SY.aggro ? "attack" : r() < 0.5 ? "strafe" : "back";
+        if ((en.tired > 0 || en.state === "stagger") && dist < myRange + 3.2 && !ranged) {
+          this.plan = "attack";
+          this.decT = 0.05;
+          this.bigPunish = r() < [0.15, 0.45, 0.75, 0.9][L];
+        } else if (this.flurry > 0) this.plan = "attack";
+        else if (this.resting && en.state !== "ledge") this.plan = dist < 3.2 ? "back" : "strafe";
+        else if (SY.bait > 0 && dist < myRange + 0.8 && !ranged && en.state !== "guard" && this.plan === "attack" && r() < SY.bait * [0.4, 0.7, 0.9, 1][L]) {
+          this.plan = "strafe";
+          this.guardHold = 0.4 + r() * 0.4;
+        }
+        if (SY.flurry && this.plan === "attack" && !this.flurry && !this.resting && !ranged && !channel && dist < myRange + 1.2 && r() < SY.flurry) this.flurry = 4 + Math.floor(r() * 5);
         if (r() < 0.15) this.strafe *= -1;
-        if (!ranged && !channel && this.sim.time > (this.dsNext || 0) && dist > myRange + 0.4 && dist < myRange + 3.4 && me.dodgeCh > 1 && !me.busy() && en.state !== "down" && en.state !== "ledge" && myEdge > 1.6 && r() < [0.02, 0.05, 0.08, 0.11][L]) {
+        if (!ranged && !channel && !this.resting && this.sim.time > (this.dsNext || 0) && dist > myRange + 0.4 && dist < myRange + 3.4 && me.dodgeCh > 1 && !me.busy() && en.state !== "down" && en.state !== "ledge" && myEdge > 1.6 && r() < SY.dash * [0.02, 0.05, 0.08, 0.11][L]) {
           this.dsNext = this.sim.time + 2.5 + r() * 2.5;
           inp.mx = nx;
           inp.mz = nz;
@@ -12234,13 +12545,35 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         case "shoot":
         case "attack": {
           const facing = Math.abs(angDiff(me.yaw, Math.atan2(nx, nz))) < 0.6;
+          if (this.flurry > 0) {
+            if (dist > myRange + 1.6 || me.tired > 0 || L >= 2 && me.sta < 20) this.flurry = 0;
+            else {
+              if (!this.atkDown && me.state !== "charge" && me.state !== "hit") {
+                inp.atk = true;
+                this.atkDown = true;
+                this.flurry--;
+              }
+              [mx, mz] = [nx * 0.6, nz * 0.6];
+              this.decT = Math.max(this.decT, 0.1);
+              break;
+            }
+          }
+          if (this.resting && !(en.tired > 0 || en.state === "stagger")) {
+            this.plan = "back";
+            break;
+          }
+          if (!ranged && en.state === "guard" && dist < 1.45 && this.sim.time - me.lastAtkT > 0.65 && !this.atkDown && me.state !== "charge" && r() < (this.S.grab + L * 0.1) * dt * 8) {
+            inp.atk = true;
+            this.atkDown = true;
+            break;
+          }
           if (dist <= myRange + (ranged ? 0 : 0.15) && !this.atkDown && this.holdAtk <= 0 && me.state !== "charge") {
             inp.aim = true;
             inp.aimX = nx;
             inp.aimZ = nz;
-            const enOpen2 = en.state === "hit" || en.state === "stagger" || en.state === "down" || en.move && en.move.t / en.move.dur > en.move.def.act[1];
+            const enOpen2 = en.state === "hit" || en.state === "stagger" || en.state === "down" || en.tired > 0 || en.move && en.move.t / en.move.dur > en.move.def.act[1];
             const enEdgeNow = this.sim.stage.edgeDist(en.pos.x, en.pos.z, 2.5);
-            const useCharge = !channel && r() < LV.charge[L] + (enOpen2 ? 0.3 : 0) + (enEdgeNow < 2 && L >= 1 ? 0.3 : 0) && !((ranged || channel) && me.heat > 55);
+            const useCharge = !channel && me.sta > 30 && r() < LV.charge[L] + this.S.charge + (enOpen2 ? 0.25 : 0) + (this.bigPunish && enOpen2 ? 0.4 : 0) + (en.state === "guard" ? 0.35 : 0) + (this.enAtk.length >= 2 ? [0.15, 0.3, 0.4, 0.45][L] : 0) + (enEdgeNow < 2 && L >= 1 ? 0.3 : 0) && !((ranged || channel) && me.heat > 55);
             if ((ranged || channel) && me.heat > 78 && L >= 1) {
               this.plan = "kite";
               break;
@@ -13544,7 +13877,12 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     dashAtk: ["who", "pos", "dir"],
     // v0.8: 막혀서 튕김 (맨 뒤에 덧붙여서 예전 버전과도 호환)
     recoil: ["who"],
-    burst: ["who", "pos"]
+    burst: ["who", "pos"],
+    // v0.9: 기력 (헉헉 · 기력 부족 · 방어 붕괴)
+    tired: ["who", "pos"],
+    noSta: ["who"],
+    gbreak: ["who", "a", "pos"],
+    glint: ["who", "big"]
   };
   var EVT = Object.keys(EV);
   var EIDX = Object.fromEntries(EVT.map((t, i) => [t, i]));
@@ -13822,7 +14160,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         r22(f.accX * 0.01),
         r22(f.accZ * 0.01),
         r22(f.pos.y),
-        f.bombs | 0
+        f.bombs | 0,
+        Math.round(f.sta == null ? 100 : f.sta),
+        r22(Math.max(0, f.tired || 0)),
+        mv ? r22(mv.pre || 0) : 0,
+        mv && mv.charged && !mv.sp ? 1 : 0
       ];
     });
     return {
@@ -13920,6 +14262,8 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           for (let k2 = 0; k2 < 6; k2++) f.pose[k2] = a[12 + k2];
         }
         f.bombs = a[32] | 0;
+        f.sta = a[33] == null ? 100 : a[33];
+        f.tired = a[34] || 0;
         f.vel.x = a[4];
         f.vel.z = a[5];
         const ns = STATES[a[6]] || "idle";
@@ -13952,7 +14296,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         f.launchT = a[24];
         f.pick = a[25] >= 0 ? { t: a[25], dur: 1, id: 0 } : null;
         const def = a[26] >= 0 ? MOVE_LIST[a[26]] : null;
-        f.move = def ? { def, t: a[27], dur: 1, sp: SPECIAL_MOVES[def.id] ? def.id : null, hits: /* @__PURE__ */ new Map() } : null;
+        f.move = def ? { def, t: a[27], dur: 1, sp: SPECIAL_MOVES[def.id] ? def.id : null, hits: /* @__PURE__ */ new Map(), pre: a[35] || 0, charged: !!a[36] } : null;
         f.accX = a[29] * 100;
         f.accZ = a[30] * 100;
       });
@@ -14809,18 +15153,23 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   var steps = (pc) => [
     { id: "move", title: Tx("이동"), text: pc ? Tx("키보드 W A S D (또는 방향키)로 움직여 보세요") : Tx("화면 왼쪽 아무 데나 누른 채 끌면 움직여요"), keys: pc ? ["W", "A", "S", "D"] : null },
     { id: "atk", title: Tx("공격"), text: pc ? Tx("마우스 왼쪽 클릭으로 공격! 두 번 해 보세요") : Tx("⚔ 공격 버튼을 톡! 두 번 해 보세요"), keys: pc ? [Tx("왼쪽 클릭")] : null, btn: "atkEl" },
+    { id: "sta", title: Tx("기력"), text: pc ? Tx("왼쪽 클릭을 마구 연타해 보세요 — 노란 기력 막대가 바닥나면 「헉헉」 잠깐 무방비! 그래서 끊어 쳐야 해요") : Tx("⚔를 마구 연타해 보세요 — 노란 기력 막대가 바닥나면 「헉헉」 잠깐 무방비! 그래서 끊어 쳐야 해요"), keys: pc ? [Tx("왼쪽 클릭 연타")] : null, btn: "atkEl" },
     { id: "charge", title: Tx("충전 공격"), text: pc ? Tx("왼쪽 버튼을 꾹 누르고 있다가 떼면 강한 충전 공격 (끝까지 모으면 날려 보내기!)") : Tx("⚔ 버튼을 꾹 누르고 있다가 떼면 강한 충전 공격 (끝까지 모으면 날려 보내기!)"), keys: pc ? [Tx("왼쪽 꾹 → 떼기")] : null, btn: "atkEl" },
     { id: "dash", title: Tx("대쉬"), text: pc ? Tx("Space 로 대쉬! 공격을 피할 때 써요 (3번까지 모아 둠)") : Tx("💨 회피 버튼으로 대쉬! 공격을 피할 때 써요"), keys: pc ? ["Space"] : null, btn: "dodgeEl" },
     { id: "dashAtk", title: Tx("기습"), text: pc ? Tx("Space 로 대쉬하고 바로 왼쪽 클릭! 미끄러지며 기습 공격 — 더 세고 멀리 날려요") : Tx("💨 대쉬 누르고 바로 ⚔ 공격! 미끄러지며 기습 공격 — 더 세고 멀리 날려요"), keys: pc ? [Tx("Space → 바로 왼쪽 클릭")] : null, btn: "atkEl" },
-    { id: "guard", title: Tx("방어"), text: pc ? Tx("Shift 를 누르고 있으면 방어 · 막힌 상대는 튕겨서 빈틈 → 바로 왼쪽 클릭하면 반격!") : Tx("🛡 방어 버튼을 누르고 있으면 방어 · 막힌 상대는 튕겨서 빈틈 → 바로 ⚔ 누르면 반격!"), keys: pc ? [Tx("Shift 누르고 있기")] : null, btn: "guardEl" },
+    { id: "guard", title: Tx("막고 반격"), text: pc ? Tx("이제 인형이 때려요! Shift 로 막으면 인형이 튕겨요 → 바로 왼쪽 클릭으로 반격 (막기 2번 + 반격 1번)") : Tx("이제 인형이 때려요! 🛡 방어로 막으면 인형이 튕겨요 → 바로 ⚔로 반격 (막기 2번 + 반격 1번)"), keys: pc ? ["Shift", Tx("왼쪽 클릭")] : null, btn: "guardEl" },
+    { id: "parry", title: Tx("완벽 방어"), text: pc ? Tx("인형이 힘을 모으면 머리 위에 ‼ — 치지 마세요(안 끊겨요). ⚡가 번쩍이는 순간 Shift 를 톡! 완벽 방어 2번") : Tx("인형이 힘을 모으면 머리 위에 ‼ — 치지 마세요(안 끊겨요). ⚡가 번쩍이는 순간 🛡를 톡! 완벽 방어 2번"), keys: pc ? ["Shift"] : null, btn: "guardEl" },
     { id: "skill", title: Tx("스킬"), text: pc ? Tx("마우스 오른쪽 클릭으로 무기 스킬! (게이지가 차면 쓸 수 있어요)") : Tx("★ 버튼으로 무기 스킬! (게이지가 차면 쓸 수 있어요)"), keys: pc ? [Tx("오른쪽 클릭")] : null, btn: "spEl" }
   ];
+  var startAt = null;
   var Tutorial = class {
     constructor(app2, match) {
       this.app = app2;
       this.match = match;
       this.pc = isMouseUser();
       this.list = steps(this.pc);
+      if (startAt === "new") this.list = this.list.filter((x) => x.id === "sta" || x.id === "guard" || x.id === "parry");
+      startAt = null;
       this.i = 0;
       this.done = false;
       this.okT = 0;
@@ -14838,14 +15187,20 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.prevSt = "";
       this.okT = 0;
       this.sawCharge = false;
+      this.dT = 1.2;
+      this.hold = 0;
       const f = this.f;
       if (f) {
         this.lx = f.pos.x;
         this.lz = f.pos.z;
+        this.b0 = f.stats.blocks || 0;
+        this.c0 = f.stats.counters || 0;
+        this.p0 = f.stats.parries || 0;
         if (S2.id === "skill") {
           f.energy = 100;
           f.spCd = 0;
         }
+        if (S2.id === "guard" || S2.id === "parry") f.sta = 100;
       }
       this.highlight(S2.btn);
       this.bar = h("i");
@@ -14895,8 +15250,14 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         if (rise && st === "dodge") this.prog += 0.5;
       } else if (S2.id === "dashAtk") {
         if (rise && st === "attack" && f.move && f.move.dash) this.prog = 1;
+      } else if (S2.id === "sta") {
+        if (f.tired > 0) this.prog = 1;
+        else this.prog = Math.max(this.prog, Math.min(0.9, 1 - f.sta / 100));
       } else if (S2.id === "guard") {
-        if (st === "guard") this.prog += dt / 0.6;
+        const b = (f.stats.blocks || 0) - this.b0 + ((f.stats.parries || 0) - this.p0), c = (f.stats.counters || 0) - this.c0;
+        this.prog = Math.min(0.5, b * 0.25) + (c > 0 ? 0.5 : 0);
+      } else if (S2.id === "parry") {
+        this.prog = ((f.stats.parries || 0) - this.p0) * 0.5;
       } else if (S2.id === "skill") {
         if (rise && st === "special") this.prog = 1;
         if (f.energy < 30 && st !== "special") f.energy = 100;
@@ -14907,6 +15268,61 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         this.app.snd.play("combo", { vol: 0.5 });
         const t = this.el.querySelector(".tut-title");
         if (t) t.textContent = Tx("좋아요! ✓");
+      }
+    }
+    // 인형 조종: 「막고 반격」에선 가볍게 톡톡, 「완벽 방어」에선 꾹 모았다가 크게 (‼ → ⚡)
+    dummyThink(dt) {
+      const sim = this.match.sim;
+      if (!sim) return;
+      const D = sim.f[1], P = sim.f[0], inp = D.in, S2 = this.list[this.i];
+      inp.mx = 0;
+      inp.mz = 0;
+      inp.atk = false;
+      inp.guard = false;
+      inp.dodge = false;
+      inp.special = false;
+      if (this.done || !S2 || this.okT > 0 || S2.id !== "guard" && S2.id !== "parry") {
+        this.hold = 0;
+        return;
+      }
+      const dx = P.pos.x - D.pos.x, dz = P.pos.z - D.pos.z, d = Math.hypot(dx, dz) || 1;
+      if (this.hold > 0) {
+        this.hold -= dt;
+        inp.atk = this.hold > 0;
+        return;
+      }
+      this.dT -= dt;
+      if (d > (D.a ? D.a.reach : 1.4) + 0.5) {
+        inp.mx = dx / d * 0.6;
+        inp.mz = dz / d * 0.6;
+        this.farT = (this.farT || 0) + dt;
+        if (this.farT > 1 && D.state !== "fall" && D.state !== "ko" && D.lift < 0.1) {
+          this.farT = 0;
+          const cl = Math.hypot(P.pos.x, P.pos.z) || 1, base = Math.atan2(-P.pos.z / cl, -P.pos.x / cl);
+          for (const off of [0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2, 3.14]) {
+            const x = P.pos.x + Math.cos(base + off) * 1.5, z = P.pos.z + Math.sin(base + off) * 1.5;
+            if (sim.stage.solid(x, z) && sim.stage.edgeDist(x, z, 1.5) > 0.8 && !sim.danger(x, z)) {
+              D.pos.x = x;
+              D.pos.z = z;
+              D.vel.set(0, 0, 0);
+              D.yaw = Math.atan2(P.pos.x - x, P.pos.z - z);
+              break;
+            }
+          }
+        }
+        return;
+      }
+      this.farT = 0;
+      if (this.dT <= 0 && D.state !== "hit" && D.state !== "stagger") {
+        if (S2.id === "guard") {
+          this.hold = 0.04;
+          this.dT = 1.9;
+          inp.atk = true;
+        } else if (sim.forceCharge(D)) {
+          this.hold = 0.9;
+          this.dT = 3.2;
+          inp.atk = true;
+        }
       }
     }
     next() {
@@ -14926,7 +15342,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.el.classList.add("end");
       this.el.replaceChildren(
         h("div", { class: "tut-title disp", text: Tx("다 배웠어요! 🎉") }),
-        h("div", { class: "tut-text", text: Tx("상대를 가장자리 밖으로 날려 보내면 바로 K.O. · 체력이 깎일수록 더 멀리 날아가요 · 하늘에서 떨어지는 상자를 먹으면 회복 · 방패 · 폭탄!") }),
+        h("div", { class: "tut-text", text: Tx("기억할 건 셋: 마구 누르면 지쳐요 · 막고 반격 · ‼엔 치지 말고 ⚡에 완벽 방어. 상대를 가장자리 밖으로 날리면 바로 K.O. · 하늘 상자는 회복 · 방패 · 폭탄!") }),
         h(
           "div",
           { class: "tut-row" },
@@ -14956,11 +15372,13 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   };
   function offerTutorial(app2) {
     const d = store.d;
-    if (d.tutDone || d.tutAsked) return;
+    const fresh = !(d.tutDone || d.tutAsked);
+    if (!fresh && (d.tutV | 0) >= 2) return;
     d.tutAsked = true;
+    d.tutV = 2;
     store.save();
     const pc = isMouseUser();
-    const body = h(
+    const body = fresh ? h(
       "div",
       { class: "res" },
       h("p", { text: pc ? Tx("키보드 W A S D 이동 · 마우스 왼쪽 공격 · 오른쪽 스킬 · Space 대쉬 · Shift 방어") : Tx("왼쪽 화면을 끌어서 이동 · 오른쪽 버튼으로 공격 · 대쉬 · 방어 · 스킬") }),
@@ -14978,8 +15396,24 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           pnl.close();
         } }, Tx("건너뛰기"))
       )
+    ) : h(
+      "div",
+      { class: "res" },
+      h("p", { text: Tx("이제 마구 누르기만 해서는 못 이겨요!") }),
+      h("p", { class: "note", style: "text-align:left", html: Tx("① <b>기력</b>: 마구 누르면 지쳐서 무방비<br>② <b>막고 반격</b>: 막으면 상대가 튕겨요<br>③ <b>완벽 방어</b>: 큰 공격은 ⚡ 번쩍할 때 방어를 톡") }),
+      h("p", { class: "note", text: Tx("인형이 직접 때려 주는 연습 3개, 1분이면 끝나요.") }),
+      h(
+        "div",
+        { class: "row", style: "margin-top:10px" },
+        h("button", { class: "btn org big disp", onclick: () => {
+          pnl.el.remove();
+          startAt = "new";
+          app2.startTutorial();
+        } }, Tx("🎓 새 조작 배우기")),
+        h("button", { class: "btn dark", onclick: () => pnl.close() }, Tx("나중에"))
+      )
     );
-    const pnl = UI.panel(Tx("처음이신가요?"), body);
+    const pnl = UI.panel(fresh ? Tx("처음이신가요?") : Tx("v0.9 싸움이 바뀌었어요!"), body);
   }
 
   // ../scrap-duel/js/core/match.js
@@ -15027,9 +15461,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         const aiCos = practice ? { hat: null, title: null } : randomCos(this.rng);
         const oppRating = Math.max(800, Math.round(d.rating + (this.rng() - 0.5) * 160));
         this.lv = practice ? 0 : oppRating < 1100 ? 0 : oppRating < 1300 ? 1 : oppRating < 1550 ? 2 : 3;
+        this.aiStyle = AI_STYLES[Math.floor(this.rng() * AI_STYLES.length)];
+        const sty = STYLE_INFO[this.aiStyle];
         this.players = [
           { charId: myChar, variant: d.variant, name: Tx("나"), tag: titleInfo(myCos().title)?.name || store.tierOf(d.rating).name, hat: myCos().hat },
-          { charId: aiChar, variant: aiVar, name: mode === "tutorial" ? Tx("연습 인형") : mode === "lab" ? Tx("연습 상대") : AI_NAMES[Math.floor(this.rng() * AI_NAMES.length)], tag: practice ? Tx("안 쓰러짐") : "AI · " + store.tierOf(oppRating).name, rating: oppRating, hat: aiCos.hat, title: aiCos.title }
+          { charId: aiChar, variant: aiVar, name: mode === "tutorial" ? Tx("연습 인형") : mode === "lab" ? Tx("연습 상대") : AI_NAMES[Math.floor(this.rng() * AI_NAMES.length)], tag: practice ? Tx("안 쓰러짐") : `AI · ${sty.icon} ${sty.name} · ` + store.tierOf(oppRating).name, rating: oppRating, hat: aiCos.hat, title: aiCos.title }
         ];
       }
       this.stats = { breaks: 0, parries: 0, steals: 0, pickups: 0, dmg: 0, throws: 0, justs: 0, counters: 0, rings: 0, combosNew: [], lostFirst: false, bareWin: false, suddenWin: false, clutch: false, goldKO: false };
@@ -15182,11 +15618,13 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         f0: { name: this.players[0].name, charId: this.players[0].charId, variant: this.players[0].variant, weapon: this.weapons[0] },
         f1: { name: this.players[1].name, charId: this.players[1].charId, variant: this.players[1].variant, weapon: this.weapons[1], ai: this.mode !== "friend" }
       });
-      this.ai = this.mode === "friend" ? null : new AIBrain(this.sim, 1, this.lv, this.seed + this.round);
+      this.ai = this.mode === "friend" ? null : new AIBrain(this.sim, 1, this.lv, this.seed + this.round, this.aiStyle);
       if (this.mode === "tutorial") {
         this.sim.noHazard = true;
         this.sim.noItems = true;
-        this.ai = { think() {
+        this.sim.f[1].noGrab = true;
+        this.ai = { think: (dt) => {
+          if (this.tut) this.tut.dummyThink(dt);
         } };
       }
       this.acc = 0;
@@ -15227,7 +15665,15 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         side(0),
         side(1),
         h("div", { class: "x disp", text: "VS" }),
-        h("div", { class: "strip" }, h("div", {}, h("b", { text: head }), h("div", { class: "mapn disp", text: mp.name, style: `color:${mp.color};text-shadow:0 2px 0 var(--line)` }), h("span", { text: mp.sub })))
+        h("div", { class: "strip" }, h(
+          "div",
+          {},
+          h("b", { text: head }),
+          h("div", { class: "mapn disp", text: mp.name, style: `color:${mp.color};text-shadow:0 2px 0 var(--line)` }),
+          h("span", { text: mp.sub }),
+          // 컴퓨터 상대: 싸움 스타일과 공략 한 줄
+          this.aiStyle && this.mode !== "friend" && this.mode !== "lab" && this.mode !== "tutorial" ? h("span", { class: "tip", text: Tx`상대는 ${STYLE_INFO[this.aiStyle].icon} ${STYLE_INFO[this.aiStyle].name} — ${STYLE_INFO[this.aiStyle].tip}` }) : null
+        ))
       );
       UI.root.append(this.vsEl);
       setTimeout(() => {
@@ -15519,7 +15965,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           break;
         }
         case "vs":
-          if (this.pt > (this.round ? 2.2 : 3.2)) this.go("build");
+          if (this.pt > (this.round ? 2.4 : this.aiStyle && this.mode !== "friend" && this.mode !== "lab" && this.mode !== "tutorial" ? 4.4 : 3.2)) this.go("build");
           break;
         case "build":
           this.updateBuild(dt);
@@ -17406,6 +17852,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           S2.vib = v;
           this.app.snd.vibrate = v;
           store.save();
+          if (v) this.app.snd.buzz([40, 40, 90]);
         })),
         h("label", {}, Tx("K.O. 다시 보기"), seg([[true, Tx("켜기")], [false, Tx("끄기")]], S2.replay !== false, (v) => {
           S2.replay = v;
@@ -17425,7 +17872,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         )),
         hsNote ? h("p", { class: "note", text: hsNote }) : null,
         h("div", { class: "note", html: Tx("<b>진행</b> — VS 화면 다음 <b>60초 동안 무기 조합</b>: 둘 다 똑같은 부품 꾸러미로 만들어요. 다음 라운드 전에는 30초 동안 새 부품 2개로 개조할 수 있고, 진 쪽은 보너스 부품을 하나 더 받아요.<br><b>조작</b> — 왼쪽 화면을 누른 채 움직이면 이동, 오른쪽 버튼으로 공격·회피·방어·특수 기술. 공격을 길게 누르면 충전 공격, 화염방사기·기관총은 누르고 있으면 계속 쏴요. <b>대쉬하자마자 공격하면 기습</b> — 미끄러지며 더 세게 치고 멀리 날려요.<br><b>보급 상자</b> — 하늘에서 낙하산 상자가 떨어져요. 바닥의 그림자를 보고 먼저 가서 밟으면 획득: 회복 · 방패(10초) · 폭탄(💣 버튼으로 던지기) · 스피드 · 수리(부서진 무기 복구).<br><b>링 아웃</b> — 상대를 가장자리 밖으로 날려 보내면 바로 K.O.! 체력이 깎일수록 더 멀리 날아가요. 공격을 끝까지 모은 충전 공격이 날려 보내기. 가장자리에 매달리면 잠깐 버틸 수 있고, 매달린 상대를 치면 떨어져요.<br><b>맵 위험 요소</b> — 맵마다 하나씩: 자석 크레인 · 프레스 · 깨지는 얼음 · 신호기 팔 · 회전 통나무 · 용암 분출. 바닥에 빨간 표시가 뜨면 피하세요.<br><b>기술</b> — 방어만 하는 상대에게 가까이서 공격하면 <b>멱살 잡기</b>(잡히면 회피로 탈출). 공격이 닿기 직전에 구르면 <b>저스트 회피</b>(게이지 + 다음 한 방 1.5배). 체력이 25% 아래면 <b>위기</b>: 게이지가 빨리 차요.<br><b>가로 화면</b> — 폰을 세로로 들고 있으면 게임이 옆으로 누워요. 폰을 눕혀서 하세요. 방향이 반대면 위 설정에서 바꿀 수 있어요.<br><b>컴퓨터</b> — WASD(방향키) 이동 · 왼쪽 클릭 공격(꾹 누르면 충전) · 오른쪽 클릭 스킬 · Space 대쉬 · Shift 방어(누르고 있기) · E 폭탄 · 1~4 도발") }),
-        h("div", { class: "note", html: Tx("<b>컨트롤이 이겨요</b> — 마구 누르기보다 타이밍! <b>막으면</b> 상대 공격이 튕겨서 빈틈 → 바로 공격하면 <b>반격</b>(더 빠르고 셈). 상대가 휘두르기 전이나 헛친 뒤에 맞히면 <b>카운터</b>(피해 1.4배). 헛친 공격과 연타의 마지막 타는 후딜이 길어요. 연달아 맞는 중엔 <b>대쉬로 탈출</b>(특수 게이지 10). 막고 버티는 상대에겐 다가가서 공격을 <b>한 번만</b> 누르면 멱살 잡기 — 마구 누르면 안 잡혀요.") }),
+        h("div", { class: "note", html: Tx("<b>컨트롤이 이겨요</b> ① <b>기력</b>(노란 막대): 공격하면 닳고 쉬면 차요. 바닥나면 「헉헉」 무방비 → 2~3대 치고 쉬어 가세요. ② <b>막기</b>: 약한 공격은 막으면 튕겨요 → 바로 공격하면 <b>반격</b>. ③ <b>큰 공격</b>(‼ 모으기 → ⚡ 번쩍): 약한 공격으로는 못 끊어요. ⚡ 번쩍할 때 방어를 톡 누르면 <b>완벽 방어</b>, 계속 막기만 하면 방어가 깨져요. ④ 막고 있는 상대는 붙어서 공격을 <b>한 번만</b> → 멱살 잡기. ⑤ 헛치거나 지친 상대를 때리면 <b>카운터</b>(피해 1.4배) · 연달아 맞을 땐 대쉬로 탈출.") }),
         h(
           "div",
           { class: "row" },
@@ -18303,6 +18750,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         { class: "pl" + (right ? " r" : "") },
         h("div", { class: "nm" }, right ? null : h("span", { class: "tag", text: info.tags[i] }), h("b", { class: "disp", text: info.names[i] }), right ? h("span", { class: "tag", text: info.tags[i] }) : null),
         h("div", { class: "hp" }, h("u"), h("i")),
+        h("div", { class: "st", title: Tx("기력") }, h("i")),
         h("div", { class: "en" }, h("i")),
         h("div", { class: "ht" }, h("i")),
         h("div", { class: "wn" }, h("img", { alt: "" }), h("span", { class: "disp" })),
@@ -18359,11 +18807,95 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.iflash = h("div", { class: "iflash" });
       layer.append(this.iflash);
       this.hud = { L, R: R3, clock, pips, vig, emo, cache: {}, wver: [-1, -1] };
+      this.coachSeen = {};
+      this.coachT = 0;
       this.updatePips();
+    }
+    // 코치 한마디 (실수한 바로 그 순간에 왜 그랬는지 알려 줌): 한 번에 하나 · 라운드마다 한 번 · 모두 합쳐 3번까지만
+    coach(key, text) {
+      const s = this.sim, d = store.d;
+      if (!s || s.training || this.rp || !this.hudLayer) return;
+      d.hints = d.hints || {};
+      this.coachSeen = this.coachSeen || {};
+      if (this.coachSeen[key] || (d.hints[key] | 0) >= 3 || this.coachT > 0) return;
+      this.coachSeen[key] = 1;
+      d.hints[key] = (d.hints[key] | 0) + 1;
+      store.save();
+      if (!this.coachEl) this.coachEl = h("div", { class: "coach hide" });
+      if (this.coachEl.parentNode !== this.hudLayer) this.hudLayer.append(this.coachEl);
+      this.coachEl.textContent = "💡 " + text;
+      this.coachEl.classList.remove("hide");
+      this.coachEl.style.animation = "none";
+      void this.coachEl.offsetWidth;
+      this.coachEl.style.animation = "";
+      this.coachT = 5;
+    }
+    // 상대 머리 위 신호: 힘 모으는 중 ‼ (치지 말고 막거나 피하기) · 공격이 곧 닿음 ⚡ (지금 방어 누르면 완벽 방어)
+    updateCue() {
+      const H = this.hud, s = this.sim;
+      if (!H || !s) return;
+      if (!H.cue) {
+        H.cue = h("div", { class: "cue hide" });
+        this.hudLayer.append(H.cue);
+      }
+      const E = s.f[1 - this.local], M = s.f[this.local], mv = E.move;
+      let kind = "";
+      const dist = Math.hypot(E.pos.x - M.pos.x, E.pos.z - M.pos.z), near = dist < (E.a ? E.a.reach : 1.5) + 1.8;
+      if (!s.over && !this.rp && near) {
+        if (E.state === "charge" && E.charge > 0.12) kind = "warn";
+        else if ((E.state === "attack" || E.state === "special") && mv && mv.def && mv.def.dmg > 0 && !mv.def.fire) {
+          const real = mv.dur && Math.abs(mv.dur - 1) > 1e-6 ? mv.dur : (mv.def.dur || 0.5) / ATK_RATE;
+          const lead = mv.def.act[0] * real, tta = (mv.pre || 0) + (mv.def.act[0] - mv.t / (mv.dur || 1)) * real;
+          if (tta > -0.02 && (mv.charged && !mv.sp || lead >= 0.2 && tta < 0.3)) kind = mv.charged && !mv.sp ? "bolt big" : "bolt";
+        }
+      }
+      if (!H.stam) {
+        H.stam = h("div", { class: "stam hide" }, h("i"));
+        this.hudLayer.append(H.stam);
+      }
+      {
+        const sta = M.sta == null ? 100 : M.sta, show = !s.over && !this.rp && M.state !== "ko" && M.state !== "fall" && (sta < 99.5 || M.tired > 0);
+        const cls = "stam" + (show ? "" : " hide") + (M.tired > 0 ? " tired" : sta < 30 ? " low" : "");
+        if (H.stamCls !== cls) {
+          H.stamCls = cls;
+          H.stam.className = cls;
+        }
+        if (show) {
+          const w = Math.max(0, Math.round(sta)) + "%";
+          if (H.stamW !== w) {
+            H.stamW = w;
+            H.stam.firstChild.style.width = w;
+          }
+          const p = this.screen([M.pos.x, M.pos.y + M.lift + 2.32, M.pos.z]);
+          if (!p.behind) {
+            H.stam.style.left = p.x + "px";
+            H.stam.style.top = p.y + "px";
+          }
+        }
+      }
+      if (M.state === "charge") {
+        if (!H.chgBuzz && M.charge >= 0.32) {
+          H.chgBuzz = true;
+          this.app.controls.buzz(18);
+        }
+      } else H.chgBuzz = false;
+      if (H.cueKind !== kind) {
+        H.cueKind = kind;
+        H.cue.className = "cue " + (kind || "hide");
+        H.cue.textContent = kind === "warn" ? "‼" : kind ? "⚡" : "";
+      }
+      if (kind) {
+        const p = this.screen([E.pos.x, E.pos.y + E.lift + 2.55, E.pos.z]);
+        if (!p.behind) {
+          H.cue.style.left = p.x + "px";
+          H.cue.style.top = p.y + "px";
+        }
+      }
     }
     updatePips() {
       const p = this.hud.pips, w = this.info.wins || [0, 0], n = this.info.target != null ? this.info.target : 3;
       p.replaceChildren();
+      if (n > 5) return;
       for (let k2 = 0; k2 < n; k2++) p.append(h("span", { class: k2 < w[this.local] ? "w" : "" }));
       p.append(h("b", { text: ":", style: "font-size:12px;margin:0 1px" }));
       for (let k2 = 0; k2 < n; k2++) p.append(h("span", { class: k2 < w[1 - this.local] ? "l" : "" }));
@@ -18396,6 +18928,18 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         set("hp" + i, el.querySelector(".hp i"), "width", hp);
         set("hpu" + i, el.querySelector(".hp u"), "width", hp);
         set("en" + i, el.querySelector(".en i"), "width", f.energy.toFixed(0) + "%");
+        const sta = f.sta == null ? 100 : f.sta;
+        set("st" + i, el.querySelector(".st i"), "width", Math.max(0, sta).toFixed(0) + "%");
+        const tired = f.tired > 0, low = !tired && sta < 30;
+        if (c["ti" + i] !== tired) {
+          c["ti" + i] = tired;
+          el.querySelector(".st").classList.toggle("tired", tired);
+          if (i === this.local && C.atkEl) C.atkEl.classList.toggle("tired", tired);
+        }
+        if (c["lo" + i] !== low) {
+          c["lo" + i] = low;
+          el.querySelector(".st").classList.toggle("low", low);
+        }
         set("ht" + i, el.querySelector(".ht i"), "width", f.heat.toFixed(0) + "%");
         const pb = el.querySelector(".pwb"), ls = f.lastStand && f.hp > 0 && !s.sudden;
         for (const [k2, on] of [["spd", f.speedT > 0], ["rg", f.rageT > 0], ["gd", f.goldT > 0], ["ls", ls]]) if (c[k2 + i] !== on) {
@@ -18570,6 +19114,12 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
                 const G = this.guards[e.d];
                 G.pop = Math.max(G.pop, 0.7);
                 G.flash = 1;
+              } else if (e.kind === "armor") {
+                snd.play("clank", { vol: 0.8, pitch: 0.75, minGap: 0.08 });
+                fx.sparks(e.pos, 7, [1, 0.85, 0.5, 1], 4, 1.2);
+                this.say(e.d, Tx("버팀!"), "red");
+                const R3 = this.rigs[e.d];
+                if (R3) R3.squash.v -= 0.6;
               } else if (e.kind === "clash") {
                 snd.play("clash");
                 const ra = this.rigs[e.a];
@@ -18581,9 +19131,18 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
               const p = this.screen(e.pos);
               if (!p.behind) UI.dmg(p.x + (Math.random() - 0.5) * 30, p.y - 20, Math.round(e.dmg), e.crit ? "crit" : P > 0.6 ? "big" : "");
             }
-            if (e.d === me && e.kind === "body") this.app.controls.buzz(P > 0.5 ? 45 : 22);
-            if (e.a === me && e.kind !== "block") this.app.controls.buzz(12);
-            if (e.kind === "parry" && (e.d === me || e.a === me)) this.app.controls.buzz([20, 30, 40]);
+            {
+              const pc = isMouseUser(), A1 = pc ? Tx("왼쪽 클릭") : "⚔", G1 = pc ? "Shift" : "🛡", D1 = pc ? "Space" : "💨";
+              if (e.kind === "armor" && e.a === me) this.coach("armor", Tx`힘 모으는 상대(‼)는 약한 공격에 안 끊겨요! 물러났다가 ⚡ 번쩍할 때 ${G1} 톡 (완벽 방어)`);
+              else if (e.kind === "body" && e.d === me && P >= 0.85 && !e.ctr) this.coach("bigHit", Tx`큰 공격은 ⚡ 번쩍하는 순간 ${G1} 톡 → 완벽 방어! (${D1} 대쉬로 피해도 돼요)`);
+              else if (e.kind === "parry" && e.d === me) this.coach("parryOk", Tx`완벽 방어! 상대가 휘청이는 지금 ${A1} → 카운터 (피해 1.4배)`);
+              else if (e.kind === "block" && e.d === me) this.coach("blockOk", Tx`막았어요! 상대가 튕긴 지금 바로 ${A1} → 반격`);
+            }
+            const heavyHit = e.kind === "body" && (P >= 0.85 || e.ctr || e.rip || e.dash);
+            if (e.d === me && e.kind === "body") this.app.controls.buzz(heavyHit ? [70, 30, 60] : P > 0.5 ? 45 : 22);
+            if (e.a === me && e.kind === "body") this.app.controls.buzz(heavyHit ? [45, 25, 80] : 16);
+            if (e.a === me && e.kind === "weapon") this.app.controls.buzz(20);
+            if (e.kind === "parry" && (e.d === me || e.a === me)) this.app.controls.buzz([30, 40, 90]);
             break;
           }
           case "partHit":
@@ -18842,6 +19401,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           case "swing":
             snd.play("whoosh", { heavy: e.heavy });
             if (e.spin) snd.play("spin", { vol: 0.6 });
+            if (e.who === me && s.f[me].move && s.f[me].move.charged) this.app.controls.buzz(35);
             break;
           case "shot":
             if (e.small) {
@@ -18898,11 +19458,57 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
             if (e.who === me) this.app.controls.buzz(15);
             break;
           }
+          case "glint": {
+            const f = s.f[e.who];
+            snd.play("glint", { vol: e.who === me ? 0.6 : 0.9, pitch: e.big ? 0.85 : 1 });
+            const R3 = this.rigs[e.who];
+            const hp = R3 && R3.handWorld ? R3.handWorld() : null;
+            const gp = hp ? [hp[0], hp[1] + 0.25, hp[2]] : [f.pos.x, f.pos.y + f.lift + 1.55, f.pos.z];
+            fx.star(gp, e.big ? 1.5 : 1.1, [1, 0.95, 0.6, 1]);
+            fx.flashLight(gp, [1, 0.9, 0.5], 4, 1.1);
+            if (e.who === me) this.app.controls.buzz(e.big ? [20, 30, 30] : 20);
+            break;
+          }
+          case "tired": {
+            const f = s.f[e.who];
+            snd.play("tired", { vol: 0.7 });
+            this.say(e.who, Tx("헉헉!"), "sky");
+            for (let k2 = 0; k2 < 8; k2++) fx.add.emit({ x: f.pos.x + (Math.random() - 0.5) * 0.5, y: f.pos.y + 1.9, z: f.pos.z + (Math.random() - 0.5) * 0.5, vx: (Math.random() - 0.5) * 2, vy: 1.5 + Math.random(), vz: (Math.random() - 0.5) * 2, life: 0.6, size: 0.09, size1: 0.03, color: [0.55, 0.85, 1, 1], kind: PK.GLOW, grav: 6 });
+            if (e.who === me) {
+              this.app.controls.buzz([30, 60, 30]);
+              this.coach("tired", Tx("기력(노란 막대)이 바닥났어요! 마구 누르면 지쳐서 무방비 — 2~3대 치고 쉬어 가세요"));
+            } else this.coach("enTired", Tx("상대가 지쳤어요(헉헉)! 지금 때리면 카운터 — 피해 1.4배"));
+            break;
+          }
+          case "noSta":
+            if (e.who === me) {
+              this.say(me, Tx("기력 부족!"), "");
+              this.app.controls.buzz(10);
+            }
+            break;
+          case "gbreak": {
+            const f = s.f[e.who];
+            snd.play("break");
+            snd.play("smack", { vol: 0.7 });
+            fx.addShake(0.55);
+            this.impactFlash(0.25);
+            this.say(e.who, Tx("방어 붕괴!"), "org");
+            this.slowmo = Math.max(this.slowmo, 0.3);
+            this.stars(e.who);
+            fx.ring([f.pos.x, 0.06, f.pos.z], 0.3, 2.2, [1, 0.7, 0.3, 1], 0.4);
+            if (e.who === me || e.a === me) this.app.controls.buzz([80, 40, 80]);
+            if (e.who === me) this.coach("gbreak", Tx`방어가 깨졌어요! 큰 공격(⚡)은 계속 막지 말고 번쩍할 때 ${isMouseUser() ? "Shift" : "🛡"} 톡 치거나 피하세요`);
+            break;
+          }
           case "recoil": {
             snd.play("clank", { vol: 0.55, pitch: 1.35, minGap: 0.1 });
             this.say(e.who, Tx("튕김!"), "");
             const R3 = this.rigs[e.who];
             if (R3) R3.squash.v -= 1.2;
+            if (e.who === me) {
+              this.app.controls.buzz(25);
+              this.coach("recoil", isMouseUser() ? Tx("튕겼어요! 막는 상대는 ① 붙어서 왼쪽 클릭 한 번만 → 멱살 잡기 ② 꾹 눌러 충전 공격으로 방어 깨기") : Tx("튕겼어요! 막는 상대는 ① 붙어서 ⚔ 한 번만 → 멱살 잡기 ② ⚔ 꾹 눌러 충전 공격으로 방어 깨기"));
+            }
             break;
           }
           // 대쉬에서 바로 기습: 휙 + 속도선
@@ -19076,8 +19682,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
             break;
           }
           case "chargeFull":
-            if (e.who === me) snd.play("full");
-            else if (!s.training) {
+            if (e.who === me) {
+              snd.play("full");
+              this.app.controls.buzz(25);
+            } else if (!s.training) {
               this.say(e.who, "‼", "red");
               snd.play("warn", { vol: 0.5, minGap: 0.3 });
             }
@@ -19566,6 +20174,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         if (f.goldT > 0 && prim && Math.random() < dt * 16) fx.add.emit({ x: prim[12] + (Math.random() - 0.5) * 0.5, y: prim[13] + (Math.random() - 0.5) * 0.5, z: prim[14] + (Math.random() - 0.5) * 0.5, vy: 0.8, life: 0.45, size: 0.14, size1: 0.02, color: [1, 0.85, 0.3, 1], kind: PK.STAR, rot: Math.random() * 6 });
         if (f.goldT > 0 && Math.random() < dt * 3) fx.ring([f.pos.x, f.pos.y + 0.04, f.pos.z], 0.3, 1.1, [1, 0.82, 0.3, 0.55], 0.5);
         if (f.justT > 0 && prim && Math.random() < dt * 18) fx.glow([prim[12], prim[13], prim[14]], 0.22, [0.6, 0.92, 1, 1], 0.12);
+        if (f.tired > 0 && !s.over && Math.random() < dt * 9) fx.add.emit({ x: f.pos.x + (Math.random() - 0.5) * 0.5, y: f.pos.y + f.lift + 1.7 + Math.random() * 0.3, z: f.pos.z + (Math.random() - 0.5) * 0.5, vx: (Math.random() - 0.5) * 1.2, vy: 0.6, life: 0.5, size: 0.07, size1: 0.02, color: [0.55, 0.85, 1, 1], kind: PK.GLOW, grav: 5 });
         if (f.lastStand && f.hp > 0 && !s.over && Math.random() < dt * 6) fx.add.emit({ x: f.pos.x + (Math.random() - 0.5) * 0.6, y: f.pos.y + f.lift + 0.2 + Math.random() * 0.8, z: f.pos.z + (Math.random() - 0.5) * 0.6, vy: 1.4, life: 0.55, size: 0.13, size1: 0.02, color: [1, 0.28, 0.18, 1], kind: PK.GLOW });
         if (i === me) snd.loop("charge" + i, "charge", f.state === "charge", { rate: 1 + f.charge * 3, vol: 0.7 });
         const drilling = atk && an.cls === "drill" && !an.drillOff;
@@ -19738,6 +20347,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.env.point = fx.light;
       this.updateCam(dt);
       this.updateHUD();
+      this.updateCue();
+      if (this.coachT > 0) {
+        this.coachT -= dt;
+        if (this.coachT <= 0 && this.coachEl) this.coachEl.classList.add("hide");
+      }
     }
     render() {
       const R3 = this.app.R;
@@ -20959,7 +21573,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           setLang(LANG === "ko" ? "en" : "ko");
         }
       });
-      this.el = h("div", { class: "title", role: "button", "aria-label": Tx("게임 시작") }, logo, tap, chips, h("div", { class: "tver", text: Tx("v0.8 테스트 버전") }), langBtn);
+      this.el = h("div", { class: "title", role: "button", "aria-label": Tx("게임 시작") }, logo, tap, chips, h("div", { class: "tver", text: Tx("v0.9 테스트 버전") }), langBtn);
       const dh = darkHint();
       if (dh) this.el.appendChild(dh);
       UI.root.append(this.el);
