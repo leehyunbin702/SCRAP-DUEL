@@ -371,6 +371,45 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; }
 .sw { display: flex; gap: 6px; margin-top: 8px; }
 .sw button { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); }
 .sw button.on { outline: 3px solid var(--paper); }
+.sw { flex-wrap: wrap; }
+.sw button { position: relative; display: grid; place-items: center; }
+.sw button.locked { filter: saturate(.35) brightness(.7); }
+.sw button.locked i { font-style: normal; font-size: 13px; }
+/* 레벨 · 경험치 */
+.lvbar { display: flex; align-items: center; gap: 8px; }
+.lvbar .lvn { font-size: 18px; color: var(--yel); white-space: nowrap; }
+.lvbar .lvn.pop { animation: lvpop .6s ease-out; }
+@keyframes lvpop { 0% { transform: scale(1); } 40% { transform: scale(1.6); color: var(--grn); } 100% { transform: scale(1); } }
+.xpbar { position: relative; flex: 1; min-width: 60px; height: 12px; background: var(--ink2); border: 2px solid var(--line); border-radius: 8px; overflow: hidden; display: block; }
+.xpbar i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--sky), var(--grn)); border-radius: 6px; transition: width .6s ease-out; }
+.lvbar .xpt { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lvbar.big .lvn { font-size: 24px; } .lvbar.big .xpbar { height: 16px; } .lvbar.big .xpt { font-size: 18px; color: var(--grn); }
+.lvchip { display: flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; color: var(--paper); }
+.lvchip b { color: var(--yel); font-size: 16px; }
+.lvchip .xpbar { width: 56px; flex: none; height: 9px; }
+.lvchip .nx { font-size: 12px; color: var(--muted); }
+html.short .lvchip .nx { display: none; }
+.xpres { margin: 10px auto 2px; max-width: 420px; }
+.lvup { text-align: center; color: var(--yel); font-size: 26px; margin: 8px 0 4px; animation: lvpop .7s ease-out; text-shadow: 0 3px 0 var(--line); }
+.rwds { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.rwd { display: flex; align-items: center; gap: 8px; background: var(--ink2); border: 3px solid var(--yel); border-radius: 12px; padding: 6px 12px; animation: lvpop .7s ease-out; }
+.rwd .ri { font-size: 26px; } .rwd small { color: var(--muted); font-size: 11px; } .rwd b { font-size: 15px; }
+/* 꾸미기 */
+.cus-top { margin-bottom: 10px; }
+.cus-tabs { margin-bottom: 10px; flex-wrap: wrap; }
+.cus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.cus-grid.wide { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.cus-it { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--ink2); border: 3px solid var(--line); border-radius: 12px; padding: 8px 6px; color: var(--paper); font: inherit; font-size: 14px; cursor: pointer; }
+.cus-it .ic { font-size: 30px; line-height: 1.1; }
+.cus-it.on { border-color: var(--yel); box-shadow: 0 0 0 2px var(--yel) inset; }
+.cus-it.locked { opacity: .55; }
+.cus-it .lock { font-size: 11px; color: var(--muted); }
+.cus-prev { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.cus-prev img { width: 120px; height: 120px; object-fit: contain; background: radial-gradient(circle, #3a3560, #1d1a2e); border-radius: 12px; border: 2px solid var(--line); }
+.cus-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.cus-slot { display: flex; flex-direction: column; align-items: center; background: var(--ink2); border: 3px dashed var(--line); border-radius: 12px; padding: 6px; color: var(--paper); font: inherit; font-size: 12px; cursor: pointer; }
+.cus-slot.on { border-style: solid; border-color: var(--sky); }
+.cus-slot .ic { font-size: 26px; } .cus-slot small { color: var(--muted); }
 .note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
 
 html.short .res .big { font-size: 40px; }
@@ -603,6 +642,72 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
 
   // ../scrap-duel/js/core/i18n_en.js
   var EN = {
+    "새 모자": "New hat",
+    "새 색": "New color",
+    "새 이모트": "New emote",
+    "새 칭호": "New title",
+    "v0.8 테스트 버전": "v0.8 test build",
+    "파티 고깔": "Party Hat",
+    "양은 냄비": "Tin Pot",
+    "공사장 고깔": "Traffic Cone",
+    "바나나": "Banana",
+    "버터 토스트": "Butter Toast",
+    "고무 오리": "Rubber Duck",
+    "왕관": "Crown",
+    "번뜩 전구": "Bright Idea Bulb",
+    "바이킹 투구": "Viking Helmet",
+    "해바라기": "Sunflower",
+    "멋지지?": "Cool, right?",
+    "헤헤헤": "Hehehe",
+    "살려 주세요": "Spare me!",
+    "바나나 먹을래?": "Want a banana?",
+    "쿨쿨… 졸려": "Zzz… sleepy",
+    "고쳐 줄까?": "Need a fix?",
+    "축하해 줘!": "Celebrate me!",
+    "무릎 꿇어라!": "Kneel!",
+    "수고했어!": "Good game!",
+    "새내기 정비공": "Rookie Mechanic",
+    "고철 수집가": "Scrap Collector",
+    "튕겨 내기 장인": "Parry Artisan",
+    "카운터 달인": "Counter Master",
+    "멱살 전문가": "Grab Expert",
+    "자칭 천재": "Self-proclaimed Genius",
+    "혼돈의 망치": "Hammer of Chaos",
+    "고철 왕": "Scrap King",
+    "바나나 애호가": "Banana Lover",
+    "전설의 정비공": "Legendary Mechanic",
+    "새 색깔": "New color",
+    "보급 상자 {0} · 멱살 던지기 {1} · 저스트 회피 {2} · 반격·카운터 {3}": "Crates {0} · Grab throws {1} · Just dodges {2} · Counters {3}",
+    "반격 카운터!": "Counter-attack!",
+    "카운터!": "Counter!",
+    "반격!": "Riposte!",
+    "튕김!": "Bounced!",
+    "<b>컨트롤이 이겨요</b> — 마구 누르기보다 타이밍! <b>막으면</b> 상대 공격이 튕겨서 빈틈 → 바로 공격하면 <b>반격</b>(더 빠르고 셈). 상대가 휘두르기 전이나 헛친 뒤에 맞히면 <b>카운터</b>(피해 1.4배). 헛친 공격과 연타의 마지막 타는 후딜이 길어요. 연달아 맞는 중엔 <b>대쉬로 탈출</b>(특수 게이지 10). 막고 버티는 상대에겐 다가가서 공격을 <b>한 번만</b> 누르면 멱살 잡기 — 마구 누르면 안 잡혀요.": "<b>Control wins</b> — timing beats mashing! <b>Block</b> and the attack bounces off, leaving an opening → attack right away for a <b>riposte</b> (faster and stronger). Hit a foe before they swing or after they whiff for a <b>counter</b> (1.4× damage). Whiffed attacks and the last hit of a string have longer recovery. While being comboed, <b>dash to escape</b> (costs 10 special gauge). Against a turtle, walk up and press attack <b>once</b> to grab — mashing won't grab.",
+    "모자": "Hats",
+    "색": "Color",
+    "이모트": "Emotes",
+    "칭호": "Titles",
+    "꾸미기": "Customize",
+    "레벨 업! Lv {0}": "Level up! Lv {0}",
+    "작업실의 꾸미기에서 바로 써 볼 수 있어요.": "Try them now in Customize at the workshop.",
+    "다음 보상: Lv {0} {1} {2}": "Next reward: Lv {0} {1} {2}",
+    "캐릭터 · 색": "Character · Color",
+    "{0} — Lv {1}에 열려요": "{0} — unlocks at Lv {1}",
+    "Lv {0}에 열려요": "Unlocks at Lv {0}",
+    "기본 머리": "Default head",
+    "모자는 대전 · 온라인에서도 보여요.": "Hats show up in battles and online too.",
+    "기본": "Default",
+    "대전 중 💬 버튼(컴퓨터는 숫자 1~4)으로 쓰는 이모트 4칸이에요. 칸을 고르고 아래에서 바꿀 이모트를 누르세요.": "These are your 4 battle emotes (💬 button, or keys 1–4 on a computer). Pick a slot, then tap an emote below to put it there.",
+    "칭호는 대전 화면에서 이름 옆에 보여요.": "Your title shows next to your name in battle.",
+    "칭호 없음 (티어 표시)": "No title (show tier)",
+    "Shift 를 누르고 있으면 방어 · 막힌 상대는 튕겨서 빈틈 → 바로 왼쪽 클릭하면 반격!": "Hold Shift to block · a blocked foe bounces off and is open → left click right away to riposte!",
+    "🛡 방어 버튼을 누르고 있으면 방어 · 막힌 상대는 튕겨서 빈틈 → 바로 ⚔ 누르면 반격!": "Hold 🛡 to block · a blocked foe bounces off and is open → tap ⚔ right away to riposte!",
+    "형광 작업복": "Neon Overalls",
+    "밤하늘 작업복": "Night Sky Overalls",
+    "황금 작업복": "Golden Overalls",
+    "딸기우유 깡통": "Strawberry Milk Can",
+    "무광 검정 깡통": "Matte Black Can",
+    "황금 깡통": "Golden Can",
     "v0.7 테스트 버전": "v0.7 test build",
     "📱 홈 화면 앱은 사파리와 기록이 따로예요. 사파리에서 하던 기록은 거기서 저장 코드를 만들어 여기에 넣으면 옮겨져요.": "📱 The home-screen app keeps its own progress, separate from Safari. To bring your Safari progress here, make a save code in Safari and enter it here.",
     "📱 아이폰은 사파리에서 공유 → 홈 화면에 추가로 깔아 두면 기록이 안 지워져요. 홈 화면 앱은 기록이 따로라서, 먼저 저장 코드를 복사해 두었다가 거기서 넣어 주세요.": "📱 On iPhone, add the game in Safari with Share → Add to Home Screen so your progress never gets wiped. The home-screen app keeps its own progress, so copy a save code first and enter it there.",
@@ -5385,6 +5490,150 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     if (inst.piston) inst.piston.pos.y = 0.12 + (st.extend || 0) * 0.08;
   }
 
+  // ../scrap-duel/js/view/hats.js
+  function meshNode(R3, g, name) {
+    const n = new Node(name);
+    n.mesh = R3.createMesh(g.build());
+    return n;
+  }
+  var BUILD2 = {
+    // 파티 고깔: 줄무늬 원뿔 + 꼭대기 방울 + 고무줄
+    party(g) {
+      const cols = [16736162, 16765503, 4114400];
+      for (let k2 = 0; k2 < 6; k2++) {
+        const y0 = k2 * 0.07, r0 = 0.2 * (1 - k2 / 6), r1 = 0.2 * (1 - (k2 + 1) / 6);
+        g.cyl(r1, r0, 0.07, 18, { m: T(0, y0 + 0.035, 0), c: hex(cols[k2 % 3]), mat: MAT.PAINT });
+      }
+      g.sphere(0.055, 12, 8, { m: T(0, 0.43, 0), c: hex(16777215), mat: MAT.CLOTH });
+      for (let k2 = 0; k2 < 8; k2++) {
+        const a = k2 / 8 * Math.PI * 2;
+        g.sphere(0.022, 6, 5, { m: T(Math.cos(a) * 0.035, 0.45 + Math.sin(a * 2) * 0.02, Math.sin(a) * 0.035), c: hex(cols[k2 % 3]), mat: MAT.CLOTH });
+      }
+      return { tilt: [0, 0, -12] };
+    },
+    // 냄비: 뒤집어 쓴 양은 냄비 + 양쪽 손잡이 + 뚜껑 꼭지
+    pot(g) {
+      const m = hex(14278115);
+      g.cyl(0.27, 0.3, 0.2, 24, { m: T(0, 0.1, 0), c: m, mat: MAT.METAL });
+      g.torus(0.3, 0.018, 24, 6, { m: T(0, 5e-3, 0), c: shade3(m, 0.85), mat: MAT.METAL });
+      g.cyl(0.24, 0.27, 0.02, 24, { m: T(0, 0.205, 0), c: shade3(m, 1.05), mat: MAT.METAL });
+      for (const sx of [1, -1]) {
+        g.rbox(0.13, 0.04, 0.07, 0.015, 2, { m: T(sx * 0.33, 0.13, 0), c: hex(2829107), mat: MAT.RUBBER });
+      }
+      g.cyl(0.03, 0.04, 0.05, 10, { m: T(0, 0.24, 0), c: hex(2829107), mat: MAT.RUBBER });
+      return { tilt: [6, 0, 8] };
+    },
+    // 공사장 고깔: 주황 원뿔 + 흰 띠 두 줄 + 네모 받침
+    cone(g) {
+      const o = hex(16742938), w = hex(16184558);
+      g.rbox(0.42, 0.05, 0.42, 0.02, 2, { m: T(0, 0.025, 0), c: shade3(o, 0.85), mat: MAT.RUBBER });
+      const seg = [[0.05, 0.19, o], [0.13, 0.16, w], [0.2, 0.13, o], [0.27, 0.105, w], [0.34, 0.08, o], [0.44, 0.04, o]];
+      let y = 0.05, r = 0.19;
+      for (const [y1, r1, c] of seg.slice(1)) {
+        g.cyl(r1, r, y1 - y + 0.05, 18, { m: T(0, (y + y1 + 0.05) / 2, 0), c, mat: MAT.RUBBER });
+        y = y1 + 0.05;
+        r = r1;
+      }
+      return { tilt: [-8, 0, 14] };
+    },
+    // 바나나: 휘어진 바나나 한 개가 머리 위에 걸쳐 있음
+    banana(g) {
+      const pts = [];
+      for (let k2 = 0; k2 <= 16; k2++) {
+        const t = k2 / 16, a = (t - 0.5) * 2.2;
+        pts.push(new V3(Math.sin(a) * 0.32, 0.06 + (1 - Math.cos(a)) * 0.16, 0));
+      }
+      g.tube(pts, 0.065, 10, { c: hex(16767050), mat: MAT.PAINT });
+      g.sphere(0.03, 8, 6, { m: T(pts[0].x, pts[0].y, 0), c: hex(4864544), mat: MAT.PAINT });
+      g.cyl(0.02, 0.028, 0.07, 8, { m: T(pts[16].x + 0.03, pts[16].y + 0.02, 0, 0, 0, -55), c: hex(7309868), mat: MAT.PAINT });
+      return { tilt: [0, 25, 0] };
+    },
+    // 토스트: 머리에 푹 꽂힌 식빵 한 장 (버터 한 조각)
+    toast(g) {
+      const M = T(0, 0.12, 0, 0, 0, 0);
+      g.rbox(0.36, 0.34, 0.06, 0.05, 3, { m: Tmul(M, T(0, 0, 0)), c: hex(15316330), mat: MAT.PAINT });
+      g.rbox(0.31, 0.29, 0.065, 0.035, 3, { m: Tmul(M, T(0, -5e-3, 0)), c: hex(16180152), mat: MAT.PAINT });
+      for (const sx of [1, -1]) g.sphere(0.105, 12, 8, { m: Tmul(M, T(sx * 0.1, 0.15, 0, 0, 0, 0, 1, 0.8, 0.32)), c: hex(15316330), mat: MAT.PAINT });
+      g.rbox(0.1, 0.08, 0.04, 0.015, 2, { m: Tmul(M, T(0.04, 0.02, 0.045, 0, 0, 14)), c: hex(16769658), mat: MAT.PAINT });
+      return { tilt: [0, 20, -14] };
+    },
+    // 고무 오리: 노란 오리가 머리 위에 앉아 있음
+    duck(g) {
+      const y = hex(16765503);
+      g.sphere(0.16, 16, 12, { m: T(0, 0.12, -0.02, 0, 0, 0, 1, 0.8, 1.2), c: y, mat: MAT.RUBBER });
+      g.sphere(0.1, 14, 10, { m: T(0, 0.27, 0.12), c: y, mat: MAT.RUBBER });
+      g.sphere(0.06, 10, 8, { m: T(0, 0.255, 0.215, 0, 0, 0, 1, 0.45, 1.2), c: hex(16747050), mat: MAT.RUBBER });
+      for (const sx of [1, -1]) g.sphere(0.018, 8, 6, { m: T(sx * 0.055, 0.3, 0.2), c: hex(1710626), mat: MAT.PAINT });
+      g.sphere(0.07, 10, 8, { m: T(0, 0.15, -0.21, 0, 0, 0, 1, 1.2, 0.5), c: shade3(y, 0.92), mat: MAT.RUBBER });
+      return { tilt: [0, 0, 0] };
+    },
+    // 왕관: 금빛 띠 + 뾰족 다섯 개 + 보석
+    crown(g) {
+      const gold = hex(16762930);
+      g.cyl(0.21, 0.21, 0.08, 24, { m: T(0, 0.04, 0), c: gold, mat: MAT.METAL });
+      for (let k2 = 0; k2 < 5; k2++) {
+        const a = k2 / 5 * Math.PI * 2;
+        g.cyl(0, 0.055, 0.13, 6, { m: T(Math.sin(a) * 0.19, 0.14, Math.cos(a) * 0.19), c: gold, mat: MAT.METAL });
+        g.sphere(0.025, 8, 6, { m: T(Math.sin(a) * 0.19, 0.21, Math.cos(a) * 0.19), c: gold, mat: MAT.METAL });
+        g.sphere(0.03, 8, 6, { m: T(Math.sin(a + 0.63) * 0.215, 0.045, Math.cos(a + 0.63) * 0.215), c: hex([15221562, 4094934, 6279530, 11562224, 16747069][k2]), mat: MAT.PAINT });
+      }
+      return { tilt: [0, 0, 10] };
+    },
+    // 전구: 꼭지 + 반짝 빛나는 전구 (생각났다!)
+    bulb(g) {
+      g.cyl(0.06, 0.07, 0.1, 12, { m: T(0, 0.05, 0), c: hex(10134445), mat: MAT.METAL });
+      for (let k2 = 0; k2 < 3; k2++) g.torus(0.068, 8e-3, 14, 4, { m: T(0, 0.025 + k2 * 0.03, 0), c: hex(8225932), mat: MAT.METAL });
+      g.lathe([[0.06, 0], [0.11, 0.06], [0.15, 0.15], [0.14, 0.24], [0.09, 0.3], [0, 0.32]], 16, { m: T(0, 0.1, 0), c: hex(16773800), mat: MAT.LIGHT });
+      return { tilt: [0, 0, -6], glow: true };
+    },
+    // 해바라기: 머리 위에 꽂힌 꽃 한 송이
+    flower(g) {
+      g.cyl(0.018, 0.02, 0.32, 8, { m: T(0, 0.16, 0), c: hex(5219130), mat: MAT.PAINT });
+      g.sphere(0.07, 10, 8, { m: T(0.06, 0.16, 0, 0, 0, -40, 1, 0.3, 0.6), c: hex(6274884), mat: MAT.PAINT });
+      const head = T(0, 0.36, 0.02, 70, 0, 0);
+      g.cyl(0.075, 0.075, 0.03, 18, { m: head, c: hex(5913116), mat: MAT.PAINT });
+      for (let k2 = 0; k2 < 12; k2++) {
+        const a = k2 / 12 * Math.PI * 2;
+        g.sphere(0.05, 8, 6, { m: Tmul(head, T(Math.cos(a) * 0.115, 0, Math.sin(a) * 0.115, 0, -a * 57.3, 0, 1.4, 0.25, 0.7)), c: hex(16762930), mat: MAT.PAINT });
+      }
+      return { tilt: [0, 0, 12] };
+    },
+    // 바이킹 투구: 은빛 반구 + 양쪽 뿔
+    viking(g) {
+      const m = hex(12107978);
+      g.sphere(0.28, 20, 12, { m: T(0, -0.04, 0, 0, 0, 0, 1, 0.85, 1), c: m, mat: MAT.METAL, t0: 0, t1: Math.PI / 2 });
+      g.torus(0.275, 0.025, 24, 6, { m: T(0, -0.03, 0), c: shade3(m, 0.8), mat: MAT.METAL });
+      g.rbox(0.04, 0.24, 0.02, 0.01, 1, { m: T(0, 0.08, 0.255, -12, 0, 0), c: shade3(m, 0.85), mat: MAT.METAL });
+      for (const sx of [1, -1]) {
+        const pts = [];
+        for (let k2 = 0; k2 <= 10; k2++) {
+          const t = k2 / 10;
+          pts.push(new V3(sx * (0.24 + t * 0.16), 0.08 + t * t * 0.28, 0));
+        }
+        for (let k2 = 0; k2 < pts.length - 1; k2++) g.cyl(0.05 * (1 - (k2 + 1) / 11) + 6e-3, 0.05 * (1 - k2 / 11) + 6e-3, pts[k2].dist(pts[k2 + 1]) + 0.01, 10, { m: segM(pts[k2], pts[k2 + 1]), c: hex(15985362), mat: MAT.PAINT });
+      }
+      return { tilt: [0, 0, 0] };
+    }
+  };
+  function segM(p, q) {
+    const dx = q.x - p.x, dy = q.y - p.y, dz = q.z - p.z, l = Math.hypot(dx, dy, dz) || 1;
+    const rz = -Math.atan2(dx, dy) * 57.2958, rx = Math.atan2(dz, Math.hypot(dx, dy)) * 57.2958;
+    return T((p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2, rx, 0, rz);
+  }
+  var HAT_IDS = Object.keys(BUILD2);
+  function buildHat(R3, id) {
+    const fn = BUILD2[id];
+    if (!fn) return null;
+    const g = new Geo();
+    const info = fn(g) || {};
+    const node = meshNode(R3, g, "hat_" + id);
+    const holder = new Node("hat");
+    holder.add(node);
+    const [rx, ry, rz] = info.tilt || [0, 0, 0];
+    holder.rot.setEuler(rx * Math.PI / 180, ry * Math.PI / 180, rz * Math.PI / 180);
+    return holder;
+  }
+
   // ../scrap-duel/js/view/characters.js
   var SK = {
     hipY: 0.3,
@@ -5408,7 +5657,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       variants: [
         { name: Tx("청록 작업복"), suit: 3123645, suit2: 2060160, hat: 16762938, glove: 16747069, skin: 15975325, hair: 12080683, boot: 5913126 },
         { name: Tx("토마토 작업복"), suit: 14700607, suit2: 10366757, hat: 10212942, glove: 4094934, skin: 14853500, hair: 2891286, boot: 3090995 },
-        { name: Tx("보라 작업복"), suit: 9134809, suit2: 5979292, hat: 16744118, glove: 16765503, skin: 16175796, hair: 15262422, boot: 3877408 }
+        { name: Tx("보라 작업복"), suit: 9134809, suit2: 5979292, hat: 16744118, glove: 16765503, skin: 16175796, hair: 15262422, boot: 3877408 },
+        // 레벨을 올려서 여는 색 (6 · 12 · 20레벨)
+        { name: Tx("형광 작업복"), suit: 12117546, suit2: 8232216, hat: 16736162, glove: 4114400, skin: 15975325, hair: 7027230, boot: 2829107 },
+        { name: Tx("밤하늘 작업복"), suit: 2764104, suit2: 1579566, hat: 16765503, glove: 16734810, skin: 15316110, hair: 1381658, boot: 1052694 },
+        { name: Tx("황금 작업복"), suit: 15117874, suit2: 11040796, hat: 16773808, glove: 9134809, skin: 16175796, hair: 3877408, boot: 5913126 }
       ]
     },
     zero: {
@@ -5419,11 +5672,20 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       variants: [
         { name: Tx("크림 깡통"), body: 15459277, body2: 13221797, accent: 14174266, screen: 1319725, eye: 8386303, joint: 3025715 },
         { name: Tx("녹슨 초록"), body: 9613420, body2: 7177808, accent: 15901498, screen: 2300462, eye: 16743126, joint: 3813160 },
-        { name: Tx("경찰 깡통"), body: 3956664, body2: 2770047, accent: 16052712, screen: 1055266, eye: 16770140, joint: 2302763 }
+        { name: Tx("경찰 깡통"), body: 3956664, body2: 2770047, accent: 16052712, screen: 1055266, eye: 16770140, joint: 2302763 },
+        // 레벨을 올려서 여는 색 (6 · 12 · 20레벨)
+        { name: Tx("딸기우유 깡통"), body: 16751816, body2: 14249887, accent: 6283519, screen: 1708068, eye: 16773754, joint: 3811898 },
+        { name: Tx("무광 검정 깡통"), body: 3421246, body2: 2236970, accent: 16734781, screen: 789520, eye: 16730698, joint: 1381658 },
+        { name: Tx("황금 깡통"), body: 15117874, body2: 12027170, accent: 16773808, screen: 2300432, eye: 8386303, joint: 5914656 }
       ]
     }
   };
   var CHAR_IDS = Object.keys(CHARACTERS);
+  function okVariant(ch, v) {
+    const n = (CHARACTERS[ch] || CHARACTERS.bolt).variants.length;
+    v = v | 0;
+    return (v % n + n) % n;
+  }
   var DOWN = new V3(0, -1, 0);
   var _q1 = new Quat();
   var _q22 = new Quat();
@@ -5449,7 +5711,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
     return out.normalize();
   }
-  function meshNode(R3, g, name) {
+  function meshNode2(R3, g, name) {
     const n = new Node(name);
     n.mesh = R3.createMesh(g.build());
     return n;
@@ -5477,7 +5739,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     const nose = mix3(C.skin, hex(14706522), 0.6), blush = mix3(C.skin, hex(16740230), 0.6);
     let g = new Geo();
     g.sphere(0.16, 20, 12, { m: T(0, 0.02, 0, 0, 0, 0, 1, 0.6, 0.85), c: C.suit, mat: MAT.CLOTH });
-    rig.pelvis.add(meshNode(R3, g, "pelvisMesh"));
+    rig.pelvis.add(meshNode2(R3, g, "pelvisMesh"));
     g = new Geo();
     g.lathe([[0, -0.08], [0.14, -0.075], [0.19, -0.03], [0.205, 0.05], [0.19, 0.15], [0.16, 0.24], [0.12, 0.3], [0.07, 0.345], [0, 0.355]], 24, { c: C.suit, mat: MAT.CLOTH });
     g.sphere(0.165, 22, 16, { m: T(0, 0.07, 0.085, 0, 0, 0, 1, 0.95, 0.9), c: C.suit, mat: MAT.CLOTH });
@@ -5497,17 +5759,17 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     g.rbox(0.065, 0.08, 0.055, 0.015, 2, { m: T(0.18, -0.04, 0.07, 0, 70, 0), c: shade3(C.leather, 0.85), mat: MAT.PAINT });
     g.rbox(0.03, 0.16, 0.014, 6e-3, 2, { m: T(-0.2, -0.1, -0, 0, 0, -10), c: C.metal, mat: MAT.METAL });
     g.torus(0.03, 0.012, 10, 6, { m: T(-0.213, -0.185, -0, 90, 0, -10), c: C.metal, mat: MAT.METAL });
-    const torsoMesh = meshNode(R3, g, "torsoMesh");
+    const torsoMesh = meshNode2(R3, g, "torsoMesh");
     rig.torsoMesh = torsoMesh;
     rig.torso.add(torsoMesh);
     for (const s of ["L", "R"]) {
       g = new Geo();
       g.capsule(0.062, 0.16, 14, { m: T(0, -0.055, 0), c: C.suit, mat: MAT.CLOTH });
-      rig["hip" + s].add(meshNode(R3, g, "thigh"));
+      rig["hip" + s].add(meshNode2(R3, g, "thigh"));
       g = new Geo();
       g.capsule(0.048, 0.14, 12, { m: T(0, -0.06, 0), c: C.white, mat: MAT.CLOTH });
       for (let k2 = 0; k2 < 3; k2++) g.torus(0.048, 0.012, 14, 6, { m: T(0, -0.025 - k2 * 0.032, 0), c: C.sockR, mat: MAT.CLOTH });
-      rig["knee" + s].add(meshNode(R3, g, "shin"));
+      rig["knee" + s].add(meshNode2(R3, g, "shin"));
       g = new Geo();
       g.rbox(0.2, 0.13, 0.36, 0.06, 3, { m: T(0, -0, 0.08), c: C.boot, mat: MAT.PAINT, ao: [0.7, -0.065, 0.065] });
       g.rbox(0.21, 0.035, 0.37, 0.015, 2, { m: T(0, -0.058, 0.082), c: hex(2761246), mat: MAT.RUBBER });
@@ -5515,22 +5777,22 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       g.cyl(0.065, 0.07, 0.07, 14, { m: T(0, 0.075, 0), c: shade3(C.boot, 0.9), mat: MAT.PAINT });
       for (let k2 = 0; k2 < 3; k2++) g.rbox(0.08, 0.013, 0.013, 4e-3, 1, { m: T(0, 0.04 - k2 * 0.025, 0.125 + k2 * 0.014, 18, 0, 0), c: C.white, mat: MAT.CLOTH });
       g.tube([new V3(0.03, 0.05, 0.12), new V3(0.08, 0.06, 0.15), new V3(0.11, 0.02, 0.17)], 8e-3, 4, { c: C.white, mat: MAT.CLOTH });
-      rig["ankle" + s].add(meshNode(R3, g, "boot"));
+      rig["ankle" + s].add(meshNode2(R3, g, "boot"));
     }
     for (const s of ["L", "R"]) {
       g = new Geo();
       g.capsule(0.032, 0.19, 10, { m: T(0, -0.085, 0), c: C.suit, mat: MAT.CLOTH });
       g.sphere(0.052, 12, 8, { c: C.suit, mat: MAT.CLOTH });
-      rig["upper" + s].add(meshNode(R3, g, "upperArm"));
+      rig["upper" + s].add(meshNode2(R3, g, "upperArm"));
       g = new Geo();
       g.capsule(0.026, 0.18, 10, { m: T(0, -0.085, 0), c: C.skin, mat: MAT.SKIN });
       g.torus(0.032, 0.013, 12, 6, { m: T(0, -5e-3, 0), c: C.suit2, mat: MAT.CLOTH });
-      rig["lower" + s].add(meshNode(R3, g, "lowerArm"));
+      rig["lower" + s].add(meshNode2(R3, g, "lowerArm"));
       g = new Geo();
       g.sphere(0.088, 14, 10, { m: T(0, -0.06, 0, 0, 0, 0, 1, 1.1, 0.8), c: C.glove, mat: MAT.RUBBER });
       g.sphere(0.038, 10, 8, { m: T(s === "L" ? -0.07 : 0.07, -0.03, 0.03, 0, 0, s === "L" ? 32 : -32, 1, 1.45, 1), c: C.glove, mat: MAT.RUBBER });
       g.cyl(0.05, 0.058, 0.045, 14, { m: T(0, 0, 0), c: shade3(C.glove, 0.78), mat: MAT.RUBBER });
-      rig["wrist" + s].add(meshNode(R3, g, "hand"));
+      rig["wrist" + s].add(meshNode2(R3, g, "hand"));
     }
     const hc = SK.headC;
     g = new Geo();
@@ -5552,7 +5814,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     g.cyl(0, 0.012, 0.03, 6, { m: T(0.3, hc + 0.105, 0.12, 70, 10, 15), c: hex(3812650), mat: MAT.PAINT });
     rig.headMesh = new Node("headMeshHolder");
     rig.head.add(rig.headMesh);
-    rig.headMesh.add(meshNode(R3, g, "headMesh"));
+    rig.headMesh.add(meshNode2(R3, g, "headMesh"));
     const mouths = {};
     const drool = (gg) => gg.sphere(0.017, 8, 6, { m: T(-0.085, hc - 0.245, 0.262, 0, 0, 0, 1, 1.7, 1), c: C.drool, mat: MAT.GLASS });
     g = new Geo();
@@ -5561,18 +5823,18 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     g.rbox(0.048, 0.062, 0.026, 0.01, 2, { m: T(0.045, hc - 0.14, 0.29, -16, 0, -11), c: C.white, mat: MAT.PAINT });
     g.sphere(0.052, 14, 10, { m: T(0.075, hc - 0.24, 0.282, 28, 0, -28, 0.9, 1.7, 0.5), c: C.pink, mat: MAT.SKIN });
     drool(g);
-    mouths.grin = meshNode(R3, g, "mouthGrin");
+    mouths.grin = meshNode2(R3, g, "mouthGrin");
     g = new Geo();
     g.sphere(0.085, 16, 12, { m: T(0, hc - 0.19, 0.258, -8, 0, 0, 0.85, 1.25, 0.4), c: C.mouth, mat: MAT.RUBBER });
     g.rbox(0.045, 0.05, 0.024, 0.01, 2, { m: T(0, hc - 0.125, 0.292, -16, 0, 0), c: C.white, mat: MAT.PAINT });
     g.sphere(0.045, 12, 8, { m: T(0.03, hc - 0.255, 0.29, 30, 0, -15, 0.9, 1.4, 0.5), c: C.pink, mat: MAT.SKIN });
-    mouths.ooh = meshNode(R3, g, "mouthO");
+    mouths.ooh = meshNode2(R3, g, "mouthO");
     g = new Geo();
     g.sphere(0.15, 20, 12, { m: T(0, hc - 0.165, 0.243, -14, 0, 0, 1.25, 0.62, 0.32), c: C.mouth, mat: MAT.RUBBER });
     g.rbox(0.1, 0.04, 0.024, 0.012, 2, { m: T(0, hc - 0.122, 0.29, -16, 0, 0), c: C.white, mat: MAT.PAINT });
     g.sphere(0.055, 12, 8, { m: T(0, hc - 0.215, 0.282, 22, 0, 0, 1.2, 0.9, 0.55), c: C.pink, mat: MAT.SKIN });
     drool(g);
-    mouths.happy = meshNode(R3, g, "mouthHappy");
+    mouths.happy = meshNode2(R3, g, "mouthHappy");
     for (const k2 in mouths) rig.headMesh.add(mouths[k2]);
     rig.mouths = mouths;
     const eyeDefs = [
@@ -5587,11 +5849,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       g = new Geo();
       g.sphere(e.r, 18, 12, { c: C.white, mat: MAT.GLASS });
       if (e.lid) g.sphere(e.r * 1.07, 20, 10, { m: T(0, 0, 0, 0, 0, e.tilt), c: C.skin, mat: MAT.SKIN, t0: 0, t1: e.lid });
-      holder.add(meshNode(R3, g, "eyeball"));
+      holder.add(meshNode2(R3, g, "eyeball"));
       g = new Geo();
       g.sphere(e.r * 0.34, 14, 10, { m: T(0, 0, 0, 0, 0, 0, 1, 1, 0.45), c: C.black, mat: MAT.FACE });
       g.sphere(e.r * 0.09, 6, 5, { m: T(e.r * 0.1, e.r * 0.1, e.r * 0.14), c: C.white, mat: MAT.LIGHT });
-      const pupil = meshNode(R3, g, "pupil");
+      const pupil = meshNode2(R3, g, "pupil");
       holder.add(pupil);
       rig.headMesh.add(holder);
       rig.eyes.push({ holder, pupil, r: e.r, px: 0, py: -0.5, vx: 0, vy: 0 });
@@ -5599,6 +5861,9 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     g = new Geo();
     g.rbox(0.15, 0.04, 0.05, 0.016, 2, { m: T(0.08, hc + 0.235, 0.245, -25, 12, -8), c: shade3(C.hair, 0.75), mat: MAT.PAINT });
     g.rbox(0.13, 0.04, 0.05, 0.016, 2, { m: T(-0.08, hc + 0.255, 0.238, -25, -12, 14), c: shade3(C.hair, 0.75), mat: MAT.PAINT });
+    for (const [x, y, z, rx, rz] of [[0.22, 0.17, -0.12, 0, -75], [-0.24, 0.13, -0.1, 0, 80], [0.1, 0.18, -0.24, -70, -10], [-0.12, 0.15, -0.25, -75, 15]]) g.cyl(0, 0.04, 0.13, 7, { m: T(x, hc + y, z, rx, 0, rz), c: C.hair, mat: MAT.PAINT });
+    rig.headMesh.add(meshNode2(R3, g, "headDetails"));
+    g = new Geo();
     const curl = [];
     for (let k2 = 0; k2 <= 30; k2++) {
       const t = k2 / 30;
@@ -5606,23 +5871,26 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
     g.tube(curl, 0.012, 6, { c: C.hair, mat: MAT.PAINT });
     g.sphere(0.022, 8, 6, { m: T(0, hc + 0.505, -5e-3), c: C.hair, mat: MAT.PAINT });
-    for (const [x, y, z, rx, rz] of [[0.22, 0.17, -0.12, 0, -75], [-0.24, 0.13, -0.1, 0, 80], [0.1, 0.18, -0.24, -70, -10], [-0.12, 0.15, -0.25, -75, 15]]) g.cyl(0, 0.04, 0.13, 7, { m: T(x, hc + y, z, rx, 0, rz), c: C.hair, mat: MAT.PAINT });
     const hatM = T(0.06, hc + 0.3, -0.03, -8, 12, 16);
     g.sphere(0.115, 20, 10, { m: Tmul(hatM, T(0, 0, 0, 0, 0, 0, 1, 0.85, 1.08)), c: C.hat, mat: MAT.PAINT, t0: 0, t1: Math.PI / 2 });
     g.cyl(0.12, 0.125, 0.016, 20, { m: Tmul(hatM, T(0, 3e-3, 0.016, 0, 0, 0, 1, 1, 1.22)), c: shade3(C.hat, 0.92), mat: MAT.PAINT });
     g.cyl(0.012, 0.012, 0.06, 8, { m: Tmul(hatM, T(0, 0.12, 0)), c: C.metal, mat: MAT.METAL });
     g.cyl(0.02, 0.02, 0.025, 10, { m: Tmul(hatM, T(0, 0.06, 0.12, 90, 0, 0)), c: C.metal, mat: MAT.METAL });
     g.cyl(0.014, 0.014, 8e-3, 10, { m: Tmul(hatM, T(0, 0.06, 0.134, 90, 0, 0)), c: hex(16773808), mat: MAT.LIGHT });
-    rig.headMesh.add(meshNode(R3, g, "headDetails"));
+    rig.topDeco = meshNode2(R3, g, "topDeco");
+    rig.headMesh.add(rig.topDeco);
+    rig.hatAnchor = new Node("hatAnchor");
+    rig.hatAnchor.pos.set(0, hc + 0.28, -0.02);
+    rig.headMesh.add(rig.hatAnchor);
     g = new Geo();
     g.sphere(0.022, 8, 6, { c: hex(16765503), mat: MAT.PAINT });
     g.rbox(0.19, 0.01, 0.045, 0.01, 2, { m: T(0.1, 0, 0, 0, 0, 8), c: hex(15221562), mat: MAT.PAINT });
     g.rbox(0.19, 0.01, 0.045, 0.01, 2, { m: T(-0.1, 0, 0, 0, 0, -8), c: hex(4094934), mat: MAT.PAINT });
-    rig.propeller = meshNode(R3, g, "propeller");
+    rig.propeller = meshNode2(R3, g, "propeller");
     const hp = new V3(0, 0.155, 0).applyMat4(hatM);
     rig.propeller.pos.set(hp.x, hp.y, hp.z);
     rig.propeller.rot.setEuler(-8 * DEG, 0, 16 * DEG);
-    rig.headMesh.add(rig.propeller);
+    rig.topDeco.add(rig.propeller);
     rig.setMouth = (k2) => {
       for (const m in mouths) mouths[m].visible = m === (k2 === "ko" ? "ooh" : k2);
     };
@@ -5650,7 +5918,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     };
     let g = new Geo();
     g.rbox(0.22, 0.11, 0.16, 0.045, 3, { m: T(0, 0.02, 0), c: C.joint, mat: MAT.RUBBER });
-    rig.pelvis.add(meshNode(R3, g, "pelvisMesh"));
+    rig.pelvis.add(meshNode2(R3, g, "pelvisMesh"));
     g = new Geo();
     g.lathe([[0, -0.06], [0.155, -0.06], [0.165, -0.04], [0.17, 0.1], [0.178, 0.26], [0.182, 0.31], [0.182, 0.32], [0.12, 0.335], [0, 0.335]], 24, { c: C.body, mat: MAT.PAINT, ao: [0.8, -0.06, 0.18] });
     g.torus(0.184, 0.014, 26, 6, { m: T(0, 0.315, 0), c: C.body2, mat: MAT.METAL });
@@ -5662,7 +5930,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     g.rbox(0.11, 0.026, 0.01, 4e-3, 1, { m: T(0.11, 0.17, 0.131, 0, 42, -35), c: C.tape, mat: MAT.CLOTH });
     for (const [x, y, z, s] of [[-0.12, 0.25, 0.115, 0.045], [-0.15, 0.1, 0.08, 0.03], [0.04, -0.01, 0.168, 0.035]]) g.sphere(s, 10, 6, { m: T(x, y, z, 0, Math.atan2(x, z) / DEG, 0, 1, 0.8, 0.25), c: C.rust, mat: MAT.PAINT });
     for (const sx of [1, -1]) g.sphere(0.05, 12, 8, { m: T(sx * 0.18, 0.31, 0), c: C.joint, mat: MAT.RUBBER });
-    const torsoMesh = meshNode(R3, g, "torsoMesh");
+    const torsoMesh = meshNode2(R3, g, "torsoMesh");
     rig.torsoMesh = torsoMesh;
     rig.torso.add(torsoMesh);
     for (const s of ["L", "R"]) {
@@ -5675,32 +5943,32 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       }
       g.tube(coil, 0.01, 5, { c: C.accent, mat: MAT.METAL });
       g.sphere(0.042, 10, 8, { c: C.joint, mat: MAT.RUBBER });
-      rig["hip" + s].add(meshNode(R3, g, "thigh"));
+      rig["hip" + s].add(meshNode2(R3, g, "thigh"));
       g = new Geo();
       g.cyl(0.028, 0.036, 0.12, 12, { m: T(0, -0.06, 0), c: C.body, mat: MAT.PAINT });
       g.sphere(0.036, 10, 8, { c: C.joint, mat: MAT.RUBBER });
-      rig["knee" + s].add(meshNode(R3, g, "shin"));
+      rig["knee" + s].add(meshNode2(R3, g, "shin"));
       g = new Geo();
       g.rbox(0.19, 0.065, 0.4, 0.032, 3, { m: T(0, -0.025, 0.11), c: C.accent, mat: MAT.PAINT, ao: [0.75, -0.06, 0.01] });
       for (let k2 = -1; k2 <= 1; k2++) g.sphere(0.04, 10, 6, { m: T(k2 * 0.06, -0.03, 0.3, 0, 0, 0, 1, 0.55, 1.2), c: C.accent, mat: MAT.PAINT });
       g.rbox(0.2, 0.02, 0.4, 8e-3, 1, { m: T(0, -0.058, 0.11), c: C.black, mat: MAT.RUBBER });
-      rig["ankle" + s].add(meshNode(R3, g, "foot"));
+      rig["ankle" + s].add(meshNode2(R3, g, "foot"));
     }
     for (const s of ["L", "R"]) {
       g = new Geo();
       for (let k2 = 0; k2 < 6; k2++) g.torus(0.03, 0.013, 12, 6, { m: T(0, -0.015 - k2 * 0.028, 0), c: C.joint, mat: MAT.RUBBER });
       g.cyl(0.02, 0.02, 0.17, 8, { m: T(0, -0.085, 0), c: C.dark, mat: MAT.RUBBER });
-      rig["upper" + s].add(meshNode(R3, g, "upperArm"));
+      rig["upper" + s].add(meshNode2(R3, g, "upperArm"));
       g = new Geo();
       g.cyl(0.034, 0.03, 0.15, 12, { m: T(0, -0.08, 0), c: C.body, mat: MAT.PAINT });
       g.torus(0.035, 9e-3, 12, 6, { m: T(0, -0.05, 0), c: C.accent, mat: MAT.PAINT });
       g.sphere(0.034, 10, 8, { c: C.joint, mat: MAT.RUBBER });
-      rig["lower" + s].add(meshNode(R3, g, "lowerArm"));
+      rig["lower" + s].add(meshNode2(R3, g, "lowerArm"));
       g = new Geo();
       g.sphere(0.075, 12, 10, { m: T(0, -0.045, 0, 0, 0, 0, 1, 0.9, 0.9), c: C.metal, mat: MAT.METAL });
       for (const f of [-1, 1]) g.capsule(0.027, 0.13, 8, { m: T(f * 0.04, -0.1, 0.025, 22, 0, f * 14), c: C.dark, mat: MAT.METAL });
       g.capsule(0.026, 0.095, 8, { m: T(s === "L" ? -0.06 : 0.06, -0.065, 0.05, 30, 0, s === "L" ? 42 : -42), c: C.dark, mat: MAT.METAL });
-      rig["wrist" + s].add(meshNode(R3, g, "hand"));
+      rig["wrist" + s].add(meshNode2(R3, g, "hand"));
     }
     const hc = SK.headC;
     g = new Geo();
@@ -5712,20 +5980,27 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     for (const [x, c] of [[-0.12, hex(7070586)], [-0.05, hex(16765503)], [0.02, hex(16734810)]]) g.cyl(0.018, 0.018, 0.02, 10, { m: T(x, hc - 0.2, 0.18, 90, 0, 0), c, mat: MAT.PAINT });
     for (const [y, z] of [[0.09, 0.06], [-0.04, 0.06]]) g.cyl(0.038, 0.038, 0.03, 12, { m: T(0.315, hc + y, z, 0, 0, 90), c: C.metal, mat: MAT.METAL });
     for (let k2 = 0; k2 < 5; k2++) g.rbox(0.012, 0.012, 0.2, 4e-3, 1, { m: T(-0.312, hc - 0.08 + k2 * 0.035, -0.04), c: C.dark, mat: MAT.RUBBER });
+    rig.headMesh = new Node("headMeshHolder");
+    rig.head.add(rig.headMesh);
+    rig.headMesh.add(meshNode2(R3, g, "tvHead"));
+    g = new Geo();
     g.cyl(8e-3, 0.01, 0.34, 6, { m: T(0.1, hc + 0.38, -0.08, 0, 0, -28), c: C.metal, mat: MAT.METAL });
     const droop = [new V3(-0.1, hc + 0.25, -0.08), new V3(-0.17, hc + 0.37, -0.08), new V3(-0.25, hc + 0.4, -0.07), new V3(-0.31, hc + 0.36, -0.06), new V3(-0.34, hc + 0.28, -0.05)];
     g.tube(droop, 8e-3, 6, { c: C.metal, mat: MAT.METAL });
     g.sphere(0.026, 10, 8, { m: T(-0.34, hc + 0.27, -0.05), c: C.yellow, mat: MAT.PAINT });
     g.lathe([[0, 0], [0.1, 0], [0.098, 0.03], [0.07, 0.07], [0.03, 0.095], [0, 0.1]], 18, { m: T(0.12, hc + 0.245, 0.05, 14, 0, -16), c: C.plunger, mat: MAT.RUBBER });
     g.cyl(0.017, 0.017, 0.42, 8, { m: Tmul(T(0.12, hc + 0.245, 0.05, 14, 0, -16), T(0, 0.3, 0)), c: C.wood, mat: MAT.PAINT });
-    rig.headMesh = new Node("headMeshHolder");
-    rig.head.add(rig.headMesh);
-    rig.headMesh.add(meshNode(R3, g, "tvHead"));
+    rig.topDeco = meshNode2(R3, g, "topDeco");
+    rig.headMesh.add(rig.topDeco);
+    rig.hatAnchor = new Node("hatAnchor");
+    rig.hatAnchor.pos.set(0, hc + 0.25, -0.03);
+    rig.hatAnchor.scl.set(1.08, 1.08, 1.08);
+    rig.headMesh.add(rig.hatAnchor);
     g = new Geo();
     g.sphere(0.03, 12, 8, { c: C.accent, mat: MAT.LIGHT });
-    rig.antennaBall = meshNode(R3, g, "antennaBall");
+    rig.antennaBall = meshNode2(R3, g, "antennaBall");
     rig.antennaBall.pos.set(0.18, hc + 0.53, -0.08);
-    rig.headMesh.add(rig.antennaBall);
+    rig.topDeco.add(rig.antennaBall);
     rig.antBase = [0.18, hc + 0.53, -0.08];
     const fz = 0.21, faces = {};
     const disc = (g2, x, y, r, c = C.eye) => g2.cyl(r, r, 6e-3, 22, { m: T(x, hc + y, fz, 90, 0, 0), c, mat: MAT.LIGHT });
@@ -5744,21 +6019,21 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     disc(g, -0.135, 0.01, 0.042);
     openMouth(g, 0.085, 0.06, -0.06, true);
     g.rbox(0.03, 0.035, 6e-3, 8e-3, 2, { m: T(-0.025, hc - 0.078, fz + 4e-3), c: C.tooth, mat: MAT.LIGHT });
-    faces.normal = meshNode(R3, g, "faceNormal");
+    faces.normal = meshNode2(R3, g, "faceNormal");
     g = new Geo();
     for (const [x, d] of [[0.1, 1], [-0.11, -1]]) for (const sgn of [1, -1]) g.rbox(0.085, 0.018, 6e-3, 7e-3, 1, { m: T(x + d * 0.014, hc + 0.06 + sgn * 0.022, fz, 0, 0, sgn * d * 32), c: C.eye, mat: MAT.LIGHT });
     const zig = [];
     for (let k2 = 0; k2 <= 10; k2++) zig.push(new V3(-0.1 + k2 * 0.02, hc - 0.07 + (k2 % 2 ? 0.02 : -0.014), fz + 2e-3));
     g.tube(zig, 0.011, 4, { c: C.eye, mat: MAT.LIGHT });
-    faces.hit = meshNode(R3, g, "faceHit");
+    faces.hit = meshNode2(R3, g, "faceHit");
     g = new Geo();
     for (const x of [0.1, -0.11]) for (const sgn of [1, -1]) g.rbox(0.1, 0.019, 6e-3, 7e-3, 1, { m: T(x, hc + 0.055, fz, 0, 0, sgn * 45), c: C.eye, mat: MAT.LIGHT });
     openMouth(g, 0.06, 0.03, -0.07, true);
-    faces.ko = meshNode(R3, g, "faceKO");
+    faces.ko = meshNode2(R3, g, "faceKO");
     g = new Geo();
     for (const x of [0.1, -0.11]) for (const sgn of [1, -1]) g.rbox(0.06, 0.019, 6e-3, 7e-3, 1, { m: T(x + sgn * 0.02, hc + 0.065, fz, 0, 0, -sgn * 40), c: C.eye, mat: MAT.LIGHT });
     openMouth(g, 0.12, 0.09, -0.03, true);
-    faces.happy = meshNode(R3, g, "faceHappy");
+    faces.happy = meshNode2(R3, g, "faceHappy");
     for (const k2 in faces) rig.headMesh.add(faces[k2]);
     rig.eyes = [];
     for (const [x, y, r] of [[0.105, 0.075, 0.1], [-0.135, 0.01, 0.042]]) {
@@ -5766,7 +6041,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       holder.pos.set(x, hc + y, fz + 4e-3);
       g = new Geo();
       g.cyl(r * 0.4, r * 0.4, 6e-3, 16, { m: T(0, 0, 0, 90, 0, 0), c: C.screen, mat: MAT.FACE });
-      const pupil = meshNode(R3, g, "pupil");
+      const pupil = meshNode2(R3, g, "pupil");
       pupil.outline = false;
       holder.add(pupil);
       rig.headMesh.add(holder);
@@ -5782,7 +6057,8 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     rig.bobble = 2.1;
   }
   var Rig = class {
-    constructor(R3, charId = "bolt", variantIdx = 0) {
+    constructor(R3, charId = "bolt", variantIdx = 0, cos = null) {
+      this.R = R3;
       this.charId = CHARACTERS[charId] ? charId : "bolt";
       const def = CHARACTERS[this.charId];
       this.variant = def.variants[variantIdx % def.variants.length];
@@ -5820,6 +6096,19 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.spin = 0;
       this.wob = { x: 0, z: 0, vx: 0, vz: 0 };
       this.stumble = 0;
+      this.hatId = null;
+      this.hatNode = null;
+      if (cos && cos.hat) this.setHat(cos.hat);
+    }
+    // 꾸미기 모자 바꾸기 (null 이면 원래 머리 장식)
+    setHat(id) {
+      if (this.hatNode && this.hatAnchor) this.hatAnchor.remove(this.hatNode);
+      this.hatNode = null;
+      this.hatId = id && HAT_IDS.includes(id) ? id : null;
+      if (this.topDeco) this.topDeco.visible = !this.hatId;
+      if (!this.hatId || !this.hatAnchor) return;
+      this.hatNode = buildHat(this.R, this.hatId);
+      if (this.hatNode) this.hatAnchor.add(this.hatNode);
     }
     // 오뚝이 휘청임: 월드 방향 (dx,dz) 쪽으로 몸이 넘어갔다가 출렁이며 돌아옴
     push(dx, dz, power = 1) {
@@ -6064,7 +6353,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       g.v[o + 8] = c[2];
     }
   }
-  function meshNode2(R3, g, name, o = {}) {
+  function meshNode3(R3, g, name, o = {}) {
     const n = new Node(name);
     n.mesh = R3.createMesh(g.build());
     if (o.noShadow) n.castShadow = false;
@@ -6079,7 +6368,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       const t = Math.max(0, y / 140);
       return t < 0.12 ? mix3(hex(horizon), hex(mid), t / 0.12) : mix3(hex(mid), hex(top), Math.min(1, (t - 0.12) / 0.6));
     });
-    return meshNode2(R3, g, "sky", { noShadow: true, noOutline: true });
+    return meshNode3(R3, g, "sky", { noShadow: true, noOutline: true });
   }
   var CARCOL = [4094934, 14174266, 6271834, 15249978, 10185430, 3123128];
   function car(g, m, col, rng, lo) {
@@ -6121,10 +6410,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       g.rbox(0.7, 0.95, 0.02, 0.01, 1, { m: T(x, y, -3.82, 0, 0, (rng() - 0.5) * 8), c: hex(c), mat: MAT.PAINT });
       g.rbox(0.45, 0.45, 0.025, 0.01, 1, { m: T(x, y + 0.1, -3.81), c: hex(16052712), mat: MAT.PAINT });
     }
-    root.add(meshNode2(R3, g, "room", { noShadow: true }));
+    root.add(meshNode3(R3, g, "room", { noShadow: true }));
     const items = [];
     const add = (name, label, menu, g2, pos, radius, labelY) => {
-      const n = meshNode2(R3, g2, name);
+      const n = meshNode3(R3, g2, name);
       root.add(n);
       items.push({ name, label, menu, node: n, pos: new V3(...pos), r: radius, labelY });
       return n;
@@ -6161,7 +6450,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       g.rbox(0.03, 0.12, 0.04, 0.01, 1, { m: T(3.45, 1, -1.42 + k2 * 0.64), c: metal, mat: MAT.METAL });
     }
     g.cyl(0.12, 0.12, 0.01, 14, { m: T(3.455, 1.3, -1.6, 0, 0, 90), c: hex(16762930), mat: MAT.PAINT });
-    add("locker", Tx("캐릭터"), "locker", g, [3.6, 1, -1.3], 0.9, 2.15);
+    add("locker", Tx("꾸미기"), "locker", g, [3.6, 1, -1.3], 0.9, 2.15);
     g = new Geo();
     g.rbox(1.1, 0.06, 0.6, 0.02, 1, { m: T(-3.4, 0.78, -0.6), c: wood, mat: MAT.PAINT });
     for (const [x, z] of [[-3.9, -0.85], [-2.9, -0.85], [-3.9, -0.35], [-2.9, -0.35]]) g.rbox(0.06, 0.78, 0.06, 0.01, 1, { m: T(x, 0.39, z), c: wood2, mat: MAT.PAINT });
@@ -6177,14 +6466,14 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     g = new Geo();
     g.rbox(1.6, 1, 0.06, 0.02, 1, { m: T(-1.2, 2.25, -3.83), c: hex(5914672), mat: MAT.PAINT });
     for (const x of [-1.7, -0.7]) g.cyl(0.02, 0.02, 0.15, 6, { m: T(x, 2.2, -3.75, 90, 0, 0), c: metal, mat: MAT.METAL });
-    root.add(meshNode2(R3, g, "rack"));
+    root.add(meshNode3(R3, g, "rack"));
     g = new Geo();
     tires(g, T(3.2, 0, 1.5), 1);
     g.cyl(0.3, 0.32, 0.2, 12, { m: T(3.2, 0.25, 1.5), c: hex(5913126), mat: MAT.PAINT });
     for (let k2 = 0; k2 < 6; k2++) g.sphere(0.13, 8, 6, { m: T(3.2 + Math.cos(k2) * 0.12, 0.5 + k2 % 3 * 0.1, 1.5 + Math.sin(k2) * 0.12, 0, 0, 0, 0.7, 1.4, 0.7), c: hex(6271834), mat: MAT.PAINT });
     g.rbox(0.6, 0.5, 0.6, 0.03, 2, { m: T(-3.2, 0.25, -2.9, 0, 20, 0), c: hex(11897426), mat: MAT.PAINT });
     g.rbox(0.45, 0.4, 0.45, 0.03, 2, { m: T(-3.15, 0.7, -2.9, 0, 50, 0), c: hex(12884578), mat: MAT.PAINT });
-    root.add(meshNode2(R3, g, "props"));
+    root.add(meshNode3(R3, g, "props"));
     root.user = { items, rack: new V3(-1.2, 2.25, -3.75) };
     return root;
   }
@@ -6196,7 +6485,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     g.cyl(0.55, 0.6, 0.12, 32, { m: T(0, 0.06, 0), c: hex(4867664), mat: MAT.METAL });
     for (let k2 = 0; k2 < 24; k2++) g.cyl(0.5, 0.5, 0.125, 2, { m: T(0, 0.065, 0), a0: k2 / 24 * Math.PI * 2, arc: Math.PI / 12, caps: false, c: k2 % 2 ? hex(1907488) : hex(16762930), mat: MAT.PAINT });
     g.torus(0.4, 0.015, 32, 5, { m: T(0, 0.125, 0), c: hex(7336191), mat: MAT.LIGHT });
-    root.add(meshNode2(R3, g, "benchTable", { noOutline: false }));
+    root.add(meshNode3(R3, g, "benchTable", { noOutline: false }));
     root.add(buildBenchRoom(R3));
     return root;
   }
@@ -6245,7 +6534,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       g.cyl(0.42, 0.12, 0.3, 16, { m: T(x, H - 0.95, -1.5), c: hex(4094934), mat: MAT.PAINT });
       g.cyl(0.36, 0.36, 0.03, 16, { m: T(x, H - 1.11, -1.5), c: hex(16773832), mat: MAT.LIGHT });
     }
-    return meshNode2(R3, g, "benchRoom", { noShadow: true });
+    return meshNode3(R3, g, "benchRoom", { noShadow: true });
   }
 
   // ../scrap-duel/js/engine/particles.js
@@ -6391,9 +6680,9 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
 
   // ../scrap-duel/js/world/mapviews.js
   var SQ3 = Math.sqrt(3);
-  var solid = (R3, g, name) => meshNode2(R3, g, name);
-  var flat = (R3, g, name) => meshNode2(R3, g, name, { noShadow: true, noOutline: true });
-  var far = (R3, g, name) => meshNode2(R3, g, name, { noShadow: true, noOutline: true });
+  var solid = (R3, g, name) => meshNode3(R3, g, name);
+  var flat = (R3, g, name) => meshNode3(R3, g, name, { noShadow: true, noOutline: true });
+  var far = (R3, g, name) => meshNode3(R3, g, name, { noShadow: true, noOutline: true });
   var yawOf = (p) => -(p.rot || 0) / DEG;
   function slab(g, p, top, side, th, o = {}) {
     const y = p.y || 0;
@@ -6954,9 +7243,9 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
     return g;
   }
-  var solid2 = (R3, g, name, local) => meshNode2(R3, local ? g : drape(g), name);
-  var flat2 = (R3, g, name, local) => meshNode2(R3, local ? g : drape(g), name, { noShadow: true, noOutline: true });
-  var far2 = (R3, g, name, local) => meshNode2(R3, local ? g : drape(g), name, { noShadow: true, noOutline: true });
+  var solid2 = (R3, g, name, local) => meshNode3(R3, local ? g : drape(g), name);
+  var flat2 = (R3, g, name, local) => meshNode3(R3, local ? g : drape(g), name, { noShadow: true, noOutline: true });
+  var far2 = (R3, g, name, local) => meshNode3(R3, local ? g : drape(g), name, { noShadow: true, noOutline: true });
   function floor(g, w, d, nx, nz, fn, A) {
     const H = CUR_H, o = g._prep({ c: [1, 1, 1], mat: MAT.PAINT }), b = g.n;
     const axis = (half, lo, hi, coarse, fine) => {
@@ -7652,7 +7941,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
       const k2 = KEYMAP[e.code] || null;
       if (!k2) {
-        if (down && /^Digit[1-4]$/.test(e.code) && this.enabled) this.emote(+e.code.slice(5));
+        if (down && /^Digit[1-4]$/.test(e.code) && this.enabled) {
+          const n = +e.code.slice(5);
+          this.emote(this.emoteIds && this.emoteIds[n - 1] || n);
+        }
         return;
       }
       if (this.enabled) e.preventDefault();
@@ -7780,7 +8072,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     settings: { quality: null, fps: 60, bgm: 0.5, sfx: 0.85, vib: true, screen: "auto", replay: true },
     tutorial: true,
     lastWeapon: null,
-    social: { fc: null, friends: [], recent: [] }
+    social: { fc: null, friends: [], recent: [] },
+    // 레벨 경험치 · 꾸미기 (모자 · 칭호 · 이모트 4칸)
+    xp: 0,
+    cos: { hat: null, title: null, emotes: [1, 2, 3, 4] }
   });
   var store = {
     d: DEF(),
@@ -7792,6 +8087,8 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           const j = JSON.parse(s);
           this.d = Object.assign(DEF(), j);
           this.d.settings = Object.assign(DEF().settings, j.settings || {});
+          this.d.cos = Object.assign(DEF().cos, j.cos && typeof j.cos === "object" ? j.cos : {});
+          if (!Number.isFinite(this.d.xp)) this.d.xp = 0;
           this.d.totals = Object.assign(DEF().totals, j.totals || {});
         }
         this.ok = true;
@@ -7857,8 +8154,9 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       d.combos = obj(j.combos);
       d.ach = obj(j.ach);
       d.social = Object.assign(DEF().social, obj(j.social));
+      d.cos = Object.assign(DEF().cos, obj(j.cos));
       d.matches = (Array.isArray(j.matches) ? j.matches : []).filter((m) => m && typeof m === "object").slice(0, 30);
-      for (const k2 of ["rating", "best", "wins", "losses", "streak", "played", "variant"]) d[k2] = Math.max(0, Math.round(num(d[k2], DEF()[k2])));
+      for (const k2 of ["rating", "best", "wins", "losses", "streak", "played", "variant", "xp"]) d[k2] = Math.max(0, Math.round(num(d[k2], DEF()[k2])));
       if (typeof d.char !== "string") d.char = DEF().char;
       this.d = d;
       this.save();
@@ -9129,7 +9427,9 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   var PARRY_WIN = 0.18;
   var TAP_T = 0.2;
   var HOLD_T = 0.17;
-  var KB_MUL = 1.38;
+  var KB_MUL = 0.95;
+  var HP_MAX = 450;
+  var ROUND_T = 100;
   var ATK_RATE = 1.3;
   var GRAV = 18;
   function makeInput() {
@@ -9147,8 +9447,8 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.yaw = 0;
       this.spinOff = 0;
       this.lift = 0;
-      this.hp = 220;
-      this.hpMax = 220;
+      this.hp = HP_MAX;
+      this.hpMax = HP_MAX;
       this.energy = 100;
       this.heat = 0;
       this.overheat = 0;
@@ -9187,6 +9487,12 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.counter = 0;
       this.spCd = 0;
       this.magnetT = 0;
+      this.riposteT = 0;
+      this.chain = 0;
+      this.comboTaken = 0;
+      this.lastHitT = -9;
+      this.recoil = false;
+      this.lastAtkT = -9;
       this.grab = null;
       this.grabbedBy = -1;
       this.justT = 0;
@@ -9195,7 +9501,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.tauntCd = 0;
       this.tauntK = 0;
       this.dying = false;
-      this.hp0 = 220;
+      this.hp0 = HP_MAX;
       this.status = { burn: 0, burnDps: 0, chill: 0, chillAmt: 0, shock: 0, soak: 0, frozen: 0, freezeCd: 0 };
       this.stun = 0;
       this.downT = 0;
@@ -9220,7 +9526,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.prevVer = -1;
       this.chains = {};
       this.viper = null;
-      this.stats = { dmg: 0, hits: 0, parries: 0, breaks: 0, pickups: 0, steals: 0, taken: 0, throws: 0, justs: 0 };
+      this.stats = { dmg: 0, hits: 0, parries: 0, breaks: 0, pickups: 0, steals: 0, taken: 0, throws: 0, justs: 0, counters: 0, blocks: 0 };
       this.accX = 0;
       this.accZ = 0;
       this._pv = new V3();
@@ -9272,7 +9578,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.rng = makeRng(o.seed || 1);
       this.f = [new Fighter(0, o.f0), new Fighter(1, o.f1)];
       this.time = 0;
-      this.roundTime = o.roundTime || 60;
+      this.roundTime = o.roundTime || ROUND_T;
       this.timeLeft = this.roundTime;
       this.sudden = false;
       this.goldDone = false;
@@ -9445,6 +9751,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         this.emit({ t: "lastStand", who: f.id });
       } else if (f.lastStand && f.hp > f.hpMax * 0.4) f.lastStand = false;
       f.wet = false;
+      f.riposteT -= dt;
       f.counter -= dt;
       f.spCd -= dt;
       f.comboWin -= dt;
@@ -9549,6 +9856,14 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         case "stagger":
           f.stun -= dt;
           steer(0, 0, 7);
+          if (f.state === "hit" && !f.recoil && f.comboTaken >= 2 && f.st > 0.08 && press("dodge") && f.dodgeCh > 0 && f.energy >= 10) {
+            f.energy -= 10;
+            this.startDodge(f, mx, mz);
+            f.iframe = 0.34;
+            f.comboTaken = 0;
+            this.emit({ t: "burst", who: f.id, pos: [f.pos.x, f.pos.y + 1, f.pos.z] });
+            break;
+          }
           if (f.stun <= 0) this.setState(f, "idle");
           break;
         case "grab":
@@ -9669,6 +9984,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
             this.startDodge(f, mx, mz);
             break;
           }
+          if (press("atk") && f.riposteT > 0) {
+            this.setState(f, "idle");
+            this.startAttack(f, false);
+            break;
+          }
           if (!inp.guard) {
             this.setState(f, "idle");
             if (f.guardT < PARRY_WIN + 0.05) f.parryLock = 0.3;
@@ -9779,6 +10099,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     setState(f, s) {
       f.state = s;
       f.st = 0;
+      if (s !== "hit") f.recoil = false;
       if (s !== "attack" && s !== "special") {
         f.move = null;
         f.spinOff = 0;
@@ -9799,10 +10120,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       const a = f.a;
       let def;
       const foe = this.other(f);
-      if (!charged && this.canGrab(f, foe)) {
+      if (!charged && this.canGrab(f, foe) && this.time - f.lastAtkT > 0.6) {
         this.startGrab(f, foe);
         return;
       }
+      f.lastAtkT = this.time;
       if ((a.cls === "shoot" || a.cls === "gun" || a.cls === "flame" || a.cls === "bomb") && f.overheat > 0) {
         this.emit({ t: "deny", who: f.id, why: "과열!" });
         this.setState(f, "idle");
@@ -9820,9 +10142,13 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         } else def = set.charged;
         f.comboIdx = 0;
       } else {
-        if (f.comboWin <= 0) f.comboIdx = 0;
+        if (f.comboWin <= 0) {
+          f.comboIdx = 0;
+          f.chain = 0;
+        }
         def = set.combo[f.comboIdx % set.combo.length];
         f.comboIdx++;
+        f.chain++;
       }
       if (a.cls === "drill" && a.drillOff) def = Object.assign({}, def, { multi: def.multi ? def.multi * 2.2 : 0 });
       const chill = f.status.chill > 0 ? 1 - f.status.chillAmt : 1;
@@ -9830,9 +10156,16 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       const dur = def.dur / Math.max(0.35, spd * chill) / ATK_RATE;
       f.yaw = this.aimYaw(f, a.reach * 1.7 + 2.4);
       f.move = { def, t: 0, dur, hits: /* @__PURE__ */ new Map(), charged, full: charged && f.charge >= 0.8, power: charged ? 0.75 + 0.25 * f.charge : 1, fired: false, slammed: false, swung: false, novaed: false, missed: true, tick: 0 };
+      if (!charged) f.move.finisher = f.chain >= Math.max(2, set.combo.length);
+      if (f.riposteT > 0 && def.dmg > 0) {
+        f.move.riposte = true;
+        f.move.dur *= 0.8;
+        f.move.power *= 1.3;
+        f.riposteT = 0;
+      }
       const en = this.other(f), ed = f.pos.dist2D(en.pos);
       const melee = !def.fire && !def.channel && !def.cone && def.dmg > 0 && en.state !== "ko";
-      if (melee && ed < a.reach + 2.8 && Math.abs(angDiff(f.yaw, Math.atan2(en.pos.x - f.pos.x, en.pos.z - f.pos.z))) < 80 * DEG) f.move.mag = Math.max(0, ed - (a.reach * 0.75 + BODY.r));
+      if (melee && ed < a.reach + 1.6 && Math.abs(angDiff(f.yaw, Math.atan2(en.pos.x - f.pos.x, en.pos.z - f.pos.z))) < 80 * DEG) f.move.mag = Math.min(1.2, Math.max(0, ed - (a.reach * 0.75 + BODY.r)));
       f.state = def === SPECIAL_MOVES.rocket || def === SPECIAL_MOVES.overcharge ? "special" : "attack";
       f.st = 0;
       f.atkHeld = false;
@@ -10064,11 +10397,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         f.bufT = 0.45;
       }
       if (t > def.act[1]) {
-        if (press("dodge") && f.dodgeCh > 0 && f.state === "attack") {
+        if (press("dodge") && f.dodgeCh > 0 && f.state === "attack" && (mv.landed || def.fire != null || def.channel)) {
           this.startDodge(f, inp.mx, inp.mz);
           return;
         }
-        if (f.buffer === "atk" && f.state === "attack" && !mv.charged && def.fire == null && !def.channel && t >= def.act[1] + (1 - def.act[1]) * 0.3) {
+        if (f.buffer === "atk" && f.state === "attack" && !mv.charged && mv.landed && !mv.finisher && def.fire == null && !def.channel && t >= def.act[1] + (1 - def.act[1]) * 0.3) {
           f.buffer = null;
           f.comboWin = 0.42;
           this.setState(f, "idle");
@@ -10080,11 +10413,18 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           return;
         }
       }
-      if (mv.t >= mv.dur + (mv.missed && def.missRecover ? def.missRecover : 0)) {
+      if (mv.t >= mv.dur + this.whiffPad(def, mv)) {
         const wasAttack = f.state === "attack";
         this.setState(f, "idle");
-        f.comboWin = wasAttack ? 0.42 : 0;
+        f.comboWin = wasAttack && !mv.finisher ? 0.42 : 0;
       }
+    }
+    // 헛친 근접 공격은 조금 더 오래 무방비 (상대가 받아칠 틈)
+    whiffPad(def, mv) {
+      if (!mv.missed) return mv.finisher && !mv.charged ? 0.06 : 0;
+      if (def.missRecover) return def.missRecover;
+      const melee = !def.fire && !def.channel && !def.cone && def.dmg > 0 && def.fire == null;
+      return melee ? 0.07 + 0.14 * mv.dur : 0;
     }
     // 기습: 대쉬 속도를 이어받아 앞으로 쭉 → 빠르고 세게 (데미지 1.3배 · 더 멀리 밀침)
     dashStrike(f) {
@@ -10364,11 +10704,13 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         const win = PARRY_WIN + (sh ? 0.05 : 0);
         if (D.guardT <= win && D.parryLock <= 0) {
           this.setState(A, "stagger");
-          A.stun = 0.7;
-          A.vel.addScaled(dir3, -3);
+          A.stun = 0.9;
+          A.vel.addScaled(dir3, -2.4);
           D.energy = Math.min(100, D.energy + 25);
           D.stats.parries++;
           D.guardT = 1;
+          D.riposteT = 1;
+          mv.blocked = true;
           if (D.a.combo.reverse_guardian) {
             D.counter = 2.5;
             this.emit({ t: "counterReady", who: D.id });
@@ -10378,15 +10720,25 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           return;
         }
         const shieldPart = D.weapon.nodes().find((e) => e.node.part.type === "aux_shield");
-        this.hurt(D, dmg * (shieldPart ? 0.04 : 0.12), A);
+        this.hurt(D, dmg * (shieldPart ? 0.04 : 0.1), A);
         if (shieldPart) this.damagePart(D, shieldPart.node.part.uid, dmg * 0.3 * partMul, pt, A);
         D.guardHit = 0.25;
-        D.vel.addScaled(dir3, (2 + def.kb * 0.3) * (mv.charged ? 1.6 : 1) * (shieldPart ? 0.7 : 1));
-        A.vel.addScaled(dir3, -1.5);
-        if (A.state === "attack" && !def.multi) {
+        mv.blocked = true;
+        if (!def.tick) D.stats.blocks++;
+        D.vel.addScaled(dir3, (1.1 + def.kb * 0.16) * (mv.charged ? 1.7 : 1) * (shieldPart ? 0.7 : 1));
+        A.vel.addScaled(dir3, -1.8);
+        if (A.state === "attack" && !def.multi && !def.tick && !mv.charged) {
           this.setState(A, "hit");
-          A.stun = 0.14;
+          A.stun = 0.34 + 0.22 * impact01;
+          A.recoil = true;
+          A.atkHeld = false;
+          A.buffer = null;
+          this.emit({ t: "recoil", who: A.id });
+        } else if (A.state === "attack" && !def.multi && !def.tick) {
+          this.setState(A, "hit");
+          A.stun = 0.12;
         }
+        if (!def.tick && !def.multi) D.riposteT = Math.max(D.riposteT, 0.55);
         this.freeze = Math.max(this.freeze, def.tick ? 0 : 0.065);
         this.emit({ t: "hit", kind: "block", tick: !!def.tick, a: A.id, d: D.id, pos: [pt.x, pt.y, pt.z], dmg: dmg * 0.15, power: impact01, dir: [dir3.x, dir3.z] });
         return;
@@ -10407,6 +10759,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         return;
       }
       if (res.body) {
+        mv.landed = true;
+        const dm = D.move, du = dm ? dm.t / dm.dur : 0;
+        const ctr = !def.tick && !def.multi && (D.state === "attack" && dm && dm.def.dmg > 0 && (du < dm.def.act[0] || du > dm.def.act[1]) || D.state === "charge" || D.state === "taunt" || D.state === "hit" && D.recoil);
+        if (ctr) dmg *= 1.4;
         if (D.status.frozen > 0 && !def.tick) {
           D.status.frozen = 0;
           dmg += 6;
@@ -10418,14 +10774,17 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         const near = this.nearestPart(D, res.body, true);
         if (near) this.damagePart(D, near, spill, res.body, A);
         this.knock(D, dir3, def, mv, A);
-        this.freeze = Math.max(this.freeze, def.tick ? 0.01 : (def.multi ? 0.03 : 0.055 + 0.08 * impact01) + (mv.charged || mv.dash ? 0.06 : 0));
+        if (ctr && D.state === "hit") D.stun *= 1.5;
+        if (ctr || mv.riposte) A.stats.counters++;
+        this.freeze = Math.max(this.freeze, def.tick ? 0.01 : (def.multi ? 0.03 : 0.055 + 0.08 * impact01) + (mv.charged || mv.dash || ctr ? 0.06 : 0));
         if (justHit) A.justT = 0;
-        this.emit({ t: "hit", kind: "body", dash: mv.dash ? 1 : void 0, a: A.id, d: D.id, pos: [res.body.x, res.body.y, res.body.z], dmg, power: def.tick ? 0.12 : def.multi ? 0.25 : Math.min(1.5, (0.35 + impact01 * 0.65) * (mv.charged || justHit || mv.dash ? 1.4 : 1)), crit: A.counter > 0 || justHit, element: Object.keys(a.elements || {})[0] || null, multi: !!def.multi, tick: !!def.tick, dir: [dir3.x, dir3.z], launch: D.state === "down" });
+        this.emit({ t: "hit", kind: "body", dash: mv.dash ? 1 : void 0, ctr: ctr ? 1 : void 0, rip: mv.riposte ? 1 : void 0, a: A.id, d: D.id, pos: [res.body.x, res.body.y, res.body.z], dmg, power: def.tick ? 0.12 : def.multi ? 0.25 : Math.min(1.5, (0.35 + impact01 * 0.65) * (mv.charged || justHit || mv.dash ? 1.4 : 1)), crit: A.counter > 0 || justHit, element: Object.keys(a.elements || {})[0] || null, multi: !!def.multi, tick: !!def.tick, dir: [dir3.x, dir3.z], launch: D.state === "down" });
         if (mv.sp === "viper") {
           D.vel.addScaled(dir3, -9);
         }
         A.stats.hits++;
       } else if (res.wpn) {
+        mv.landed = true;
         this.damagePart(D, res.wpn.part, dmg * 1.1 * partMul, res.wpn, A);
         this.hurt(D, dmg * 0.08, A);
         D.vel.addScaled(dir3, 1.5 + def.kb * 0.25);
@@ -10458,9 +10817,16 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         return;
       }
       D.vel.addScaled(dir3, (Math.min(kb * resist, 6.5) * 0.8 + 1.4) * this.kbScale(D));
+      D.comboTaken = this.time - D.lastHitT < 0.9 ? D.comboTaken + 1 : 1;
+      D.lastHitT = this.time;
+      const decay = Math.max(0.5, 1 - 0.14 * (D.comboTaken - 1));
       this.setState(D, "hit");
-      D.stun = Math.max(0.2, (def.stun || 0.2) * (mv.charged ? 1.35 : 1.15));
+      D.stun = Math.max(0.16, (def.stun || 0.2) * (mv.charged ? 1.35 : 1.15) * decay);
       D.atkHeld = false;
+      if (mv.finisher && !mv.charged && !def.multi) {
+        D.stun = Math.min(D.stun, 0.24);
+        D.vel.addScaled(dir3, 2.6 * resist);
+      }
       if (D.status.frozen > 0) {
         D.stun = Math.max(D.stun, D.status.frozen);
         D.vel.scale(0.3);
@@ -10488,6 +10854,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       if (D.state === "ledge" && !dot) {
         D.hp = Math.max(1, D.hp - amount);
         if (A) A.stats.dmg += amount;
+        if (D.hp > D.hpMax * 0.4 && D.ledge) {
+          D.ledge.t = Math.min(D.ledge.t, 0.3);
+          D.flash = 1;
+          return;
+        }
         this.startFall(D, true);
         return;
       }
@@ -10948,7 +11319,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     useItem(f, it) {
       it.dead = true;
       f.stats.pickups++;
-      if (it.kind === "heal") f.hp = Math.min(f.hpMax, f.hp + 55);
+      if (it.kind === "heal") f.hp = Math.min(f.hpMax, f.hp + f.hpMax * 0.2);
       else if (it.kind === "shield") {
         f.shieldHP = 60;
         f.shieldT = 10;
@@ -11406,6 +11777,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     noise: [40, 22, 10, 3]
   };
   var AI_NAMES = [Tx("AI 고철왕"), Tx("AI 납땜이"), Tx("AI 볼트랑너트"), Tx("AI 렌치맨"), Tx("AI 깡통대장"), Tx("AI 스패너"), Tx("AI 철컥이"), Tx("AI 녹슨왕자")];
+  function nzSafe(en, me) {
+    const dx = en.pos.x - me.pos.x, dz = en.pos.z - me.pos.z, d = Math.hypot(dx, dz) || 1;
+    return [dx / d, dz / d];
+  }
   function aiBuild(inv, level, rng, lastEnemyAn) {
     const counter = lastEnemyAn ? classTag(lastEnemyAn) : null;
     return autoAssemble(inv, { counter: level >= 1 ? counter : null, rng, noise: LV.noise[level] });
@@ -11529,6 +11904,12 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.react = 0;
       this.lastSeen = null;
       this.pressed = {};
+      this.enAtk = [];
+      this.lastEnMove = null;
+      this.guardDec = 0;
+      this.ripSeen = false;
+      this.ripAt = 0;
+      this.punishSeen = false;
       this.stuckT = 0;
       this.lastPos = new V3();
     }
@@ -11579,6 +11960,20 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         }
         return;
       } else this.stuckEsc = 0;
+      if (me.state === "hit" && !me.recoil && me.comboTaken >= 2 && me.st > 0.1 && me.dodgeCh > 0 && me.energy >= 10) {
+        if (!this.burstSeen) {
+          this.burstSeen = true;
+          if (r() < [0, 0.25, 0.5, 0.75][L]) {
+            const [ax, az] = nzSafe(en, me);
+            inp.mx = -ax;
+            inp.mz = -az;
+            inp.dodge = true;
+            inp.atk = false;
+            inp.guard = false;
+            return;
+          }
+        }
+      } else if (me.state !== "hit") this.burstSeen = false;
       if (me.state === "grabbed") {
         inp.atk = false;
         inp.guard = false;
@@ -11658,6 +12053,58 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           this.tap("dodge");
           return;
         }
+      }
+      if (en.move && en.move !== this.lastEnMove && (en.state === "attack" || en.state === "special")) {
+        this.lastEnMove = en.move;
+        this.enAtk.push(this.sim.time);
+        this.aggr = (this.aggr || 0) + 1;
+      }
+      this.aggr = (this.aggr || 0) * Math.exp(-dt / 6);
+      while (this.enAtk.length && this.sim.time - this.enAtk[0] > 2.5) this.enAtk.shift();
+      this.guardDec -= dt;
+      if (this.guardDec <= 0) {
+        this.guardDec = 0.3 + r() * 0.2;
+        const mashing = this.enAtk.length >= 3 || this.aggr > 3.2;
+        this.turtle = mashing && r() < [0.3, 0.55, 0.8, 0.92][L];
+        if (this.enAtk.length >= 2 && dist < enRange + 1 && !me.busy() && this.guardHold <= 0 && en.state !== "grab" && r() < [0.15, 0.45, 0.75, 0.9][L]) this.guardHold = 0.4 + r() * 0.5;
+      }
+      if (me.riposteT > 0 && !this.ripSeen) {
+        this.ripSeen = true;
+        if (!ranged && r() < [0.5, 0.7, 0.88, 0.97][L]) this.ripAt = this.sim.time + LV.react[L] * 0.55;
+      }
+      if (me.riposteT <= 0) this.ripSeen = false;
+      if (this.ripAt && this.sim.time >= this.ripAt) {
+        this.ripAt = 0;
+        if (me.riposteT > 0 && dist < myRange + 1.2 && (me.state === "guard" || !me.busy())) {
+          this.guardHold = 0;
+          inp.guard = false;
+          inp.atk = true;
+          this.atkDown = true;
+          inp.mx = nx;
+          inp.mz = nz;
+          return;
+        }
+      }
+      const em = en.move;
+      const enOpen = en.state === "attack" && em && em.missed && em.def.dmg > 0 && em.t / em.dur > em.def.act[1] || en.state === "hit" && en.recoil || en.state === "taunt";
+      if (!enOpen) this.punishSeen = false;
+      else if (!this.punishSeen && !me.busy() && !ranged && dist < myRange + 1) {
+        this.punishSeen = true;
+        if (r() < [0.35, 0.55, 0.78, 0.92][L]) {
+          inp.atk = true;
+          this.atkDown = true;
+          inp.mx = nx;
+          inp.mz = nz;
+          return;
+        }
+      }
+      if (this.turtle && dist < enRange + 1.4 && !me.busy() && en.state !== "grab" && !(en.state === "hit" && en.recoil) && en.state !== "stagger" && !(me.riposteT > 0)) {
+        inp.guard = true;
+        inp.atk = false;
+        this.holdAtk = 0;
+        inp.mx = nx * 0.12;
+        inp.mz = nz * 0.12;
+        return;
       }
       if (me.busy() && me.state !== "charge") {
         inp.mx = nx * 0.3;
@@ -11791,9 +12238,9 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
             inp.aim = true;
             inp.aimX = nx;
             inp.aimZ = nz;
-            const enOpen = en.state === "hit" || en.state === "stagger" || en.state === "down" || en.move && en.move.t / en.move.dur > en.move.def.act[1];
+            const enOpen2 = en.state === "hit" || en.state === "stagger" || en.state === "down" || en.move && en.move.t / en.move.dur > en.move.def.act[1];
             const enEdgeNow = this.sim.stage.edgeDist(en.pos.x, en.pos.z, 2.5);
-            const useCharge = !channel && r() < LV.charge[L] + (enOpen ? 0.3 : 0) + (enEdgeNow < 2 && L >= 1 ? 0.3 : 0) && !((ranged || channel) && me.heat > 55);
+            const useCharge = !channel && r() < LV.charge[L] + (enOpen2 ? 0.3 : 0) + (enEdgeNow < 2 && L >= 1 ? 0.3 : 0) && !((ranged || channel) && me.heat > 55);
             if ((ranged || channel) && me.heat > 78 && L >= 1) {
               this.plan = "kite";
               break;
@@ -11894,6 +12341,332 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       return [0, 0];
     }
   };
+
+  // ../scrap-duel/js/core/cosmetics.js
+  var MAX_LV = 99;
+  var xpNeed = (lv) => 80 + 30 * (lv - 1);
+  function levelOf(xp) {
+    let lv = 1, x = Math.max(0, xp | 0);
+    while (lv < MAX_LV && x >= xpNeed(lv)) {
+      x -= xpNeed(lv);
+      lv++;
+    }
+    return { lv, cur: x, need: lv >= MAX_LV ? 0 : xpNeed(lv) };
+  }
+  var myLevel = () => levelOf(store.d.xp || 0).lv;
+  var HATS = [
+    { id: "party", name: Tx("파티 고깔"), icon: "🎉", lv: 2 },
+    { id: "pot", name: Tx("양은 냄비"), icon: "🍲", lv: 5 },
+    { id: "cone", name: Tx("공사장 고깔"), icon: "🚧", lv: 8 },
+    { id: "banana", name: Tx("바나나"), icon: "🍌", lv: 10 },
+    { id: "toast", name: Tx("버터 토스트"), icon: "🍞", lv: 14 },
+    { id: "duck", name: Tx("고무 오리"), icon: "🦆", lv: 16 },
+    { id: "crown", name: Tx("왕관"), icon: "👑", lv: 20 },
+    { id: "bulb", name: Tx("번뜩 전구"), icon: "💡", lv: 24 },
+    { id: "viking", name: Tx("바이킹 투구"), icon: "🪖", lv: 27 },
+    { id: "flower", name: Tx("해바라기"), icon: "🌻", lv: 30 }
+  ];
+  var PAINT_LV = { 3: 6, 4: 12, 5: 20 };
+  var EMOTE_LIST = [
+    { icon: "👊", text: Tx("덤벼!"), cls: "org", pose: 1, lv: 1 },
+    { icon: "😜", text: Tx("메롱~"), cls: "sky", pose: 2, lv: 1 },
+    { icon: "💢", text: Tx("부글부글!"), cls: "red", pose: 3, lv: 1 },
+    { icon: "🎵", text: Tx("룰루랄라~"), cls: "grn", pose: 4, lv: 1 },
+    { icon: "😎", text: Tx("멋지지?"), cls: "sky", pose: 4, lv: 3 },
+    { icon: "🤡", text: Tx("헤헤헤"), cls: "org", pose: 2, lv: 7 },
+    { icon: "🙏", text: Tx("살려 주세요"), cls: "sky", pose: 3, lv: 9 },
+    { icon: "🍌", text: Tx("바나나 먹을래?"), cls: "grn", pose: 1, lv: 11 },
+    { icon: "💤", text: Tx("쿨쿨… 졸려"), cls: "sky", pose: 3, lv: 15 },
+    { icon: "🔧", text: Tx("고쳐 줄까?"), cls: "org", pose: 1, lv: 18 },
+    { icon: "🎉", text: Tx("축하해 줘!"), cls: "grn", pose: 4, lv: 22 },
+    { icon: "👑", text: Tx("무릎 꿇어라!"), cls: "org", pose: 1, lv: 25 },
+    { icon: "🫡", text: Tx("수고했어!"), cls: "sky", pose: 2, lv: 29 }
+  ];
+  var TITLES = [
+    { id: "rookie", name: Tx("새내기 정비공"), lv: 1 },
+    { id: "collector", name: Tx("고철 수집가"), lv: 4 },
+    { id: "bouncer", name: Tx("튕겨 내기 장인"), lv: 9 },
+    { id: "counter", name: Tx("카운터 달인"), lv: 13 },
+    { id: "grabber", name: Tx("멱살 전문가"), lv: 17 },
+    { id: "genius", name: Tx("자칭 천재"), lv: 19 },
+    { id: "chaos", name: Tx("혼돈의 망치"), lv: 21 },
+    { id: "king", name: Tx("고철 왕"), lv: 23 },
+    { id: "banana", name: Tx("바나나 애호가"), lv: 26 },
+    { id: "legend", name: Tx("전설의 정비공"), lv: 28 }
+  ];
+  var hatInfo = (id) => HATS.find((x) => x.id === id) || null;
+  var titleInfo = (id) => TITLES.find((x) => x.id === id) || null;
+  var emoteInfo = (k2) => EMOTE_LIST[(k2 | 0) - 1] || EMOTE_LIST[0];
+  var okHat = (id) => hatInfo(id) ? id : null;
+  var okTitle = (id) => titleInfo(id) ? id : null;
+  function unlocked(kind, id, lv = myLevel()) {
+    if (kind === "hat") {
+      const x = hatInfo(id);
+      return !!x && lv >= x.lv;
+    }
+    if (kind === "title") {
+      const x = titleInfo(id);
+      return !!x && lv >= x.lv;
+    }
+    if (kind === "emote") {
+      const x = EMOTE_LIST[(id | 0) - 1];
+      return !!x && lv >= x.lv;
+    }
+    if (kind === "paint") {
+      const need = PAINT_LV[id | 0];
+      return need == null || lv >= need;
+    }
+    return false;
+  }
+  function rewardsBetween(from, to, charName) {
+    const out = [];
+    for (const x of HATS) if (x.lv > from && x.lv <= to) out.push({ kind: "hat", id: x.id, icon: x.icon, name: x.name, lv: x.lv });
+    for (const [i, lv] of Object.entries(PAINT_LV)) if (lv > from && lv <= to) out.push({ kind: "paint", id: +i, icon: "🎨", name: Tx("새 색깔"), lv });
+    EMOTE_LIST.forEach((x, i) => {
+      if (x.lv > from && x.lv <= to) out.push({ kind: "emote", id: i + 1, icon: x.icon, name: x.text, lv: x.lv });
+    });
+    for (const x of TITLES) if (x.lv > from && x.lv <= to) out.push({ kind: "title", id: x.id, icon: "🏷️", name: x.name, lv: x.lv });
+    return out.sort((a, b) => a.lv - b.lv);
+  }
+  function nextReward(lv = myLevel()) {
+    return rewardsBetween(lv, MAX_LV)[0] || null;
+  }
+  function matchXp({ win, roundsWon = 0, rounds = 0, parries = 0, counters = 0, justs = 0, friend = false }) {
+    const skill = Math.min(60, (parries + counters + justs) * 4);
+    return Math.round((win ? 100 : 55) + roundsWon * 15 + rounds * 5 + skill + (friend ? 20 : 0));
+  }
+  function grantXp(amount) {
+    const d = store.d, before = levelOf(d.xp || 0);
+    d.xp = Math.max(0, (d.xp || 0) + Math.max(0, Math.round(amount)));
+    const after = levelOf(d.xp);
+    store.save();
+    return { gained: Math.round(amount), from: before, to: after, rewards: after.lv > before.lv ? rewardsBetween(before.lv, after.lv) : [] };
+  }
+  function myCos() {
+    const c = store.d.cos || {}, lv = myLevel();
+    const hat = c.hat && unlocked("hat", c.hat, lv) ? c.hat : null;
+    const title = c.title && unlocked("title", c.title, lv) ? c.title : null;
+    let emotes = Array.isArray(c.emotes) ? c.emotes.map((k2) => k2 | 0).filter((k2) => unlocked("emote", k2, lv)) : [];
+    for (const k2 of [1, 2, 3, 4]) if (emotes.length < 4 && !emotes.includes(k2)) emotes.push(k2);
+    emotes = emotes.slice(0, 4);
+    return { hat, title, emotes };
+  }
+  function randomCos(rng) {
+    const hat = rng() < 0.55 ? HATS[Math.floor(rng() * HATS.length)].id : null;
+    const title = rng() < 0.5 ? TITLES[Math.floor(rng() * TITLES.length)].id : null;
+    return { hat, title };
+  }
+
+  // ../scrap-duel/js/ui/customize.js
+  var hexCss = (n) => "#" + (n >>> 0).toString(16).padStart(6, "0");
+  var kindName = (k2) => k2 === "hat" ? Tx("새 모자") : k2 === "paint" ? Tx("새 색") : k2 === "emote" ? Tx("새 이모트") : Tx("새 칭호");
+  function levelBar(xp = store.d.xp || 0, cls = "") {
+    const L = levelOf(xp), pct = L.need ? Math.round(L.cur / L.need * 100) : 100;
+    return h(
+      "div",
+      { class: "lvbar " + cls },
+      h("b", { class: "disp lvn", text: "Lv " + L.lv }),
+      h("div", { class: "xpbar" }, h("i", { style: `width:${pct}%` })),
+      h("span", { class: "xpt", text: L.need ? `${L.cur} / ${L.need}` : "MAX" })
+    );
+  }
+  function levelChip(onClick) {
+    const L = levelOf(store.d.xp || 0), pct = L.need ? Math.round(L.cur / L.need * 100) : 100;
+    const nx = nextReward(L.lv);
+    return h(
+      "button",
+      { class: "chip lvchip", "aria-label": Tx("꾸미기"), onclick: onClick },
+      h("b", { class: "disp", text: "Lv " + L.lv }),
+      h("span", { class: "xpbar" }, h("i", { style: `width:${pct}%` })),
+      nx ? h("span", { class: "nx", text: `${nx.icon} Lv ${nx.lv}` }) : null
+    );
+  }
+  function xpResult(g) {
+    if (!g) return null;
+    const el = h("div", { class: "xpres" });
+    const from = g.from, to = g.to;
+    const pctOf = (L) => L.need ? Math.round(L.cur / L.need * 100) : 100;
+    const fill = h("i", { style: `width:${pctOf(from)}%` });
+    const lvn = h("b", { class: "disp lvn", text: "Lv " + from.lv });
+    el.append(h("div", { class: "lvbar big" }, lvn, h("div", { class: "xpbar" }, fill), h("span", { class: "xpt disp", text: "+" + g.gained + " XP" })));
+    const up = to.lv > from.lv;
+    setTimeout(() => {
+      if (!up) {
+        fill.style.width = pctOf(to) + "%";
+        return;
+      }
+      fill.style.width = "100%";
+      setTimeout(() => {
+        fill.style.transition = "none";
+        fill.style.width = "0%";
+        void fill.offsetWidth;
+        fill.style.transition = "";
+        fill.style.width = pctOf(to) + "%";
+        lvn.textContent = "Lv " + to.lv;
+        lvn.classList.add("pop");
+      }, 650);
+    }, 350);
+    if (up) {
+      el.append(h("div", { class: "lvup disp", text: Tx`레벨 업! Lv ${to.lv}` }));
+      if (g.rewards.length) {
+        el.append(h("div", { class: "rwds" }, ...g.rewards.map((r) => h("div", { class: "rwd" }, h("span", { class: "ri", text: r.icon }), h("span", {}, h("small", { text: kindName(r.kind) }), h("br"), h("b", { text: r.name }))))));
+        el.append(h("p", { class: "note", style: "text-align:center", text: Tx("작업실의 꾸미기에서 바로 써 볼 수 있어요.") }));
+      }
+    }
+    return el;
+  }
+  function openCustomize(app2, onChange) {
+    let tab = "char", slot = 0;
+    const body = h("div", { class: "cus" });
+    const changed = () => {
+      store.save();
+      onChange && onChange();
+      render();
+    };
+    const lockTag = (lv) => h("span", { class: "lock", text: "🔒 Lv " + lv });
+    const render = () => {
+      const d = store.d, lv = myLevel(), c = myCos();
+      body.replaceChildren();
+      const nx = nextReward(lv);
+      body.append(h("div", { class: "cus-top" }, levelBar(d.xp || 0), nx ? h("div", { class: "note", style: "margin:4px 0 0", text: Tx`다음 보상: Lv ${nx.lv} ${nx.icon} ${nx.name}` }) : null));
+      const tabs = [["char", Tx("캐릭터 · 색")], ["hat", Tx("모자")], ["emote", Tx("이모트")], ["title", Tx("칭호")]];
+      body.append(h("div", { class: "seg cus-tabs" }, ...tabs.map(([k2, t]) => h("button", { class: tab === k2 ? "on" : "", text: t, onclick: () => {
+        tab = k2;
+        app2.snd.play("tap");
+        render();
+      } }))));
+      const box = h("div", { class: "cus-box" });
+      body.append(box);
+      if (tab === "char") {
+        const grid2 = h("div", { class: "chars" });
+        box.append(grid2);
+        for (const id of CHAR_IDS) {
+          const ch = CHARACTERS[id], on = d.char === id;
+          const img = h("img", { src: app2.charThumb(id, on ? d.variant : 0, on ? c.hat : null), alt: ch.name });
+          const sw = h("div", { class: "sw" }, ...ch.variants.map((v, i) => {
+            const ok = unlocked("paint", i, lv);
+            return h("button", {
+              class: (on && d.variant === i ? "on" : "") + (ok ? "" : " locked"),
+              "aria-label": v.name + (ok ? "" : " 🔒"),
+              title: ok ? v.name : Tx`${v.name} — Lv ${PAINT_LV[i]}에 열려요`,
+              style: `background:${hexCss(v.suit || v.body)}`,
+              onclick: () => {
+                if (!ok) {
+                  UI.toast(Tx`Lv ${PAINT_LV[i]}에 열려요`, "");
+                  return;
+                }
+                d.char = id;
+                d.variant = i;
+                app2.snd.play("clank");
+                changed();
+              }
+            }, ok ? null : h("i", { text: "🔒" }));
+          }));
+          grid2.append(h(
+            "div",
+            { class: "ch" + (on ? " on" : "") },
+            img,
+            h("h3", { class: "disp", style: "margin:8px 0 2px", text: ch.name + (on ? Tx(" (선택됨)") : "") }),
+            h("div", { style: "color:var(--yel);font-size:14px", text: ch.title }),
+            h("p", { style: "font-size:13px;color:var(--muted);margin:4px 0", text: ch.desc }),
+            sw,
+            on ? null : h("button", { class: "btn", style: "margin-top:8px", onclick: () => {
+              d.char = id;
+              d.variant = 0;
+              app2.snd.play("clank");
+              changed();
+            } }, Tx("이 캐릭터로"))
+          ));
+        }
+        box.append(h("p", { class: "note", text: Tx("랭킹전에서는 모든 캐릭터의 체력·이동 속도·피격 범위가 같아요. 외형만 달라요.") }));
+      } else if (tab === "hat") {
+        box.append(h("div", { class: "cus-prev" }, h("img", { src: app2.charThumb(d.char, d.variant, c.hat), alt: "" }), h("div", {}, h("b", { class: "disp", text: c.hat ? hatInfo(c.hat).name : Tx("기본 머리") }), h("p", { class: "note", text: Tx("모자는 대전 · 온라인에서도 보여요.") }))));
+        const grid2 = h("div", { class: "cus-grid" });
+        box.append(grid2);
+        grid2.append(h("button", { class: "cus-it" + (!c.hat ? " on" : ""), onclick: () => {
+          d.cos.hat = null;
+          app2.snd.play("tap");
+          changed();
+        } }, h("span", { class: "ic", text: "🙂" }), h("b", { text: Tx("기본") })));
+        for (const x of HATS) {
+          const ok = lv >= x.lv;
+          grid2.append(h(
+            "button",
+            { class: "cus-it" + (c.hat === x.id ? " on" : "") + (ok ? "" : " locked"), onclick: () => {
+              if (!ok) {
+                UI.toast(Tx`Lv ${x.lv}에 열려요`, "");
+                return;
+              }
+              d.cos.hat = x.id;
+              app2.snd.play("clank");
+              changed();
+            } },
+            h("span", { class: "ic", text: x.icon }),
+            h("b", { text: x.name }),
+            ok ? null : lockTag(x.lv)
+          ));
+        }
+      } else if (tab === "emote") {
+        box.append(h("p", { class: "note", style: "margin-top:0", text: Tx("대전 중 💬 버튼(컴퓨터는 숫자 1~4)으로 쓰는 이모트 4칸이에요. 칸을 고르고 아래에서 바꿀 이모트를 누르세요.") }));
+        const slots = h("div", { class: "cus-slots" }, ...c.emotes.map((k2, i) => {
+          const E = EMOTE_LIST[k2 - 1];
+          return h("button", { class: "cus-slot" + (slot === i ? " on" : ""), onclick: () => {
+            slot = i;
+            render();
+          } }, h("small", { text: String(i + 1) }), h("span", { class: "ic", text: E.icon }), h("b", { text: E.text }));
+        }));
+        box.append(slots);
+        const grid2 = h("div", { class: "cus-grid" });
+        box.append(grid2);
+        EMOTE_LIST.forEach((E, i) => {
+          const k2 = i + 1, ok = lv >= E.lv, inUse = c.emotes.includes(k2);
+          grid2.append(h("button", { class: "cus-it" + (inUse ? " on" : "") + (ok ? "" : " locked"), onclick: () => {
+            if (!ok) {
+              UI.toast(Tx`Lv ${E.lv}에 열려요`, "");
+              return;
+            }
+            const em = c.emotes.slice();
+            const at = em.indexOf(k2);
+            if (at >= 0 && at !== slot) em[at] = em[slot];
+            em[slot] = k2;
+            d.cos.emotes = em;
+            slot = (slot + 1) % 4;
+            app2.snd.play("tap");
+            changed();
+          } }, h("span", { class: "ic", text: E.icon }), h("b", { text: E.text }), ok ? null : lockTag(E.lv)));
+        });
+      } else {
+        box.append(h("p", { class: "note", style: "margin-top:0", text: Tx("칭호는 대전 화면에서 이름 옆에 보여요.") }));
+        const grid2 = h("div", { class: "cus-grid wide" });
+        box.append(grid2);
+        grid2.append(h("button", { class: "cus-it" + (!c.title ? " on" : ""), onclick: () => {
+          d.cos.title = null;
+          app2.snd.play("tap");
+          changed();
+        } }, h("b", { text: Tx("칭호 없음 (티어 표시)") })));
+        for (const x of TITLES) {
+          const ok = lv >= x.lv;
+          grid2.append(h(
+            "button",
+            { class: "cus-it" + (c.title === x.id ? " on" : "") + (ok ? "" : " locked"), onclick: () => {
+              if (!ok) {
+                UI.toast(Tx`Lv ${x.lv}에 열려요`, "");
+                return;
+              }
+              d.cos.title = x.id;
+              app2.snd.play("clank");
+              changed();
+            } },
+            h("span", { class: "ic", text: "🏷️" }),
+            h("b", { text: x.name }),
+            ok ? null : lockTag(x.lv)
+          ));
+        }
+      }
+    };
+    render();
+    return UI.panel(Tx("꾸미기"), body);
+  }
 
   // ../scrap-duel/js/ui/reveal.js
   var HEAD_NAME = { head_spare: Tx("작은 칼"), head_blade: Tx("강철 칼"), head_hammer: Tx("망치"), head_drill: Tx("드릴"), head_cannon: Tx("플라스마포"), head_glove: Tx("펀치 글러브"), head_flamer: Tx("화염방사기"), head_gatling: Tx("기관총"), head_bomb: Tx("폭탄 발사기") };
@@ -12699,7 +13472,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     return MOVE_LIST.findIndex((d) => d.id === def.id);
   };
   var EV = {
-    hit: ["kind", "a", "d", "pos", "dmg", "power", "crit", "element", "multi", "dir", "env", "tick", "dash"],
+    hit: ["kind", "a", "d", "pos", "dmg", "power", "crit", "element", "multi", "dir", "env", "tick", "dash", "ctr", "rip"],
     partHit: ["who", "uid"],
     break: ["who", "pos", "destroyed", "type", "kids", "dir"],
     pickStart: ["who"],
@@ -12768,7 +13541,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     ringout: ["who", "kind", "pos"],
     respawn: ["who", "pos"],
     haz: ["k", "who", "pos", "z", "dir", "side", "grp", "hp", "esc", "fast"],
-    dashAtk: ["who", "pos", "dir"]
+    dashAtk: ["who", "pos", "dir"],
+    // v0.8: 막혀서 튕김 (맨 뒤에 덧붙여서 예전 버전과도 호환)
+    recoil: ["who"],
+    burst: ["who", "pos"]
   };
   var EVT = Object.keys(EV);
   var EIDX = Object.fromEntries(EVT.map((t, i) => [t, i]));
@@ -12964,7 +13740,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       inp.item = inp.pickup;
       inp.pickup = false;
       if (a[10] != null && a[10] !== this.rc.emote) {
-        inp.emote = Math.max(0, Math.min(4, a[11] | 0));
+        inp.emote = Math.max(0, Math.min(EMOTE_LIST.length, a[11] | 0));
         this.rc.emote = a[10];
       } else inp.emote = 0;
       if (f) this.steer(inp, f, a);
@@ -13401,7 +14177,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         this.rec.reset();
         this.mapId = m.mp;
         app2.view = "battle";
-        app2.battle.begin(this.rep.sim, { local: 1, names: this.players.map((p) => p.name), tags: [Tx("방장"), Tx("나")], wins: this.wins, mode: "friend", mapId: m.mp, target: this.target });
+        app2.battle.begin(this.rep.sim, { local: 1, names: this.players.map((p) => p.name), tags: [titleInfo(this.players[0].title)?.name || Tx("방장"), titleInfo(this.players[1].title)?.name || Tx("나")], wins: this.wins, mode: "friend", mapId: m.mp, target: this.target });
         app2.controls.enabled = false;
         app2.controls.reset();
         app2.snd.song(m.mp);
@@ -13435,7 +14211,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       const app2 = this.app, mp = MAPS[m.mp];
       const side = (i) => {
         const p = this.players[i];
-        return h("div", { class: "side2" }, h("img", { src: app2.charThumb(p.charId, p.variant), alt: "" }), h("div", { class: "nm2 disp", text: p.name }), h("div", { class: "w", text: i === 1 ? Tx("나") : Tx("방장") }));
+        return h("div", { class: "side2" }, h("img", { src: app2.charThumb(p.charId, p.variant, p.hat), alt: "" }), h("div", { class: "nm2 disp", text: p.name }), h("div", { class: "w", text: titleInfo(p.title)?.name || (i === 1 ? Tx("나") : Tx("방장")) }));
       };
       const tip = h("div", { class: "vtip" }, h("b", { class: "disp", text: `ROUND ${m.rd} · ${mp ? mp.name : ""}` }), h("span", { text: mp ? mp.sub : "" }));
       this.vsEl = h("div", { class: "vs" }, side(1), h("div", { class: "x disp" }, "VS", tip), side(0));
@@ -13483,6 +14259,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         fresh: this.fresh,
         charId: this.players[1].charId,
         variant: this.players[1].variant,
+        hat: this.players[1].hat,
         mapId: m.mp,
         foe: { name: this.players[0].name, progress: (t) => Math.min(0.95, t / (m.bt || 60)) },
         onDone: (w, tray) => {
@@ -13615,11 +14392,13 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         app2.social.record(this.oppIdent, win);
       }
       app2.snd.song(win ? "win" : "lose");
+      const xpG = this.xpG || (this.xpG = grantXp(matchXp({ win, roundsWon: m.w[1], rounds: (m.w[0] | 0) + (m.w[1] | 0), friend: true })));
       const body = h(
         "div",
         { class: "res" },
         h("div", { class: "big disp " + (win ? "win" : "lose"), text: win ? Tx("승리!") : Tx("패배…") }),
         h("div", { class: "rp disp", text: Tx`${m.w[1]} : ${m.w[0]}  ·  온라인 대전` }),
+        xpResult(xpG),
         h(
           "div",
           { class: "row", style: "margin-top:12px" },
@@ -13737,7 +14516,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     });
     const d = store.d;
     const myFC = () => d.social && d.social.fc || null;
-    const me = () => ({ v: PROTO, nm: cleanName(d.nick) || Tx("정비공"), ch: d.char, vr: d.variant, fc: myFC() });
+    const me = () => {
+      const c = myCos();
+      return { v: PROTO, nm: cleanName(d.nick) || Tx("정비공"), ch: d.char, vr: d.variant, fc: myFC(), ht: c.hat || void 0, tl: c.title || void 0 };
+    };
     const say = (...kids) => {
       body.replaceChildren(...kids);
     };
@@ -13921,7 +14703,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         const gp = guest.presence;
         close(false);
         if (app2.social) app2.social.cancelInvite();
-        app2.startFriendMatch({ nr, opp: guest.peer, guest: { charId: CHARACTERS[gp.ch] ? gp.ch : "bolt", variant: (gp.vr | 0) % 3, name: cleanName(gp.nm) || (qm ? Tx("상대") : Tx("친구")), ident: { id: guest.by || null, fc: typeof gp.fc === "string" ? gp.fc : null, nk: cleanName(gp.nm), ch: gp.ch, vr: gp.vr | 0 } } });
+        app2.startFriendMatch({ nr, opp: guest.peer, guest: { charId: CHARACTERS[gp.ch] ? gp.ch : "bolt", variant: okVariant(gp.ch, gp.vr), hat: okHat(gp.ht), title: okTitle(gp.tl), name: cleanName(gp.nm) || (qm ? Tx("상대") : Tx("친구")), ident: { id: guest.by || null, fc: typeof gp.fc === "string" ? gp.fc : null, nk: cleanName(gp.nm), ch: gp.ch, vr: gp.vr | 0 } } });
       };
       unsub = nr.onPeers(render);
       timer = setInterval(render, 250);
@@ -13993,8 +14775,8 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         if (m.st === "play" && m.op === mine && m.ph && m.ph !== "result") {
           close(false);
           const players = [
-            { charId: CHARACTERS[P.ch] ? P.ch : "bolt", variant: (P.vr | 0) % 3, name: cleanName(P.nm) || (qm ? Tx("상대") : Tx("방장")) },
-            { charId: d.char, variant: d.variant, name: cleanName(d.nick) || Tx("나") }
+            { charId: CHARACTERS[P.ch] ? P.ch : "bolt", variant: okVariant(P.ch, P.vr), name: cleanName(P.nm) || (qm ? Tx("상대") : Tx("방장")), hat: okHat(P.ht), title: okTitle(P.tl) },
+            { charId: d.char, variant: d.variant, name: cleanName(d.nick) || Tx("나"), hat: myCos().hat, title: myCos().title }
           ];
           const gm = new GuestMatch(app2, nr, hp.peer, players);
           gm.oppIdent = { id: hp.by || null, fc: typeof P.fc === "string" ? P.fc : null, nk: cleanName(P.nm), ch: P.ch, vr: P.vr | 0 };
@@ -14016,7 +14798,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   }
   function row(app2, p, label) {
     const ch = CHARACTERS[p.ch] ? p.ch : "bolt";
-    return h("div", { class: "fr-row" }, h("img", { src: app2.charThumb(ch, (p.vr | 0) % 3), alt: "" }), h("b", { class: "disp", text: cleanName(p.nm) || Tx("정비공") }), h("span", { class: "tag", text: label }));
+    return h("div", { class: "fr-row" }, h("img", { src: app2.charThumb(ch, okVariant(ch, p.vr), okHat(p.ht)), alt: "" }), h("b", { class: "disp", text: cleanName(p.nm) || Tx("정비공") }), h("span", { class: "tag", text: label }));
   }
   function currentRoom() {
     return ROOM;
@@ -14030,7 +14812,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     { id: "charge", title: Tx("충전 공격"), text: pc ? Tx("왼쪽 버튼을 꾹 누르고 있다가 떼면 강한 충전 공격 (끝까지 모으면 날려 보내기!)") : Tx("⚔ 버튼을 꾹 누르고 있다가 떼면 강한 충전 공격 (끝까지 모으면 날려 보내기!)"), keys: pc ? [Tx("왼쪽 꾹 → 떼기")] : null, btn: "atkEl" },
     { id: "dash", title: Tx("대쉬"), text: pc ? Tx("Space 로 대쉬! 공격을 피할 때 써요 (3번까지 모아 둠)") : Tx("💨 회피 버튼으로 대쉬! 공격을 피할 때 써요"), keys: pc ? ["Space"] : null, btn: "dodgeEl" },
     { id: "dashAtk", title: Tx("기습"), text: pc ? Tx("Space 로 대쉬하고 바로 왼쪽 클릭! 미끄러지며 기습 공격 — 더 세고 멀리 날려요") : Tx("💨 대쉬 누르고 바로 ⚔ 공격! 미끄러지며 기습 공격 — 더 세고 멀리 날려요"), keys: pc ? [Tx("Space → 바로 왼쪽 클릭")] : null, btn: "atkEl" },
-    { id: "guard", title: Tx("방어"), text: pc ? Tx("Shift 를 누르고 있으면 방어 · 맞기 직전에 누르면 튕겨 내기") : Tx("🛡 방어 버튼을 누르고 있으면 방어 · 맞기 직전에 누르면 튕겨 내기"), keys: pc ? [Tx("Shift 누르고 있기")] : null, btn: "guardEl" },
+    { id: "guard", title: Tx("방어"), text: pc ? Tx("Shift 를 누르고 있으면 방어 · 막힌 상대는 튕겨서 빈틈 → 바로 왼쪽 클릭하면 반격!") : Tx("🛡 방어 버튼을 누르고 있으면 방어 · 막힌 상대는 튕겨서 빈틈 → 바로 ⚔ 누르면 반격!"), keys: pc ? [Tx("Shift 누르고 있기")] : null, btn: "guardEl" },
     { id: "skill", title: Tx("스킬"), text: pc ? Tx("마우스 오른쪽 클릭으로 무기 스킬! (게이지가 차면 쓸 수 있어요)") : Tx("★ 버튼으로 무기 스킬! (게이지가 차면 쓸 수 있어요)"), keys: pc ? [Tx("오른쪽 클릭")] : null, btn: "spEl" }
   ];
   var Tutorial = class {
@@ -14231,24 +15013,26 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         this.net = new NetHost(opts.net.nr, opts.net.opp);
         const g = opts.net.guest;
         this.players = [
-          { charId: d.char, variant: d.variant, name: (d.nick || Tx("나")).slice(0, 10), tag: Tx("방장") },
-          { charId: g.charId, variant: g.variant, name: g.name, tag: Tx("친구") }
+          { charId: d.char, variant: d.variant, name: (d.nick || Tx("나")).slice(0, 10), tag: titleInfo(myCos().title)?.name || Tx("방장"), hat: myCos().hat },
+          { charId: g.charId, variant: g.variant, name: g.name, tag: titleInfo(g.title)?.name || Tx("친구"), hat: g.hat || null }
         ];
         this.oppIdent = g.ident || null;
         this.lv = 0;
       } else {
         const myChar = d.char;
         const aiChar = this.rng() < 0.5 ? myChar : CHAR_IDS.find((c) => c !== myChar);
-        let aiVar = Math.floor(this.rng() * 3);
-        if (aiChar === myChar && aiVar === d.variant) aiVar = (aiVar + 1) % 3;
+        const nv = CHARACTERS[aiChar].variants.length;
+        let aiVar = Math.floor(this.rng() * nv);
+        if (aiChar === myChar && aiVar === d.variant) aiVar = (aiVar + 1) % nv;
+        const aiCos = practice ? { hat: null, title: null } : randomCos(this.rng);
         const oppRating = Math.max(800, Math.round(d.rating + (this.rng() - 0.5) * 160));
         this.lv = practice ? 0 : oppRating < 1100 ? 0 : oppRating < 1300 ? 1 : oppRating < 1550 ? 2 : 3;
         this.players = [
-          { charId: myChar, variant: d.variant, name: Tx("나"), tag: store.tierOf(d.rating).name },
-          { charId: aiChar, variant: aiVar, name: mode === "tutorial" ? Tx("연습 인형") : mode === "lab" ? Tx("연습 상대") : AI_NAMES[Math.floor(this.rng() * AI_NAMES.length)], tag: practice ? Tx("안 쓰러짐") : "AI · " + store.tierOf(oppRating).name, rating: oppRating }
+          { charId: myChar, variant: d.variant, name: Tx("나"), tag: titleInfo(myCos().title)?.name || store.tierOf(d.rating).name, hat: myCos().hat },
+          { charId: aiChar, variant: aiVar, name: mode === "tutorial" ? Tx("연습 인형") : mode === "lab" ? Tx("연습 상대") : AI_NAMES[Math.floor(this.rng() * AI_NAMES.length)], tag: practice ? Tx("안 쓰러짐") : "AI · " + store.tierOf(oppRating).name, rating: oppRating, hat: aiCos.hat, title: aiCos.title }
         ];
       }
-      this.stats = { breaks: 0, parries: 0, steals: 0, pickups: 0, dmg: 0, throws: 0, justs: 0, rings: 0, combosNew: [], lostFirst: false, bareWin: false, suddenWin: false, clutch: false, goldKO: false };
+      this.stats = { breaks: 0, parries: 0, steals: 0, pickups: 0, dmg: 0, throws: 0, justs: 0, counters: 0, rings: 0, combosNew: [], lostFirst: false, bareWin: false, suddenWin: false, clutch: false, goldKO: false };
       this.lastWinner = -1;
       this.kitSeed = this.seed * 7 + 13 & 16777215;
       this.trays = [null, null];
@@ -14364,6 +15148,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         this.stats.dmg += me.stats.dmg;
         this.stats.throws += me.stats.throws || 0;
         this.stats.justs += me.stats.justs || 0;
+        this.stats.counters += me.stats.counters || 0;
         if (w === 0 && this.sim.sudden) this.stats.suddenWin = true;
         if (w === 0 && me.lastStand && !this.sim.sudden) this.stats.clutch = true;
         if (w === 0 && this.sim.reason === "ko" && me.goldT > 0) this.stats.goldKO = true;
@@ -14433,7 +15218,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       const app2 = this.app, mp = MAPS[this.mapFor(this.round + 1)];
       const side = (i) => {
         const p = this.players[i];
-        return h("div", { class: "half " + (i ? "r" : "l") }, h("img", { src: app2.charThumb(p.charId, p.variant), alt: "" }), h("div", { class: "nm2 disp", text: p.name }), h("div", { class: "w", text: this.mode === "friend" ? p.tag : p.tag || CHARACTERS[p.charId].title }));
+        return h("div", { class: "half " + (i ? "r" : "l") }, h("img", { src: app2.charThumb(p.charId, p.variant, p.hat), alt: "" }), h("div", { class: "nm2 disp", text: p.name }), h("div", { class: "w", text: this.mode === "friend" ? p.tag : p.tag || CHARACTERS[p.charId].title }));
       };
       const head = this.round ? `${this.wins[0]} : ${this.wins[1]} · ROUND ${this.round + 1}` : Tx("ROUND 1 · 3판 먼저 이기면 승리");
       this.vsEl = h(
@@ -14505,6 +15290,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         fresh: this.newParts ? this.newParts[0] : [],
         charId: this.players[0].charId,
         variant: this.players[0].variant,
+        hat: this.players[0].hat,
         mapId: mp.id,
         foe: lab ? null : { name: this.players[1].name, progress: (t) => this.ready[1] ? 1 : this.mode === "friend" ? this.guestReady() ? 1 : Math.min(0.9, t / (this.buildT || 60)) : Math.min(1, t / this.aiT) },
         onDone: (weapon, tray) => this.buildDone(0, weapon, tray),
@@ -14618,6 +15404,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       app2.snd.song(win ? "win" : "lose");
       const tier = store.tierOf(d.rating);
       const friend = this.mode === "friend";
+      const xpG = this.mode === "lab" || this.mode === "tutorial" ? null : grantXp(matchXp({ win, roundsWon: this.wins[0], rounds: this.wins[0] + this.wins[1], parries: this.stats.parries, counters: this.stats.counters, justs: this.stats.justs, friend }));
       const body = h(
         "div",
         { class: "res" },
@@ -14631,7 +15418,8 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           h("div", { class: "stat" }, h("div", { class: "v disp", text: String(this.stats.parries) }), h("div", { class: "k", text: Tx("완벽 방어") })),
           h("div", { class: "stat" }, h("div", { class: "v disp", text: String(this.stats.rings) }), h("div", { class: "k", text: Tx("링 아웃 승") }))
         ),
-        h("div", { class: "note", style: "text-align:center", text: Tx`보급 상자 ${this.stats.pickups} · 멱살 던지기 ${this.stats.throws} · 저스트 회피 ${this.stats.justs}` }),
+        h("div", { class: "note", style: "text-align:center", text: Tx`보급 상자 ${this.stats.pickups} · 멱살 던지기 ${this.stats.throws} · 저스트 회피 ${this.stats.justs} · 반격·카운터 ${this.stats.counters}` }),
+        xpResult(xpG),
         ...this.stats.combosNew.map((c) => h("div", { class: "new", text: Tx("새 조합 발견: ") + COMBO_BY_ID[c].name })),
         ...newAch.map((a) => h("div", { class: "new", text: Tx("업적 달성: ") + a.name })),
         h(
@@ -15598,7 +16386,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   var MAX_RECENT = 12;
   var same = (a, b) => !!a && !!b && (a.id && b.id && a.id === b.id || a.fc && b.fc && a.fc === b.fc);
   function clean(e) {
-    return { id: okId(e.id) ? e.id : null, fc: okFC(e.fc) ? e.fc : null, nk: cleanName(e.nk || ""), ch: e.ch === "zero" ? "zero" : "bolt", vr: ((e.vr | 0) % 3 + 3) % 3, t: +e.t || Date.now(), w: Math.max(0, e.w | 0), l: Math.max(0, e.l | 0), last: +e.last || 0, win: e.win == null ? void 0 : !!e.win };
+    return { id: okId(e.id) ? e.id : null, fc: okFC(e.fc) ? e.fc : null, nk: cleanName(e.nk || ""), ch: e.ch === "zero" ? "zero" : "bolt", vr: okVariant(e.ch === "zero" ? "zero" : "bolt", e.vr), t: +e.t || Date.now(), w: Math.max(0, e.w | 0), l: Math.max(0, e.l | 0), last: +e.last || 0, win: e.win == null ? void 0 : !!e.win };
   }
   function merge(a, b, max) {
     const out = a.map(clean);
@@ -15843,7 +16631,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         const s = p.presence && p.presence.sd;
         if (!s || s.v !== PROTO || !okFC(s.fc)) continue;
         if (s.fc === this.d.fc || this.myId && p.by === this.myId) continue;
-        const o = { qm: typeof s.qm === "number" && s.qm > 0 ? s.qm : 0, peer: p.peer, id: okId(p.by) ? p.by : null, fc: s.fc, nk: cleanName(s.nk) || Tx("정비공"), ch: s.ch === "zero" ? "zero" : "bolt", vr: ((s.vr | 0) % 3 + 3) % 3, st: ["lobby", "play", "room"].includes(s.st) ? s.st : "lobby", inv: s.inv && typeof s.inv === "object" ? s.inv : null, ans: s.ans && typeof s.ans === "object" ? s.ans : null, guest: !!p.guest, at: p.updatedAt };
+        const o = { qm: typeof s.qm === "number" && s.qm > 0 ? s.qm : 0, peer: p.peer, id: okId(p.by) ? p.by : null, fc: s.fc, nk: cleanName(s.nk) || Tx("정비공"), ch: s.ch === "zero" ? "zero" : "bolt", vr: okVariant(s.ch === "zero" ? "zero" : "bolt", s.vr), st: ["lobby", "play", "room"].includes(s.st) ? s.st : "lobby", inv: s.inv && typeof s.inv === "object" ? s.inv : null, ans: s.ans && typeof s.ans === "object" ? s.ans : null, guest: !!p.guest, at: p.updatedAt };
         const dup = list.find((x) => x.fc === o.fc);
         if (dup) {
           if (dup.st !== "lobby" && o.st === "lobby") Object.assign(dup, o);
@@ -16081,7 +16869,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       const pn = e.id ? social.names[e.id] : "";
       return { main: e.nk || pn || Tx("정비공"), sub: pn && pn !== e.nk ? pn : "" };
     };
-    const thumb = (e) => h("img", { src: app2.charThumb(e.ch === "zero" ? "zero" : "bolt", (e.vr | 0) % 3), alt: "" });
+    const thumb = (e) => h("img", { src: app2.charThumb(e.ch === "zero" ? "zero" : "bolt", okVariant(e.ch === "zero" ? "zero" : "bolt", e.vr)), alt: "" });
     const chip = (on) => {
       const s = on ? ST[on.st] || ST.lobby : [Tx("⚪ 오프라인"), "off"];
       return h("span", { class: "fst " + s[1], text: s[0] });
@@ -16350,10 +17138,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.ensureRig();
     }
     ensureRig() {
-      const d = store.d, key = d.char + ":" + d.variant;
+      const d = store.d, hat = myCos().hat, key = d.char + ":" + d.variant + ":" + (hat || "");
       if (this.rigKey !== key) {
         if (this.rig) this.scene.remove(this.rig.root);
-        this.rig = new Rig(this.app.R, d.char, d.variant);
+        this.rig = new Rig(this.app.R, d.char, d.variant, { hat });
         this.rigKey = key;
         this.scene.add(this.rig.root);
       }
@@ -16405,7 +17193,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       };
       if (this._fu) this._fu();
       this._fu = this.app.social ? this.app.social.on(upd) : null;
-      L.append(h("div", { class: "top" }, tierChip, h("div", { class: "chip", style: "font-size:13px" }, Tx`도감 ${store.comboCount()}/6`), h("div", { class: "spacer" }), fr, set));
+      L.append(h("div", { class: "top" }, tierChip, levelChip(() => {
+        this.app.snd.play("tap");
+        this.openCustom();
+      }), h("div", { class: "chip", style: "font-size:13px" }, Tx`도감 ${store.comboCount()}/6`), h("div", { class: "spacer" }), fr, set));
       setTimeout(upd, 0);
       this.labels = this.items.map((it) => {
         const b = h("button", { class: "lbl3d" + (it.menu === "battle" ? " cta disp" : ""), text: it.label, onclick: () => this.open(it.menu) });
@@ -16432,7 +17223,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       if (menu === "lab") return this.pickMap(Tx("연습장 — 맵 고르기"), false, (id) => this.app.startLab(id));
       if (menu === "dex") return this.openDex();
       if (menu === "rank") return this.openRank();
-      if (menu === "locker") return this.openLocker();
+      if (menu === "locker") return this.openCustom();
     }
     // ── 맵 고르기 (그림은 처음 열 때 하나씩 그림) ──
     pickMap(title, allowRandom, onPick) {
@@ -16519,7 +17310,14 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       body.append(h("p", { class: "note", text: Tx("이 버전은 AI 상대와 대결하고 기록은 이 브라우저에만 저장돼요. 전 세계 실시간 랭킹은 전용 서버가 생기면 열릴 예정이에요.") }));
       UI.panel(Tx("랭킹 · 전적"), body);
     }
-    // ── 캐릭터 (사물함) ──
+    // ── 꾸미기 (캐릭터 · 색 · 모자 · 이모트 · 칭호) ──
+    openCustom() {
+      openCustomize(this.app, () => {
+        this.ensureRig();
+        this.buildUI();
+      });
+    }
+    // (예전) 캐릭터 사물함
     openLocker() {
       const body = h("div", { class: "chars" });
       let pnl;
@@ -16627,6 +17425,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         )),
         hsNote ? h("p", { class: "note", text: hsNote }) : null,
         h("div", { class: "note", html: Tx("<b>진행</b> — VS 화면 다음 <b>60초 동안 무기 조합</b>: 둘 다 똑같은 부품 꾸러미로 만들어요. 다음 라운드 전에는 30초 동안 새 부품 2개로 개조할 수 있고, 진 쪽은 보너스 부품을 하나 더 받아요.<br><b>조작</b> — 왼쪽 화면을 누른 채 움직이면 이동, 오른쪽 버튼으로 공격·회피·방어·특수 기술. 공격을 길게 누르면 충전 공격, 화염방사기·기관총은 누르고 있으면 계속 쏴요. <b>대쉬하자마자 공격하면 기습</b> — 미끄러지며 더 세게 치고 멀리 날려요.<br><b>보급 상자</b> — 하늘에서 낙하산 상자가 떨어져요. 바닥의 그림자를 보고 먼저 가서 밟으면 획득: 회복 · 방패(10초) · 폭탄(💣 버튼으로 던지기) · 스피드 · 수리(부서진 무기 복구).<br><b>링 아웃</b> — 상대를 가장자리 밖으로 날려 보내면 바로 K.O.! 체력이 깎일수록 더 멀리 날아가요. 공격을 끝까지 모은 충전 공격이 날려 보내기. 가장자리에 매달리면 잠깐 버틸 수 있고, 매달린 상대를 치면 떨어져요.<br><b>맵 위험 요소</b> — 맵마다 하나씩: 자석 크레인 · 프레스 · 깨지는 얼음 · 신호기 팔 · 회전 통나무 · 용암 분출. 바닥에 빨간 표시가 뜨면 피하세요.<br><b>기술</b> — 방어만 하는 상대에게 가까이서 공격하면 <b>멱살 잡기</b>(잡히면 회피로 탈출). 공격이 닿기 직전에 구르면 <b>저스트 회피</b>(게이지 + 다음 한 방 1.5배). 체력이 25% 아래면 <b>위기</b>: 게이지가 빨리 차요.<br><b>가로 화면</b> — 폰을 세로로 들고 있으면 게임이 옆으로 누워요. 폰을 눕혀서 하세요. 방향이 반대면 위 설정에서 바꿀 수 있어요.<br><b>컴퓨터</b> — WASD(방향키) 이동 · 왼쪽 클릭 공격(꾹 누르면 충전) · 오른쪽 클릭 스킬 · Space 대쉬 · Shift 방어(누르고 있기) · E 폭탄 · 1~4 도발") }),
+        h("div", { class: "note", html: Tx("<b>컨트롤이 이겨요</b> — 마구 누르기보다 타이밍! <b>막으면</b> 상대 공격이 튕겨서 빈틈 → 바로 공격하면 <b>반격</b>(더 빠르고 셈). 상대가 휘두르기 전이나 헛친 뒤에 맞히면 <b>카운터</b>(피해 1.4배). 헛친 공격과 연타의 마지막 타는 후딜이 길어요. 연달아 맞는 중엔 <b>대쉬로 탈출</b>(특수 게이지 10). 막고 버티는 상대에겐 다가가서 공격을 <b>한 번만</b> 누르면 멱살 잡기 — 마구 누르면 안 잡혀요.") }),
         h(
           "div",
           { class: "row" },
@@ -17133,12 +17932,6 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   var ELEM_SND = { fire: "fireHit", shock: "zap", cryo: "iceHit", aqua: "splashHit" };
   var NOVA_SND = { fire: "fireRing", shock: "thunder", cryo: "freezeNova", aqua: "tidal" };
   var SP_SND = { burst_fire: "spFire", burst_shock: "spZap", burst_cryo: "spIce", burst_aqua: "spAqua" };
-  var EMOTES = [
-    { icon: "👊", text: Tx("덤벼!"), cls: "org" },
-    { icon: "😜", text: Tx("메롱~"), cls: "sky" },
-    { icon: "💢", text: Tx("부글부글!"), cls: "red" },
-    { icon: "🎵", text: Tx("룰루랄라~"), cls: "grn" }
-  ];
   var BattleView = class {
     constructor(app2) {
       this.app = app2;
@@ -17275,10 +18068,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     }
     setPlayers(pl) {
       for (let i = 0; i < 2; i++) {
-        const key = pl[i].charId + ":" + pl[i].variant;
+        const key = pl[i].charId + ":" + pl[i].variant + ":" + (pl[i].hat || "");
         if (this.rigKey[i] === key) continue;
         if (this.rigs[i]) this.dyn.remove(this.rigs[i].root);
-        this.rigs[i] = new Rig(this.app.R, pl[i].charId, pl[i].variant);
+        this.rigs[i] = new Rig(this.app.R, pl[i].charId, pl[i].variant, { hat: pl[i].hat });
         this.rigKey[i] = key;
         this.dyn.add(this.rigs[i].root);
       }
@@ -17525,11 +18318,16 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         emo.classList.add("hide");
         emoBtn.classList.remove("on");
       };
-      const emo = h("div", { class: "emo hide" }, ...EMOTES.map((E, k2) => h("button", { "aria-label": E.text, title: E.text, text: E.icon, onclick: (ev) => {
-        ev.stopPropagation();
-        this.app.controls.emote(k2 + 1);
-        emoClose();
-      } })));
+      const myEmo = myCos().emotes;
+      this.app.controls.emoteIds = myEmo;
+      const emo = h("div", { class: "emo hide" }, ...myEmo.map((k2) => {
+        const E = emoteInfo(k2);
+        return h("button", { "aria-label": E.text, title: E.text, text: E.icon, onclick: (ev) => {
+          ev.stopPropagation();
+          this.app.controls.emote(k2);
+          emoClose();
+        } });
+      }));
       const emoBtn = h("button", { class: "icon-btn emo-b", "aria-label": Tx("감정표현"), text: "😜", onclick: (ev) => {
         ev.stopPropagation();
         if (!emo.classList.contains("hide")) {
@@ -17750,6 +18548,17 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
                   this.zoom = Math.max(this.zoom, 0.75);
                   this.kick.vx += dx * 1.5;
                   this.kick.vz += dz * 1.5;
+                } else if (e.ctr) {
+                  snd.play("pow", { vol: 0.95, pitch: 1.12 });
+                  this.say(e.a, e.rip ? Tx("반격 카운터!") : Tx("카운터!"), "org");
+                  this.zoom = Math.max(this.zoom, 0.7);
+                  this.slowmo = Math.max(this.slowmo, 0.16);
+                  this.kick.vx += dx * 1.2;
+                  this.kick.vz += dz * 1.2;
+                } else if (e.rip) {
+                  snd.play("pow", { vol: 0.8, pitch: 1.3 });
+                  this.say(e.a, Tx("반격!"), "sky");
+                  this.zoom = Math.max(this.zoom, 0.6);
                 }
                 if (e.env === "train") {
                   snd.play("horn");
@@ -18081,6 +18890,21 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
             fx.dust([f.pos.x, 0, f.pos.z], 4, 0.3);
             break;
           }
+          case "burst": {
+            snd.play("escape");
+            fx.ring([e.pos[0], e.pos[1] - 0.95, e.pos[2]], 0.2, 1.6, [0.6, 0.9, 1, 0.85], 0.3);
+            fx.sparks(e.pos, 8, [0.7, 0.95, 1, 1], 5, 1);
+            this.say(e.who, Tx("탈출!"), "sky");
+            if (e.who === me) this.app.controls.buzz(15);
+            break;
+          }
+          case "recoil": {
+            snd.play("clank", { vol: 0.55, pitch: 1.35, minGap: 0.1 });
+            this.say(e.who, Tx("튕김!"), "");
+            const R3 = this.rigs[e.who];
+            if (R3) R3.squash.v -= 1.2;
+            break;
+          }
           // 대쉬에서 바로 기습: 휙 + 속도선
           case "dashAtk": {
             const f = s.f[e.who];
@@ -18335,7 +19159,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
             break;
           }
           case "emote": {
-            const E = EMOTES[(e.k || 1) - 1] || EMOTES[0], f = s.f[e.who];
+            const E = emoteInfo(e.k || 1), f = s.f[e.who];
             f.tauntK = e.k || 1;
             this.say(e.who, E.icon + " " + E.text, E.cls);
             snd.play("emote", { pitch: e.who === me ? 1 : 0.84, vol: 0.8 });
@@ -18589,7 +19413,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         const atk = f.state === "attack" || f.state === "special";
         this.mouthT[i] -= dt;
         this.happyT[i] -= dt;
-        const grab = f.state === "grab", held = f.state === "grabbed", taunt = f.state === "taunt", tk = f.tauntK || 1;
+        const grab = f.state === "grab", held = f.state === "grabbed", taunt = f.state === "taunt", tk = emoteInfo(f.tauntK || 1).pose || 1;
         const hang = f.state === "ledge", falling = f.state === "fall", stuckM = f.state === "stuck";
         const mouth = f.state === "ko" ? "ko" : hang || falling || stuckM ? "ooh" : held || taunt && tk === 3 ? "ooh" : f.state === "win" || grab || taunt || this.happyT[i] > 0 ? "happy" : this.mouthT[i] > 0 || f.state === "hit" || f.state === "stagger" || f.state === "down" || f.state === "jump" ? "ooh" : "grin";
         const crouch = f.state === "pickup" ? 0.7 : f.state === "charge" ? 0.25 + f.charge * 0.15 : f.state === "guard" ? 0.22 : f.state === "dodge" ? 0.55 : grab ? 0.2 : taunt && tk === 3 ? 0.3 : 0;
@@ -19034,10 +19858,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         }
       }
       this.prevCombos = new Set(this.weapon.root ? this.weapon.analyze().combos : []);
-      const key = o.charId + ":" + o.variant;
+      const key = o.charId + ":" + o.variant + ":" + (o.hat || "");
       if (this.rigKey !== key) {
         if (this.rig) this.scene.remove(this.rig.root);
-        this.rig = new Rig(this.app.R, o.charId, o.variant);
+        this.rig = new Rig(this.app.R, o.charId, o.variant, { hat: o.hat });
         this.rigKey = key;
         this.scene.add(this.rig.root);
       }
@@ -20135,7 +20959,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           setLang(LANG === "ko" ? "en" : "ko");
         }
       });
-      this.el = h("div", { class: "title", role: "button", "aria-label": Tx("게임 시작") }, logo, tap, chips, h("div", { class: "tver", text: Tx("v0.7 테스트 버전") }), langBtn);
+      this.el = h("div", { class: "title", role: "button", "aria-label": Tx("게임 시작") }, logo, tap, chips, h("div", { class: "tver", text: Tx("v0.8 테스트 버전") }), langBtn);
       const dh = darkHint();
       if (dh) this.el.appendChild(dh);
       UI.root.append(this.el);
@@ -20254,10 +21078,10 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       cam.near = 0.01;
     });
   }
-  app.charThumb = (id, variant) => {
-    const key = id + ":" + variant;
+  app.charThumb = (id, variant, hat = null) => {
+    const key = id + ":" + variant + ":" + (hat || "");
     if (app._charThumbs[key]) return app._charThumbs[key];
-    const rig = new Rig(app.R, id, variant);
+    const rig = new Rig(app.R, id, variant, { hat });
     rig.root.rot.setEuler(0, -0.35, 0);
     for (let i = 0; i < 30; i++) rig.update(1 / 60, { mouth: "grin" });
     rig.eyes.forEach((e, i) => {
@@ -20268,8 +21092,13 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     const env = Object.assign({}, ENV.bench, { fog: [50, 90] });
     const url = app.R.thumbnail(rig.root, 256, env, (cam) => {
       cam.fov = 30 * DEG;
-      cam.pos.set(0.2, 1, 3.3);
-      cam.target.set(0, 0.78, 0);
+      if (hat) {
+        cam.pos.set(0.2, 1.1, 3.6);
+        cam.target.set(0, 0.86, 0);
+      } else {
+        cam.pos.set(0.2, 1, 3.3);
+        cam.target.set(0, 0.78, 0);
+      }
     });
     return app._charThumbs[key] = url;
   };
