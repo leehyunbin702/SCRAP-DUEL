@@ -1498,6 +1498,11 @@ html.short .tut { top: 106px; width: min(400px, calc(100% - 24px)); padding: 6px
     "v1.1 테스트 버전": "v1.1 test build",
     "v1.2 테스트 버전": "v1.2 test build",
     "v1.3 테스트 버전": "v1.3 test build",
+    "v1.4 테스트 버전": "v1.4 test build",
+    "v1.5 테스트 버전": "v1.5 test build",
+    "빠른 중계": "Fast relay",
+    "직접": "Direct",
+    "중계": "Relay",
     "‼ 상대가 쏘려고 해요! 🛡 방어를 누르고 있거나 옆으로 피하세요": "‼ They're about to shoot! Hold 🛡 Guard or sidestep"
   };
 
@@ -13406,7 +13411,12 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
 
   // ../scrap-duel/js/net/webroom.js
   var BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt", "wss://test.mosquitto.org:8081/mqtt"];
-  var ICE = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }, { urls: "stun:stun.cloudflare.com:3478" }];
+  var TURN_AUTH = { username: "8bcaf2b54d80b6e23acd57dd", credential: "fMzi1oGLkTDKBjhb" };
+  var ICE = [
+    { urls: "stun:stun.l.google.com:19302" },
+    { urls: ["turn:global.relay.metered.ca:80", "turns:global.relay.metered.ca:443?transport=tcp"], ...TURN_AUTH },
+    { urls: "turn:standard.relay.metered.ca:80", ...TURN_AUTH }
+  ];
   var NS = "scrapduel/7kq2/v2/";
   var MAX = 4096;
   var TE = new TextEncoder();
@@ -13725,7 +13735,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         on: () => () => {
         },
         // 연결 방식 (화면 표시 · 시험용): 상대마다 'p2p'(직접) 또는 'relay'(중계)
-        links: () => [...this.others.values()].map((o2) => ({ peer: o2.id, link: o2.dc && o2.dc.readyState === "open" ? "p2p" : "relay" }))
+        links: () => [...this.others.values()].map((o2) => ({ peer: o2.id, link: o2.dc && o2.dc.readyState === "open" ? o2.relayed ? "turn" : "p2p" : "relay" }))
       };
     }
     say(obj, only) {
@@ -13808,25 +13818,45 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.ver++;
       this.frozen = null;
       this.build();
+      {
+        const b = Object.assign({}, next);
+        delete b.r;
+        const jb = JSON.stringify(b);
+        if (jb !== this.jsBase) {
+          this.jsBase = jb;
+          this.bv = (this.bv || 0) + 1;
+        }
+        this.jsR = next.r === void 0 ? "null" : JSON.stringify(next.r);
+      }
       this.flush();
       return Promise.resolve();
     }
     msg() {
-      return '{"s":' + this.ver + ',"p":' + this.js + "}";
+      return '{"s":' + this.ver + ',"v":' + (this.bv || 0) + ',"p":' + this.js + "}";
     }
-    // 바뀐 상태 보내기: 직접 연결된 상대는 바로(초당 30번까지), 아니면 중계 서버로(초당 10번까지)
+    // 직접 연결로 보낼 것: 바뀐 게 입력 묶음(r)뿐이면 그것만 (작게 → 빠르고, 중계 서버 사용량도 절반쯤). 나머지가 바뀌었거나 0.4초마다는 전부
+    full(o, now) {
+      o.sentBv = this.bv || 0;
+      o.fullT = now;
+      return this.msg();
+    }
+    dcMsg(o, now) {
+      if (o.sentBv !== (this.bv || 0) || this.jsR == null || now - (o.fullT || 0) > 400) return this.full(o, now);
+      return '{"s":' + this.ver + ',"b":' + (this.bv || 0) + ',"r":' + this.jsR + "}";
+    }
+    // 바뀐 상태 보내기: 직접 연결된 상대는 바로(초당 60번까지), 아니면 중계 서버로(방마다 정한 간격)
     flush() {
       if (this.fT) return;
-      const wait = Math.max(0, this.lastF + 30 - Date.now());
+      const wait = Math.max(0, this.lastF + 15 - Date.now());
       this.fT = setTimeout(() => {
         this.fT = null;
         this.lastF = Date.now();
         let relay = !this.p2p;
-        const m = this.msg();
+        const now = Date.now();
         for (const o of this.others.values()) {
           if (o.dc && o.dc.readyState === "open") {
             try {
-              o.dc.send(m);
+              o.dc.send(this.dcMsg(o, now));
             } catch (e) {
               relay = true;
             }
@@ -13880,12 +13910,15 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       for (const o of [...this.others.values()]) if (now - o.t > this.ttl) this.gone(o.id);
       if (this.p2p) {
         let relay = false;
-        const m = this.msg();
         for (const o of this.others.values()) {
           if (o.dc && o.dc.readyState === "open") {
             try {
-              o.dc.send(m);
+              o.dc.send(this.full(o, now));
             } catch (e) {
+            }
+            if (now - (o.probeT || 0) > 2e3) {
+              o.probeT = now;
+              this.probe(o);
             }
           } else {
             relay = true;
@@ -13928,11 +13961,13 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       o.dc = dc;
       dc.onopen = () => {
         o.tries = 0;
+        o.relayed = false;
         try {
-          dc.send(this.msg());
+          dc.send(this.full(o, Date.now()));
         } catch (e) {
         }
         this.changed();
+        this.probe(o);
       };
       dc.onmessage = (ev) => {
         if (typeof ev.data !== "string" || ev.data.length > 12e3) return;
@@ -13948,16 +13983,48 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           return;
         }
         o.t = Date.now();
-        this.got(o, m.s, m.p);
+        if (m.p && typeof m.p === "object") {
+          if (typeof m.s === "number" && typeof m.v === "number" && (!o.dcBase || m.s > o.dcBase.s)) o.dcBase = { s: m.s, v: m.v, p: m.p };
+          this.got(o, m.s, m.p);
+        } else if (typeof m.b === "number" && "r" in m) {
+          const B = o.dcBase;
+          if (!B || B.v !== m.b) return;
+          const p = Object.assign({}, B.p);
+          if (m.r === null) delete p.r;
+          else p.r = m.r;
+          this.got(o, m.s, p);
+        }
       };
       dc.onclose = () => {
         if (o.dc === dc) o.dc = null;
       };
     }
+    async probe(o) {
+      const pc = o.pc;
+      if (!pc || typeof pc.getStats !== "function") return;
+      try {
+        const st = await pc.getStats();
+        let pair = null;
+        st.forEach((r) => {
+          if (r.type === "transport" && r.selectedCandidatePairId && !pair) pair = st.get(r.selectedCandidatePairId) || null;
+        });
+        if (!pair) st.forEach((r) => {
+          if (r.type === "candidate-pair" && (r.selected || r.nominated && r.state === "succeeded") && !pair) pair = r;
+        });
+        if (!pair || o.pc !== pc) return;
+        const lc = st.get(pair.localCandidateId), rc = st.get(pair.remoteCandidateId);
+        const was = o.relayed;
+        o.relayed = !!(lc && lc.candidateType === "relay" || rc && rc.candidateType === "relay");
+        if (was !== o.relayed) this.changed();
+      } catch (e) {
+      }
+    }
     drop(o) {
       const pc = o.pc;
       o.pc = null;
       o.dc = null;
+      o.relayed = false;
+      o.dcBase = null;
       if (pc) {
         try {
           pc.close();
@@ -13970,7 +14037,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.wire(o, pc.createDataChannel("g", { ordered: false, maxRetransmits: 0 }));
       try {
         await pc.setLocalDescription(await pc.createOffer());
-        await gathered(pc, 1200);
+        await gathered(pc, 2500);
         if (o.pc !== pc || this.closed) return;
         this.sys.direct(o.id, { t: "of", r: this.name, sdp: pc.localDescription.sdp });
       } catch (e) {
@@ -13991,7 +14058,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       try {
         await pc.setRemoteDescription({ type: "offer", sdp: m.sdp });
         await pc.setLocalDescription(await pc.createAnswer());
-        await gathered(pc, 1200);
+        await gathered(pc, 2500);
         if (o.pc !== pc || this.closed) return;
         this.sys.direct(o.id, { t: "an", r: this.name, sdp: pc.localDescription.sdp });
       } catch (e) {
@@ -14404,7 +14471,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   var CONF = { ko: 1, ringout: 1, timeup: 1, sudden: 1 };
   var KEY3 = { aim: 1, hit: 1, break: 1, pickup: 1, grab: 1, throw: 1, down: 1, justDodge: 1, gbreak: 1, item: 1, boom: 1, shieldBreak: 1, tired: 1, special: 1, dashAtk: 1, recoil: 1, burst: 1, glint: 1, fall: 1, respawn: 1, lastStand: 1, wallBounce: 1, escape: 1, power: 1 };
   var sigOf = (e) => e.t + "|" + (e.who == null ? "" : e.who) + "|" + (e.a == null ? "" : e.a) + "|" + (e.d == null ? "" : e.d) + "|" + (e.kind || "");
-  var MAXPRED = 42;
+  var MAXPRED = 60;
+  var SOFT = 24;
+  function delayFor(rtt) {
+    return rtt < 90 ? 2 : rtt < 170 ? 3 : rtt < 260 ? 4 : rtt < 360 ? 5 : 6;
+  }
   var HASH_EVERY = 30;
   var Roll = class {
     // o: { make(): BattleSim, me: 0|1, key: 라운드 표시, delay: 내 입력 지연 프레임 }
@@ -14450,7 +14521,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.sr = null;
       this.sack = 0;
       this.resyncs = 0;
-      this.off = [{ x: 0, z: 0 }, { x: 0, z: 0 }];
+      this.off = [{ x: 0, z: 0, y: 0 }, { x: 0, z: 0, y: 0 }];
+      this.advS = 0;
+      this.advN = 0;
+      this.debt = 0;
+      this.dT = 0;
       this.stall = 0;
       this.stat = { resim: 0, resimF: 0, maxPred: 0, stallT: 0, late: 0, steps: 0 };
     }
@@ -14463,7 +14538,12 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       this.done = false;
       this.T = 0;
       this.cf = this.pf = this.evF = 0;
-      if (!this.fixD && this.rttN > 2) this.D = this.rtt < 90 ? 2 : this.rtt < 200 ? 3 : 4;
+      if (!this.fixD && this.rttN > 2) this.D = delayFor(this.rtt);
+      this.advS = 0;
+      this.advN = 0;
+      this.debt = 0;
+      this.dT = 0;
+      this.lastNow = null;
       const rT = now != null ? this.remoteT(now) : null;
       if (rT != null && now - this.rx.at < 400 && rT > 0) this.T = Math.min(rT, 40);
       const n = Math.floor(this.T) + this.D;
@@ -14484,7 +14564,14 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       if (!p || p.k !== this.key || typeof p.n !== "number" || p.n === this.rxN) return;
       if (p.n < this.rxN && this.rxN - p.n < 1e3) return;
       this.rxN = p.n;
-      if (typeof p.x === "number") this.rx = { x: p.x, at: now };
+      if (typeof p.x === "number") {
+        this.rx = { x: p.x, at: now };
+        if (this.on && !this.done && p.x > 0) {
+          const a = this.T - this.remoteT(now);
+          this.advS = this.advN ? this.advS + (a - this.advS) * 0.12 : a;
+          this.advN++;
+        }
+      }
       if (typeof p.t === "number") {
         this.echo = p.t;
         this.echoAt = now;
@@ -14616,15 +14703,40 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         this.lastNow = now;
         return n;
       }
-      const real = this.lastNow != null ? (now - this.lastNow) / 1e3 : dt;
+      let real = this.lastNow != null ? (now - this.lastNow) / 1e3 : dt;
       this.lastNow = now;
-      dt = real > 0 ? real : 0;
-      const rT = this.remoteT(now), fresh2 = this.rx && now - this.rx.at < 300;
+      if (!(real > 0)) real = 0;
+      let use = real;
+      if (Math.abs(real - DT) < 4e-3) use = DT;
+      else if (Math.abs(real - DT / 2) < 2e-3) use = DT / 2;
+      else if (Math.abs(real - DT * 2) < 5e-3) use = DT * 2;
+      this.debt += real - use;
+      if (Math.abs(this.debt) > 0.1) {
+        use += this.debt;
+        this.debt = 0;
+      } else if (Math.abs(this.debt) > 3e-3) {
+        const pay = Math.max(-5e-4, Math.min(5e-4, this.debt));
+        use += pay;
+        this.debt -= pay;
+      }
+      dt = use;
+      const rT = this.remoteT(now), fresh2 = this.rx && now - this.rx.at < 400;
       this.rate = 1;
-      if (rT != null && fresh2) {
-        const adv2 = this.T - rT;
-        if (adv2 < -14) this.T = rT - 1;
-        else if (Math.abs(adv2) > 0.75) this.rate = Math.max(0.88, Math.min(1.12, 1 - adv2 * 0.035));
+      if (rT != null && fresh2 && this.advN > 2) {
+        const a = this.advS;
+        if (a < -40) {
+          this.T = rT - 1;
+          this.advS = 0;
+        } else if (Math.abs(a) > 1.5) this.rate = 1 - Math.max(-0.22, Math.min(0.1, (a - Math.sign(a)) * 0.02));
+      }
+      const ahead = this.T - this.remN;
+      if (ahead > SOFT) this.rate *= Math.max(0.3, 1 - (ahead - SOFT) / (MAXPRED - SOFT) * 0.7);
+      if (!this.fixD && this.rttN > 4 && now - this.dT > 600) {
+        const w = delayFor(this.rtt);
+        if (w > this.D) {
+          this.D++;
+          this.dT = now;
+        }
       }
       this.T += Math.min(dt, 0.25) / DT * this.rate;
       const lim = this.remN + MAXPRED;
@@ -14663,12 +14775,15 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       if (fin) this.dirty = true;
       let ox0 = 0, oz0 = 0, ox1 = 0, oz1 = 0;
       const re = this.dirty, pf0 = this.pf;
+      let oy0 = 0, oy1 = 0;
       if (re) {
         const k2 = (tgt - this.pf) * DT, f0 = P.f[0], f1 = P.f[1];
         ox0 = f0.pos.x + f0.vel.x * k2;
         oz0 = f0.pos.z + f0.vel.z * k2;
         ox1 = f1.pos.x + f1.vel.x * k2;
         oz1 = f1.pos.z + f1.vel.z * k2;
+        oy0 = f0.yaw;
+        oy1 = f1.yaw;
         copyState(C, P);
         this.stat.resim++;
         this.stat.resimF += this.pf - this.cf;
@@ -14708,28 +14823,31 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       const adv = Math.max(0, this.pf - pf0);
       if (fin) {
         this.done = true;
-        this.off[0].x = this.off[0].z = this.off[1].x = this.off[1].z = 0;
+        for (const o of this.off) o.x = o.z = o.y = 0;
         return adv;
       }
       if (tgt - this.cf > this.stat.maxPred) this.stat.maxPred = tgt - this.cf;
       if (re) {
-        const f0 = P.f[0], f1 = P.f[1], o = this.off;
-        const ex0 = ox0 - f0.pos.x + o[0].x, ez0 = oz0 - f0.pos.z + o[0].z, ex1 = ox1 - f1.pos.x + o[1].x, ez1 = oz1 - f1.pos.z + o[1].z;
-        if (ex0 * ex0 + ez0 * ez0 < 4) {
-          o[0].x = ex0;
-          o[0].z = ez0;
-        } else o[0].x = o[0].z = 0;
-        if (ex1 * ex1 + ez1 * ez1 < 4) {
-          o[1].x = ex1;
-          o[1].z = ez1;
-        } else o[1].x = o[1].z = 0;
+        const o = this.off, ox = [ox0, ox1], oz = [oz0, oz1], oy = [oy0, oy1];
+        for (let i = 0; i < 2; i++) {
+          const f = P.f[i], ex = ox[i] - f.pos.x + o[i].x, ez = oz[i] - f.pos.z + o[i].z;
+          if (ex * ex + ez * ez < 12) {
+            o[i].x = ex;
+            o[i].z = ez;
+          } else o[i].x = o[i].z = 0;
+          let ey = oy[i] + o[i].y - f.yaw;
+          ey -= Math.round(ey / 6.283185307179586) * 6.283185307179586;
+          o[i].y = Math.abs(ey) < 2.6 ? ey : 0;
+        }
       }
-      const kk = DM.exp(-14 * dt);
+      const kk = DM.exp(-9 * dt), ky = DM.exp(-12 * dt);
       for (const o of this.off) {
         o.x *= kk;
         o.z *= kk;
+        o.y *= ky;
         if (Math.abs(o.x) < 2e-3) o.x = 0;
         if (Math.abs(o.z) < 2e-3) o.z = 0;
+        if (Math.abs(o.y) < 0.01) o.y = 0;
       }
       return adv;
     }
@@ -14740,6 +14858,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         const f = this.P.f[i], o = this.off[i];
         f.pos.x += o.x;
         f.pos.z += o.z;
+        f.yaw += o.y;
       }
     }
     postRender() {
@@ -14748,6 +14867,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         const f = this.P.f[i], o = this.off[i];
         f.pos.x -= o.x;
         f.pos.z -= o.z;
+        f.yaw -= o.y;
       }
     }
     // 방장이 알려 준 결과로 강제 마무리 (내 쪽 계산이 끝까지 못 간 드문 경우)
@@ -14903,7 +15023,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
   };
 
   // ../scrap-duel/js/net/net.js
-  var PROTO = 6;
+  var PROTO = 7;
   var ENC = new TextEncoder();
   var TARGET_WINS = 3;
   var r22 = (x) => Math.round((x || 0) * 100) / 100;
@@ -15131,7 +15251,20 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     });
   }
   var BADGE = null;
-  function netBadge(R4) {
+  function linkOf(nr) {
+    if (!nr || typeof nr.links !== "function") return "";
+    try {
+      const L2 = nr.links();
+      return L2.some((l) => l.link === "p2p") ? "p2p" : L2.some((l) => l.link === "turn") ? "turn" : L2.length ? "relay" : "";
+    } catch (e) {
+      return "";
+    }
+  }
+  function sendGap(nr) {
+    const k2 = linkOf(nr);
+    return k2 === "p2p" ? 0.016 : k2 === "turn" ? 0.033 : 0.045;
+  }
+  function netBadge(R4, nr) {
     if (!R4) {
       if (BADGE) {
         BADGE.remove();
@@ -15144,7 +15277,8 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       UI.root.append(BADGE);
     }
     const w = R4.waiting, ms = R4.ping, key = w > 0.5 ? "w" : ms < 90 ? "g" : ms < 200 ? "y" : "r";
-    const txt = w > 0.5 ? Tx("⏳ 상대 연결 기다리는 중…") : R4.rttN ? `${ms}ms` : "";
+    const lk = linkOf(nr), how = lk === "p2p" ? Tx("직접") + " " : lk === "turn" ? Tx("빠른 중계") + " " : lk === "relay" ? Tx("중계") + " " : "";
+    const txt = w > 0.5 ? Tx("⏳ 상대 연결 기다리는 중…") : R4.rttN ? `${how}${ms}ms` : "";
     if (BADGE._k !== key) {
       BADGE._k = key;
       BADGE.className = "netq " + key;
@@ -15192,7 +15326,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     tx(R4, dt, now) {
       this.sendT -= dt;
       if (this.sendT > 0) return;
-      this.sendT = this.nr.links ? 0.03 : 0.045;
+      this.sendT = sendGap(this.nr);
       this.nr.presence({ r: R4.packet(now) }).catch(() => {
       });
     }
@@ -15500,7 +15634,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       return this.nr.peers().find((p) => p.peer === this.host) || null;
     }
     update(dt) {
-      const hp = this.hostP(), now = performance.now();
+      const fn = this.app.frameNow, now = fn != null && performance.now() - fn < 50 ? fn : performance.now(), hp = this.hostP();
       const ok = !!(hp && hp.presence && hp.presence.v === PROTO);
       if (!ok) {
         this.lostT += dt;
@@ -15563,11 +15697,11 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
       if (n && (this.phase === "fight" || this.phase === "roundEnd")) this.rec.step(P, P.events.length > e0 ? P.events.slice(e0) : [], n);
       this.sendT -= dt;
       if (this.sendT <= 0 && (this.phase === "intro" || this.phase === "fight" || this.phase === "roundEnd")) {
-        this.sendT = this.nr.links ? 0.03 : 0.045;
+        this.sendT = sendGap(this.nr);
         this.nr.presence({ r: R4.packet(now) }).catch(() => {
         });
       }
-      netBadge(live && this.phase === "fight" ? R4 : null);
+      netBadge(live && this.phase === "fight" ? R4 : null, this.nr);
       if (live && this.phase === "fight" && R4.waiting > 8) {
         this.abort(Tx("연결이 끊겼어요"));
         return;
@@ -16486,7 +16620,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           }
           const now = performance.now();
           if (!this.roll || this.phase !== "fight" || this.paused || now - (this.rollAt || 0) < 40) return;
-          this.stepSim(Math.min(0.25, (now - this.rollAt) / 1e3), true);
+          this.stepSim(Math.min(0.25, (now - this.rollAt) / 1e3), true, now);
         }, 16);
         const g = opts.net.guest;
         this.players = [
@@ -17084,12 +17218,12 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         } else this.net.lostT = 0;
       }
     }
-    stepSim(dt, live) {
+    stepSim(dt, live, at) {
       const app2 = this.app, bv = app2.battle, s = this.sim;
       if (!s) return;
       let scale = 1;
       if (this.roll) {
-        const R4 = this.roll, now = performance.now(), on = R4.on && !R4.done;
+        const R4 = this.roll, now = at != null ? at : this.app.frameNow != null && performance.now() - this.app.frameNow < 50 ? this.app.frameNow : performance.now(), on = R4.on && !R4.done;
         this.rollAt = now;
         if (on) bv.slowmo = 0;
         else if (bv.slowmo > 0) {
@@ -17104,7 +17238,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
         }, now);
         if (n2 && this.rec && (this.phase === "fight" || this.phase === "roundEnd")) this.rec.step(s, s.events.length > e0 ? s.events.slice(e0) : [], n2);
         if (this.phase !== "result") this.net.tx(R4, dt, now);
-        netBadge(on && this.phase === "fight" ? R4 : null);
+        netBadge(on && this.phase === "fight" ? R4 : null, this.net.nr);
         return;
       }
       if (bv.slowmo > 0) {
@@ -22920,7 +23054,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
           setLang(LANG === "ko" ? "en" : "ko");
         }
       });
-      this.el = h("div", { class: "title", role: "button", "aria-label": Tx("게임 시작") }, logo, tap, chips, h("div", { class: "tver", text: Tx("v1.3 테스트 버전") }), langBtn);
+      this.el = h("div", { class: "title", role: "button", "aria-label": Tx("게임 시작") }, logo, tap, chips, h("div", { class: "tver", text: Tx("v1.5 테스트 버전") }), langBtn);
       const dh = darkHint();
       if (dh) this.el.appendChild(dh);
       UI.root.append(this.el);
@@ -23241,6 +23375,7 @@ void main(){ vec3 c=texture(uTex,vUV).rgb; c+=texture(uBloom,vUV).rgb*uBloomK;
     if (fps === 30 && dt < 1 / 30 - 4e-3) return;
     last = now;
     dt = Math.min(Math.max(dt, 0), 0.1);
+    app.frameNow = now;
     if (window.__ts != null) dt *= window.__ts;
     if (updateScreen()) app.R.resize(SCR.W, SCR.H);
     try {
